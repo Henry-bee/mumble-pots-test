@@ -3545,7 +3545,7 @@ const byId = i => (i && S.plants.find(p => p.id === i)) || null,
   inWin = p => S.win.indexOf(p.id),
   garden = () => S.plants.filter(p => inWin(p) < 0);
 const WAIT = 3,
-  longing = p => !p.demo && inWin(p) < 0 && today() - p.since >= WAIT;
+  longing = p => inWin(p) < 0 && today() - p.since >= WAIT;
 function row() {
   $('grid').innerHTML = win()
     .map((p, i) => `<button data-i="${i}" aria-label="${p ? esc(title(p)) : 'Empty spot'}">${p ? mini(p) : ''}</button>`)
@@ -3666,7 +3666,7 @@ function tag(p, txt) {
           : m
             ? 'The snail has a letter for you. Give it a tap.'
             : win().some(p => p?.demo)
-              ? 'Tap the plants in the window (three samples to start you off)'
+              ? 'Tap the plants in the window. They were here before you.'
               : S.plants.length
                 ? (wxc == 'fair' && !night() ? '' : skyText() + '. ') + 'Tap a plant to hear it mumble'
                 : 'The window’s empty. Grow your first one.';
@@ -4514,19 +4514,49 @@ $('plant').onclick = async () => {
   if (t && $('keeptext').checked) p.text = t;
   pre = p;
   draw();
-  const m = $('main').getBoundingClientRect(),
-    u = Math.min(m.width / 260, m.height / 300);
-  await flyWords(t, m.left + m.width / 2, m.bottom - 88 * u);
+  await flyWords(t, () => {
+    const m = $('main').getBoundingClientRect(),
+      u = Math.min(m.width / 260, m.height / 300);
+    return [m.left + m.width / 2, m.bottom - 88 * u];
+  });
   sow(p);
 };
-/* 字從輸入框飛到 (tx, ty)，輸入框清空 */
-async function flyWords(t, tx, ty) {
+/* 手機鍵盤開著的時候，畫面會被推上去、下半部被蓋住。先收鍵盤，等畫面回到原位再繼續（最多等 0.9 秒） */
+let tallest = 0;
+const viewH = () => window.visualViewport?.height || innerHeight;
+function keyboardDown() {
   const w = $('worry'),
+    full = tallest,
+    open = document.activeElement === w && viewH() < full - 80,
+    t0 = performance.now();
+  w.blur();
+  $('scene').scrollIntoView({ block: 'start', behavior: 'auto' });
+  return new Promise(done => {
+    let last = '',
+      still = 0;
+    const look = () => {
+      const k = [viewH() | 0, window.visualViewport?.offsetTop | 0, $('scene').getBoundingClientRect().top | 0].join();
+      still = k == last ? still + 1 : 0;
+      last = k;
+      const dt = performance.now() - t0;
+      if (dt > 900 || (still > 2 && (!open || viewH() > full - 80))) done();
+      else requestAnimationFrame(look);
+    };
+    look();
+  });
+}
+const tallView = () => (tallest = document.activeElement === $('worry') ? Math.max(tallest, viewH()) : viewH());
+addEventListener('resize', tallView);
+$('worry').addEventListener('focus', () => (tallest = Math.max(tallest, viewH())));
+/* 字從輸入框飛到 aim() 說的地方，輸入框清空 */
+async function flyWords(t, aim) {
+  await keyboardDown();
+  const w = $('worry'),
+    [tx, ty] = aim(),
     a = w.getBoundingClientRect(),
     ch = [...t].filter(c => c.trim()).slice(0, 36);
   w.value = '';
   hint();
-  $('scene').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
   if (!calm)
     await Promise.all(
       ch.map((c, i) => {
@@ -4791,17 +4821,18 @@ function put(p, i) {
 $('keep').onclick = () => {
   const n0 = count(),
     i = slot(),
-    p = finish();
-  if (i >= 0) {
-    S.win[i] && (byId(S.win[i]).since = today());
-    S.win[i] = p.id;
-  }
+    p = finish(),
+    o = i >= 0 ? byId(S.win[i]) : null;
+  if (o) o.since = today();
+  if (i >= 0) S.win[i] = p.id;
   save();
   show();
   row();
   sing(p);
   const w = WORLD.find(x => x[0] > n0 && x[0] <= count());
-  if (w) tag(null, 'Look outside: ' + w[1]);
+  /* 把位子讓出來的先說一聲，不要默默不見 */
+  if (o) tag(null, `${o.name} gave its spot to ${p.name} and moved to the garden`);
+  else if (w) tag(null, 'Look outside: ' + w[1]);
   else if (S.mail && !S.lt) tag();
   else if (i < 0) tag(null, p.name + 'It lives in the garden now. Tap Garden up top to find it.');
   else tag(p);
@@ -4851,7 +4882,7 @@ function shift() {
   if (f >= 0) return { a, i: f };
   const o = win()
     .filter(Boolean)
-    .sort((x, y) => (y.demo || 0) - (x.demo || 0) || x.since - y.since)[0];
+    .sort((x, y) => x.since - y.since)[0];
   return { a, o, i: inWin(o) };
 }
 function doShift(q) {
@@ -4897,7 +4928,7 @@ $('grid').onclick = e => {
     return;
   }
   heard = null;
-  earId = p.demo ? null : p.id;
+  earId = p.id;
   earUI();
   sing(p);
   hop(b.firstElementChild);
@@ -4998,7 +5029,7 @@ function detail(p) {
     (EN ? VN[p.v].toLowerCase() : VN[p.v]) +
     ' form, plays the ' +
     INST[p.sp].n +
-    (p.at ? (EN ? ', planted ' + dateOf(p.at) : ', ' + dateOf(p.at) + '') : p.demo ? ', sample' : '') +
+    (p.at ? (EN ? ', planted ' + dateOf(p.at) : ', ' + dateOf(p.at) + '') : p.demo ? ', was here before you' : '') +
     (p.by ? (EN ? ', from ' + p.by : ', ' + p.by + '') : '');
   const h = heard?.id === p.id ? heard : p;
   $('pl-say').textContent = quo(gv ? pick(PALGIVE) : h != p || !longing(p) ? h.say : WANT[p.sp]);
@@ -5084,10 +5115,56 @@ $('pl-move').onclick = () => {
 /* ---------- 花園 ---------- */
 let gk = 'all',
   dryAt = 0;
-/* 上方那行話。on：有人在說話、或正在澆水，變成貼在上面的泡泡，往下捲也看得到 */
+/* 上方那行話。on：有人在說話、或正在澆水，變成泡泡 */
 function gSay(t, on = 1) {
   $('gd-t').textContent = t;
   $('gd-t').classList.toggle('on', !!on);
+}
+/* 花園的木牌：跟家門口的門牌同一種木頭。住得越多，牌子上的小東西越多（葉子 → 花 → 蝸牛） */
+const SIGN_LEAF = 3,
+  SIGN_FLOWER = 8,
+  SIGN_SNAIL = 15;
+function gardenSign(n, news) {
+  const s = PLATE[0],
+    t = news ? `${news} just moved in!` : n ? `${n} living here` : 'No one yet',
+    x = (y, z, w) =>
+      `<text y="${y}" font-size="${z}" text-anchor="middle" fill="${s.t}" font-family="Huninn,'PingFang TC','Microsoft JhengHei',sans-serif">${w}</text>`;
+  $('g-sign').setAttribute('aria-label', 'Garden, ' + t);
+  $('g-sign').innerHTML =
+    `<svg viewBox="-62 -37 124 62" aria-hidden="true">` +
+    L('M-34 -22L0 -33L34 -22', '#7a4a2a', 2.6) +
+    `<circle cy="-33" r="3" fill="#5a3520"/><rect x="-58" y="-23" width="116" height="46" rx="11" fill="${s.e}"/><rect x="-55" y="-20.500" width="110" height="39" rx="8.500" fill="${s.b}"/>` +
+    L('M-47 -13H-35M36 -14H47M-48 15.500H-40', '#c4823f', 1.6) +
+    x(-1.5, 19, 'Garden') +
+    x(14, 12.5, t) +
+    (n >= SIGN_LEAF
+      ? P('M-55 -14C-66 -17 -64 -30 -52 -31C-48 -23 -49 -16 -55 -14z', '#4bb083') +
+        P('M-54 -15C-52 -25 -43 -29 -37 -25C-38 -17 -46 -12 -54 -15z', '#3f9d74')
+      : '') +
+    (n >= SIGN_FLOWER
+      ? `<g transform="translate(53 17)">${[0, 72, 144, 216, 288].map(d => `<circle cy="-5" r="4.400" fill="#ff8fa8" transform="rotate(${d})"/>`).join('')}<circle r="3.600" fill="#ffd460"/></g>`
+      : '') +
+    (n >= SIGN_SNAIL
+      ? `<g transform="translate(36 -23)">${P('M-13 0C-13 -4 -9 -5 -6 -4L10 -4Q14 -4 14 0z', '#ffd9a0')}${L('M-11 -4L-14 -10M-9 -4L-9 -10', '#ffd9a0', 1.8)}<circle cx="4" cy="-6" r="7" fill="#ff9a62"/>${L('M4 -6a2 2 0 1 1 2.500 2a4 4 0 1 1 1 -6', '#c9632f', 1.6)}</g>`
+      : '') +
+    '</svg>';
+}
+/* 上次打開之後有新朋友搬進來：木牌晃一下，先說新來幾位，再換回總數。S.gl 上次看到幾位 */
+let newsT = 0;
+function gardenNews() {
+  const n = garden().length,
+    d = n - (S.gl ?? n);
+  clearTimeout(newsT);
+  $('g-sign').classList.remove('swing');
+  if (S.gl !== n) {
+    S.gl = n;
+    save(1);
+  }
+  if (d < 1) return;
+  gardenSign(n, d);
+  $('g-sign').offsetWidth;
+  $('g-sign').classList.add('swing');
+  newsT = setTimeout(() => gardenSign(garden().length), 2800);
 }
 function beds() {
   const all = garden(),
@@ -5095,7 +5172,7 @@ function beds() {
     L = (gk == 'want' ? w : gk == 'rare' ? all.filter(p => p.v > 1) : all)
       .slice()
       .sort((a, b) => longing(b) - longing(a) || (b.at || 0) - (a.at || 0));
-  $('g-n').textContent = all.length || '';
+  gardenSign(all.length);
   for (const b of $('g-f').children) {
     b.setAttribute('aria-pressed', b.dataset.k == gk);
     if (b.dataset.k == 'want') b.textContent = 'Wants window ' + w.length;
@@ -5131,7 +5208,8 @@ $('open-garden').onclick = () => {
   if (rf) gSay('It’s raining. The garden can filled itself.');
   dryAt = 0;
   $('d-garden').showModal();
-  $('d-garden').scrollTop = 0;
+  $('g-sc').scrollTop = 0;
+  gardenNews();
 };
 $('g-f').onclick = e => {
   const b = e.target.closest('button');
@@ -5203,7 +5281,7 @@ function care(p, k, n) {
   return n;
 }
 const did = (p, k) => p.cd === today() && (p.ck || '').includes(k);
-const fresh = p => !p.demo && TELL.filter(x => lv(p) >= x).length > (S.bond[p.sp]?.r || 0);
+const fresh = p => TELL.filter(x => lv(p) >= x).length > (S.bond[p.sp]?.r || 0);
 const meet = p => care(p, 'h', 1);
 const hearts = p => {
   const k = lv(p),
@@ -5261,7 +5339,7 @@ function canUI() {
     b.classList.toggle('dry', !n);
   }
 }
-const thirsty = k => (k == 'w' ? win().filter(p => p && !p.demo) : garden()).filter(p => p.wd !== today());
+const thirsty = k => (k == 'w' ? win().filter(Boolean) : garden()).filter(p => p.wd !== today());
 const dryWord = () =>
   S.pour === today() ? 'The can’s empty. It refills slowly.' : 'The can’s empty. It refills slowly, or fill it at the pond.';
 function sipOff() {
@@ -5291,7 +5369,7 @@ function sipOn(k) {
     return;
   }
   if (!thirsty(k).length) {
-    say((k == 'w' ? win().some(p => p && !p.demo) : garden().length) ? 'Everyone’s had enough for today.' : 'Nobody needs a drink yet.');
+    say((k == 'w' ? win().some(Boolean) : garden().length) ? 'Everyone’s had enough for today.' : 'Nobody needs a drink yet.');
     return;
   }
   unpick();
@@ -5317,17 +5395,13 @@ function sipOn(k) {
   t.append(a, b);
 }
 function marks() {
-  win().forEach((p, i) => $('grid').children[i]?.classList.toggle('thirst', !!p && !p.demo && p.wd !== today()));
+  win().forEach((p, i) => $('grid').children[i]?.classList.toggle('thirst', !!p && p.wd !== today()));
   for (const b of $('beds').children) b.classList.toggle('thirst', byId(b.dataset.id)?.wd !== today());
 }
 async function water(p, b) {
   const k = sip,
     say = t => (k == 'w' ? bubble(p, t, 1) : gSay(p.name + ': ' + t));
   touched = Date.now();
-  if (p.demo) {
-    tag(null, 'This one’s a sample. No watering needed.');
-    return;
-  }
   if (p.wd === today()) {
     say(pick(SATED));
     sing(p, 0.14);
@@ -5777,8 +5851,8 @@ let earId = null,
 function listener() {
   const q = S.np;
   if (!q || q.d !== today() || q.n < DAYPOT || q.d0 === today()) return null;
-  const own = win().filter(p => p && !p.demo),
-    a = own.length ? own : garden().filter(p => !p.demo);
+  const own = win().filter(Boolean),
+    a = own.length ? own : garden();
   return a.find(p => p.id === earId) || a.find(p => !did(p, 'r')) || a[q.t % a.length] || null;
 }
 function earUI() {
@@ -5793,9 +5867,11 @@ async function tell(p, t) {
   note(t);
   unpop();
   const b = cell(p)?.parentNode || $('open-garden'),
-    r = b.getBoundingClientRect(),
     h = t ? answer(t) : { say: speak(QUIET) };
-  await flyWords(t, r.left + r.width / 2, r.top + r.height * 0.55);
+  await flyWords(t, () => {
+    const r = b.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height * 0.55];
+  });
   busy = false;
   potDay().t++;
   heard = { id: p.id, ...h };
@@ -5812,7 +5888,7 @@ async function tell(p, t) {
 // 老朋友：交情滿了以後的種子、小愛心牌、只跟老朋友說的話
 /* p.of=1 已經是老朋友，種子給過了。S.gs 是還沒種下的種子，記著是誰給的。
    長出來的：p.by 誰給的；p.kid=1 是它的小孩，跟著交情慢慢長大 */
-const gifty = p => !!p && !p.demo && !p.of && lv(p) > 5;
+const gifty = p => !!p && !p.of && lv(p) > 5;
 const PALGIVE = ['This is for you. I grew it myself.', 'I’ve been saving this for ages. Here.', 'Hold out your hand. …Don’t say thank you, I’ll get shy.'];
 /* 平常碎念的時候，偶爾說的 */
 const PAL = [
@@ -9469,7 +9545,7 @@ const MD = [
         O(26, 16, 1.8, I) +
         L('M16 21q4 4 8 0', I, 2.2),
     ),
-    () => own2().some(p => lv(p) > 5),
+    () => S.plants.some(p => lv(p) > 5),
   ],
   [
     'd5',
@@ -10197,6 +10273,9 @@ const boot = d => {
   mute = !!S.mute;
   songNo = S.song || 0;
   hush();
+  /* iPhone 要有人在聽 touchstart，按下去的樣式才會出現 */
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  tallView();
   S.gd ??= S.plants.some(p => !p.demo) || Object.keys(S.book).length ? 9 : 0;
   dress();
   daily();

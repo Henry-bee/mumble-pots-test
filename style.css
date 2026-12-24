@@ -2429,9 +2429,7 @@ dialog .x {
   padding-bottom: 0;
 }
 #gd-t {
-  position: sticky;
-  top: calc(76px + var(--st));
-  z-index: 1;
+  flex: none;
   display: flex;
   align-items: center;
   min-height: 60px;
@@ -2441,12 +2439,73 @@ dialog .x {
   line-height: 1.35;
 }
 #gd-t:not(.on) {
-  position: static;
   padding-inline: 4px;
 }
 #gd-t.on {
   background: var(--bub);
   color: var(--ink);
+}
+/* 只有架子那一塊會捲，而且放不下才捲：多一小截可以捲，手指一滑就會吃掉點擊 */
+#d-garden[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#d-garden .gtop,
+#g-f {
+  flex: none;
+}
+#g-sc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#g-sign {
+  flex: none !important;
+  margin: -13px auto -3px -4px !important;
+  line-height: 0 !important;
+}
+#g-sign svg {
+  width: 124px;
+  height: 62px;
+  overflow: visible;
+  display: block;
+}
+@media (min-width: 700px) {
+  #g-sign svg {
+    width: 156px;
+    height: 78px;
+  }
+}
+#g-sign.swing svg {
+  transform-origin: 50% 4px;
+  animation: signsw 1.7s ease-out;
+}
+@keyframes signsw {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(7deg);
+  }
+  35% {
+    transform: rotate(-5deg);
+  }
+  55% {
+    transform: rotate(3deg);
+  }
+  78% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+/* 手指按到的那一盆亮一下 */
+#beds button:active svg,
+#grid button:active svg {
+  filter: brightness(1.12);
 }
 /* 手指點在圖上，一律算點到那一盆 */
 #beds svg {
@@ -2460,7 +2519,8 @@ dialog .x {
   --b: 132px;
   --k1: #b9825a;
   --k2: #97633f;
-  min-height: calc(100dvh - 176px - var(--st));
+  min-height: 100%;
+  box-sizing: border-box;
   grid-auto-rows: var(--b);
   background: repeating-linear-gradient(
     var(--h2) 0 calc(var(--b) - 22px),
@@ -2885,6 +2945,8 @@ dialog .x {
 #toast {
   position: fixed;
   inset: auto;
+  /* 沒寫的話，Safari 會把它拉成跟畫面一樣高，蓋住下面的東西 */
+  height: auto;
   left: 50%;
   margin: 0;
   transform: translate(-50%, -240%);
@@ -3180,6 +3242,9 @@ header {
   padding-top: calc(20px + var(--st));
 }
 #d-garden {
+  padding-bottom: 0;
+}
+#beds {
   padding-bottom: var(--sb);
 }
 #panel {
