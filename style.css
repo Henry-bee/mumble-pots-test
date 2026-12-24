@@ -3713,6 +3713,11 @@ button {
   white-space: nowrap;
 }
 
+/* 圖鑑裡自己一組的，卡片拉成整排 */
+#d-book .two > :only-child {
+  grid-column: 1 / -1;
+}
+
 /* 試玩網頁版才有的東西 */
 
 /* 網頁做不到定時通知，先收起來 */

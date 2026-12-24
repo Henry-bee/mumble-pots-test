@@ -470,6 +470,66 @@ const VO = [
       'Last winter a leaf came up on its head. It’s pretending not to have noticed.',
     ],
   },
+  {
+    m: [
+      'I went off already. You didn’t hear, so let’s say I didn’t.',
+      'Five more minutes. For me, I mean.',
+      'The early bird gets the worm. The early flower gets a seat.',
+      'My favourite minute is the one before anyone has to get up.',
+    ],
+    x: 'Anytime. I’ll wake you tomorrow too. Gently.',
+    s: [
+      'It used to live in a student flat, in charge of waking four people. All four learned to switch it off with their eyes shut.',
+      'One day off, it forgot and rang anyway. Everyone woke up and told it off. Then they all went out for breakfast.',
+      'That’s when it learned: waking someone is easy. Making them glad to be up is the hard part.',
+    ],
+  },
+  {
+    m: ['3% left. That’s plenty.', 'I’m not ignoring you. I’m in power-saving mode.', 'Please don’t ask me to update.', 'You should charge too. Lying down counts.'],
+    x: 'Got it. That reply cost me 1%.',
+    s: [
+      'Once it charged all the way to 100%. It finished everything that day, then slept for two.',
+      'Later it noticed that at 3%, it only did the things it really wanted to.',
+      'Its cable works fine, actually. It says there’s no rush, the more tired ones can go first.',
+    ],
+  },
+  {
+    m: ['Just drifting.', 'My plans today: left, then right.', 'Your shoulders are up by your ears. Let them down a bit. There you go.', 'There are no Mondays in the sea.'],
+    x: '(drifts gently up and down, twice)',
+    s: [
+      'It used to live in the sea. One day it fell asleep and woke up in a pot. It decided this was fine too.',
+      'People ask where it’s heading. It says the water decides that. Its job is not to worry.',
+      'At night, when no one’s around, it glows a little, in case someone gets up for water and can’t see the way.',
+    ],
+  },
+  {
+    m: [
+      'One second. This arm’s busy. Try this one.',
+      'Things have calmed down lately. I’m down to nine jobs.',
+      'I put on a tie for the meeting. Below that it’s slippers. Eight of them.',
+      'I did schedule a rest. It’s the month after next.',
+    ],
+    x: 'You’re welcome. Here, a round of applause. All eight.',
+    s: [
+      'Its first job was carrying someone’s bags. Then people noticed seven free arms, and it hasn’t stopped since.',
+      'Once, with all eight arms full, someone offered it a sweet. It thought for a long time, then put one job down.',
+      'It still has that sweet. It says it’s to remember the day it learned to keep one arm free.',
+    ],
+  },
+  {
+    m: [
+      'I’m not crying. I just happen to be an onion.',
+      'If you need to cry, lean in. Say it was me.',
+      'I’ve got a lot of layers. Every one of them would like a hug.',
+      'That advert just now was really moving.',
+    ],
+    x: 'Oh no, you said thank you. I’m off again.',
+    s: [
+      'Everyone’s eyes water when it turns up. It thought it was doing something wrong, and hid in the farthest corner.',
+      'Until someone said to it: “Thank you. I’d been holding that in for ages.”',
+      'Now it knows. Some tears were already there. They were just waiting for an excuse.',
+    ],
+  },
 ];
 
 // 台詞：寫到特定的事，回特定的話
@@ -1174,6 +1234,36 @@ const SQ = [
     ['Talk to me', '… (it thinks for a long time) …Hi.'],
     ['Can I sit here?', 'Mm. It’s steady here.'],
   ],
+  [
+    ['What time do you get up?', 'Five. Five past five. Ten past. Pick one.'],
+    ['Could you not wake me?', 'Sure. I’ll ring quietly and you pretend you didn’t hear.'],
+    ['Can you wake yourself up?', 'I’m very good at waking other people. Myself, it depends on the weather.'],
+    ['I stayed up late again', 'Then today isn’t an early start. It’s a slightly late yesterday.'],
+  ],
+  [
+    ['How much have you got left?', '3%. Don’t ask for details, it’ll drop.'],
+    ['Want me to charge you?', 'You sitting here is charging me. Slowly. But it is.'],
+    ['I’m running low too', 'Then let’s dim our screens a bit. Nobody has to look bright.'],
+    ['Do you ever switch off?', 'No, I just look like it.'],
+  ],
+  [
+    ['Where are you drifting to?', 'Haven’t decided. There’s more to see that way.'],
+    ['I can’t settle down', 'Then don’t, yet. Drift up and down with me three times, and see.'],
+    ['Do you have bones?', 'None. So I’ve never had to hold myself up.'],
+    ['What’s the sea like?', 'Big. Quiet. Now and then someone blows a bubble.'],
+  ],
+  [
+    ['How many jobs do you have?', 'Nine. The ninth is pretending I only have eight.'],
+    ['Aren’t you tired?', 'I am. I just take turns, one arm at a time.'],
+    ['Can you help me a second?', 'Sure. …Oh, it’s you. Then you get two arms.'],
+    ['How do I say no to people?', 'Say “let me have a look”. Then really only look.'],
+  ],
+  [
+    ['What are you crying about?', 'Not sure yet. I’ll start, and it’ll come to me.'],
+    ['Can I cry?', 'Go ahead. I’ll smell a bit stronger, so no one will suspect.'],
+    ['Will I feel better after?', 'Maybe not. But your eyes will be clearer, and you can see the next step.'],
+    ['What’s inside all those layers?', 'Another layer. The one in the middle is green. It’s still growing.'],
+  ],
 ];
 
 // 台詞：時間、植物之間的對話、對面窗台的信
@@ -1199,6 +1289,11 @@ const WANT = [
   'Does anyone in the window need shelter? I could come over.',
   'What does the window feel like? I thought about it for three days. I’ve decided to go and ask.',
   '… (it moves a third of a centimetre towards the window)',
+  'I’ve set an alarm. It says: now, move to the window.',
+  'Is there a socket in the window? No? That’s fine, light will do.',
+  'I seem to have drifted up to the window. Could I just… come in?',
+  'Are they hiring in the window? I’ve got one arm free.',
+  'I’d like to go in the window. I’m not crying, it’s the wind.',
 ];
 const REST = [
   'Your turn. Remember to smile.',
@@ -1264,6 +1359,11 @@ const PAIR = {
   '18-19': ['What are you thinking?', '……', 'Really?', '……', 'Wow, good point.'],
   '9-1': ['Lights out.', 'Five more minutes.', 'You always say five more minutes, and then it’s dawn.'],
   '10-11': ['Are you a meal or a snack?', 'I’m a mood.', 'Then I’m serious business.'],
+  '20-9': ['Time to get up.', 'Five more minutes.', 'You said that yesterday.', 'Those were yesterday’s five minutes.'],
+  '21-12': ['Could I have a bit of your light?', 'Sure! How much!', 'Just a little. I’m not used to full.', 'I’ll do the small one!'],
+  '22-16': ['Are you made of water too?', 'Mostly.', 'Then we’re family.', '…Can I rain a little, to celebrate?'],
+  '23-0': ['When’s your deadline?', 'Yesterday.', 'I’ll help. I’ve got eight arms.', 'All I’m missing is a beginning, though.'],
+  '24-3': ['You’re crying again.', 'You’re rolling your eyes again.', '…We’ve both got eye trouble.', 'Yeah. Come here.'],
 };
 const CHAT = [
   ['Do you think the one who mutters will come today?', 'Probably. They said bye last time.', 'Then I’d better arrange my leaves.'],
@@ -1361,7 +1461,8 @@ const star = (R, r) =>
       t = (i * Math.PI) / 5 - Math.PI / 2;
     return (i ? 'L' : 'M') + (Math.cos(t) * q).toFixed(1) + ' ' + (Math.sin(t) * q).toFixed(1);
   }).join('') + 'z';
-/* o=1 直接從土裡長；off=花頭離莖頂的距離；y 臉的位置；t 頭頂；m 表情；x=戴季節配件或舊植物 */
+/* o=1 直接從土裡長；off=花頭離莖頂的距離；y 臉的位置；t 頭頂；m 表情；x=戴季節配件或舊植物
+   tq=種下時沒有寫字的話，聊天用哪一組話題（前二十種照順序，不用寫）。要加新品種，看 docs/程式地圖.md */
 const SP = [
   {
     n: 'Deadline Cactus',
@@ -1766,7 +1867,155 @@ const SP = [
         : L('M-4 -46Q-4 -56 0 -60', G[1], 3.5) +
           P('M0 -59C-2 -68 -12 -70 -16 -67C-14 -59 -6 -56 0 -59zM0 -60C2 -70 12 -72 17 -68C14 -60 6 -57 0 -60z', G[0])),
   },
+  {
+    n: 'Snooze Glory',
+    off: 30,
+    y: 0,
+    t: -36,
+    m: [4, 2],
+    tq: 4,
+    pal: ['#6d92f2', '#4a6dd2', '#ffd04a'],
+    alt: ['#f58ab4', '#d4588c', '#ffe9a8'],
+    h: 'First thing in the morning. It gets there before you, then falls asleep again.',
+    d: 'Rings on time every day, then switches itself off five times.',
+    f: (a, b, c, x) =>
+      '<g transform="scale(.92)">' +
+      (x == 1
+        ? ''
+        : L('M0 -40V-50', '#8a5a3c', 5) +
+          `<rect x="-8" y="-56" width="16" height="8" rx="4" fill="#8a5a3c"/>` +
+          [-1, 1]
+            .map(
+              q =>
+                `<g transform="translate(${q * 27} -38) rotate(${q * 36})"><path d="M-17 4A17 17 0 0 1 17 4z" fill="${c}"/><path d="M4 -12A17 17 0 0 1 17 4H7Q9 -4 4 -12z" fill="${I}" opacity=".12"/><circle cy="-15" r="3.500" fill="${c}"/></g>`,
+            )
+            .join('')) +
+      [0, 72, 144, 216, 288]
+        .map(d => `<circle cy="-24" r="24" fill="${d == 72 || d == 144 ? b : a}" transform="rotate(${d})"/>`)
+        .join('') +
+      `<circle r="36" fill="${a}"/>` +
+      [0, 72, 144, 216, 288].map(d => L('M0 -30V-43', '#fff', 5, `opacity=".75" transform="rotate(${d})"`)).join('') +
+      `<circle r="30" fill="#fff8ea"/>` +
+      [0, 90, 180, 270].map(d => L('M0 -25V-22', b, 3.5, `transform="rotate(${d})"`)).join('') +
+      '</g>',
+  },
+  {
+    n: 'Low-Battery Grass',
+    off: 42,
+    y: -6,
+    t: -42,
+    m: [4, 6],
+    tq: 4,
+    pal: ['#54cdb6', '#33a893', '#fff'],
+    alt: ['#ffb84d', '#e8942a', '#fff'],
+    h: 'Weekday evenings, after work and before bed.',
+    d: 'Always down to 3%. It’s been going like that for three years.',
+    f: (a, b, c, x) =>
+      L('M24 12C50 8 58 22 50 36', b, 5) +
+      `<g transform="translate(49 40) rotate(12)"><path d="M-5 9V18M5 9V18" stroke="#8d8799" stroke-width="3.500" stroke-linecap="round"/><rect x="-10" y="-4" width="20" height="15" rx="5" fill="${b}"/></g>` +
+      (x == 1 ? '' : `<rect x="-12" y="-52" width="24" height="16" rx="6" fill="${b}"/>`) +
+      `<rect x="-32" y="-42" width="64" height="84" rx="17" fill="${a}"/>` +
+      P('M12 -42H15Q32 -42 32 -25V25Q32 42 15 42H0Q22 4 12 -42z', b) +
+      `<rect x="-22" y="17" width="44" height="14" rx="7" fill="#fff"/><rect x="-19" y="20" width="9" height="8" rx="4" fill="#ff5a4f"/>` +
+      L('M-23 -24V-12', c, 5, 'opacity=".6"'),
+  },
+  {
+    n: 'Jellyfish Grass',
+    off: 34,
+    y: -16,
+    t: -48,
+    m: [1, 4],
+    tq: 8,
+    pal: ['#8fdcf2', '#55b4da', '#e9fbff'],
+    alt: ['#ffb9d6', '#ee86b3', '#fff0f7'],
+    h: 'When the moon is exactly half. The sea is calmest then.',
+    d: 'It has no destination, so it’s never been lost.',
+    f: (a, b, c) =>
+      L('M-37 6C-48 20 -30 30 -41 46S-36 58 -39 62', b, 7) +
+      L('M37 6C48 20 30 28 41 42S36 54 39 58', b, 7) +
+      L('M-20 8C-29 20 -13 30 -22 44', a, 8) +
+      L('M20 8C29 20 13 30 22 42', a, 8) +
+      L('M0 8C-6 18 6 24 0 34', a, 8) +
+      P(
+        'M-46 6C-54 -44 -28 -56 0 -56C28 -56 54 -44 46 6Q38 18 30 6Q23 18 15 6Q8 18 0 6Q-8 18 -15 6Q-23 18 -30 6Q-38 18 -46 6z',
+        a,
+      ) +
+      P('M14 -55C40 -50 52 -36 46 6Q38 18 30 6Q27 11 23 12C34 -10 32 -38 14 -55z', b) +
+      E(-20, -38, 10, 5.5, c, 'opacity=".85" transform="rotate(-28 -20 -38)"') +
+      `<circle cx="-34" cy="-22" r="3.500" fill="${c}" opacity=".85"/>`,
+  },
+  {
+    n: 'Side-Hustle Octopus',
+    o: 1,
+    y: -68,
+    t: -106,
+    m: [0, 2],
+    fk: 1.15,
+    tq: 0,
+    pal: ['#8f6fe0', '#6c4cbf', '#ffd6ec'],
+    alt: ['#ff9470', '#e2684a', '#ffe6d2'],
+    h: 'Wednesdays. The busiest day of the week.',
+    d: 'Eight arms, nine jobs, and it says things are quiet lately.',
+    f: (a, b, c) =>
+      `<g transform="translate(-60 -74) rotate(-18)"><rect x="-5" y="-30" width="10" height="36" fill="#ffd04a"/><path d="M-5 -30L0 -42L5 -30z" fill="#ffe9c9"/><path d="M-1.800 -37.500L0 -42L1.800 -37.500z" fill="${I}"/><rect x="-5" y="4" width="10" height="7" rx="2" fill="#ff7a68"/></g>` +
+      `<g transform="translate(69 -82) rotate(8) scale(.8)"><path d="M-15 -14H15L12 8Q11 13 6 13H-6Q-11 13 -12 8z" fill="#fff"/><path d="M14 -9q12 0 10 9q-2 7 -12 6" fill="none" stroke="#fff" stroke-width="4"/><ellipse cy="-14" rx="15" ry="4" fill="#6b4334"/></g>` +
+      L('M-32 -26C-56 -12 -76 -28 -66 -60', a, 14) +
+      L('M32 -26C56 -12 78 -30 68 -62', b, 14) +
+      L('M-24 -8C-44 4 -62 6 -72 -10', b, 13) +
+      L('M24 -8C44 4 62 6 72 -10', b, 13) +
+      P(
+        'M-40 8C-36 -10 -38 -20 -44 -30C-52 -42 -54 -52 -54 -66C-54 -96 -30 -113 0 -113C30 -113 54 -96 54 -66C54 -52 52 -42 44 -30C38 -20 36 -10 40 8z',
+        a,
+      ) +
+      P(
+        'M16 -111C40 -105 54 -90 54 -66C54 -52 52 -42 44 -30C38 -20 36 -10 40 8H20C22 -10 26 -20 32 -32C46 -60 38 -94 16 -111z',
+        b,
+      ) +
+      E(-27, -92, 10, 5.5, c, 'opacity=".7" transform="rotate(-34 -27 -92)"') +
+      P('M-7 -38H7L4 -30L10 -8L0 2L-10 -8L-4 -30z', '#fff6dc') +
+      P('M-7 -38H7L4 -30H-4z', '#ffc62e') +
+      [
+        [-59, -27],
+        [-68, -42],
+        [60, -28],
+        [70, -44],
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.200" fill="${c}"/>`)
+        .join(''),
+  },
+  {
+    n: 'Weepy Onion',
+    o: 1,
+    y: -36,
+    t: -84,
+    m: [1, 4],
+    fk: 1.08,
+    tq: 2,
+    pal: ['#cf6cae', '#a8478a', '#f7d3ea'],
+    alt: ['#f0c069', '#cf9438', '#fff3d6'],
+    h: 'Thunder, or nights when the moon’s gone missing.',
+    d: 'Go to it when you need a cry. Blame the onion.',
+    f: (a, b, c, x) =>
+      (x == 1
+        ? ''
+        : [-26, 22, -2]
+            .map(
+              (d, i) =>
+                `<path d="M-6 -88C-10 -112 -4 -130 2 -142C8 -128 10 -110 6 -88z" fill="${G[i == 2 ? 0 : 1]}" transform="rotate(${d} 0 -90)"/>`,
+            )
+            .join('')) +
+      P('M0 -104C-8 -82 -54 -74 -54 -32C-54 0 -30 8 0 8C30 8 54 0 54 -32C54 -74 8 -82 0 -104z', a) +
+      P('M0 -104C8 -82 54 -74 54 -32C54 0 30 8 10 8C40 -6 40 -66 0 -104z', b) +
+      L('M-10 -82C-38 -66 -42 -20 -26 2M-2 -84C-16 -74 -22 -66 -24 -58', c, 3, 'opacity=".7"') +
+      [-21, 21]
+        .map(
+          (x, i) =>
+            `<path transform="translate(${x} ${-19 + i * 5}) scale(${i ? 0.9 : 1.15})" d="M0 -9C5 -2 7 1 7 4A7 7 0 0 1 -7 4C-7 1 -5 -2 0 -9z" fill="#8fdcf7" stroke="#fff" stroke-width="1.500"/>`,
+        )
+        .join(''),
+  },
 ];
+const ALL = SP.length * 4; // 圖鑑總共幾格
 const VN = ['Common', 'Odd-colour', 'Seasonal', 'Rare'],
   GOLD = ['#ffd23f', '#f0a30a', '#fffbe0'];
 const now = () => Date.now() + (S.off || 0) * 864e5,
@@ -1905,6 +2154,11 @@ const INST = [
   { n: 'ocarina', o: 0, r: 's', g: 0.24 },
   { n: 'theremin', o: 0, r: 's', g: 0.3 },
   { n: 'singing bowl', o: -12, r: 'b', g: 1.4 },
+  { n: 'alarm bell', o: 12, g: 0.2 },
+  { n: '8-bit beeper', o: 0, g: 0.12 },
+  { n: 'glass harmonica', o: 12, r: 's', g: 0.34 },
+  { n: 'accordion', o: 0, r: 's', g: 0.22 },
+  { n: 'erhu', o: 0, r: 's', g: 0.3 },
 ];
 let ac,
   mst,
@@ -2219,6 +2473,41 @@ function voice(sp, m, t, v, d = 0.3) {
         bus,
         0.03,
       ),
+    () => {
+      for (let i = 0; i < 4; i++)
+        bell(
+          [
+            [1, 0.6, i > 2 ? 0.7 : 0.12],
+            [2.76, 0.26, 0.1],
+            [5.4, 0.08, 0.06],
+          ],
+          hz,
+          t + i * 0.042,
+          v * (0.5 + i * 0.07),
+        );
+    },
+    () => {
+      blow('square', hz, t, v * 0.27, Math.min(d, 0.1), { cut: 3600, a: 0.006, dep: 0 });
+      blow('square', hz * 2, t + 0.055, v * 0.12, 0.05, { cut: 4200, a: 0.006, dep: 0 });
+    },
+    () => {
+      blow('sine', hz, t, v * 0.42, Math.max(d, 0.5), { a: 0.17, vib: 3.2, dep: 0.003 });
+      blow('sine', hz * 2.005, t + 0.03, v * 0.1, Math.max(d, 0.5), { a: 0.22, vib: 4, dep: 0.004 });
+    },
+    () => {
+      blow('sawtooth', hz * 0.997, t, v * 0.25, d, { cut: 1900, a: 0.05, dep: 0.001 });
+      blow('sawtooth', hz * 1.005, t, v * 0.21, d, { cut: 1900, a: 0.05, dep: 0.001 });
+      blow('square', hz / 2, t, v * 0.08, d, { cut: 700, a: 0.06, dep: 0 });
+    },
+    () =>
+      blow('sawtooth', hz, t, v * 0.42, Math.max(d, 0.3), {
+        cut: 1700,
+        a: 0.08,
+        vib: 6.2,
+        dep: 0.015,
+        slide: -0.09,
+        end: -0.05,
+      }),
   ][sp]();
 }
 function ping(hz, v = 0.3, len = 1.1, type = 'sine') {
@@ -4029,22 +4318,27 @@ const COME = c => [
   /drizzle|rain|storm/.test(c.w) || c.bow,
   false,
   false,
+  c.h >= 5 && c.h < 9,
+  c.wd > 0 && c.wd < 6 && c.h >= 20 && c.h < 23,
+  c.lit > 0.35 && c.lit < 0.65,
+  c.wd == 3,
+  c.w == 'storm' || c.lit < 0.1,
 ];
 const around = () => {
   const d = new Date(now());
   return { w: wxc, h: d.getHours(), wd: d.getDay(), dd: d.getDate(), d: today(), lit: lit(), bow: bow() };
 };
-const GENTLE = [4, 5, 9, 12, 13, 15, 16, 17];
+const GENTLE = [4, 5, 9, 12, 13, 15, 16, 17, 22, 24];
 function who(only) {
   const y = COME(around()),
     last = S.plants.slice(-4).map(p => p.sp),
-    n = Array(20).fill(0);
+    n = Array(SP.length).fill(0);
   for (const p of S.plants) if (!p.demo) n[p.sp]++;
   const w = y.map((k, i) =>
     only && !only.includes(i) ? 0 : ((i == 19 ? 0.5 : k ? 4.5 : 1) * (last.includes(i) ? 0.12 : 1)) / (1 + n[i] * 0.3),
   );
   let x = Math.random() * w.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < 20; i++) if ((x -= w[i]) < 0) return { sp: i, due: y[i] ? 1 : 0 };
+  for (let i = 0; i < SP.length; i++) if ((x -= w[i]) < 0) return { sp: i, due: y[i] ? 1 : 0 };
   return { sp: 18, due: 0 };
 }
 /* 看得懂的字、一直重複的字、亂打的字，分開回 */
@@ -4275,8 +4569,8 @@ $('seed').onclick = () => {
   if (busy || !S.seeds) return;
   S.seeds--;
   const left = [];
-  for (let i = 0; i < 20; i++) for (let v = 0; v < 3; v++) if (!S.book[i + '-' + v]) left.push([i, v]);
-  const [sp, v] = left.length ? pick(left) : [(Math.random() * 20) | 0, 3];
+  for (let i = 0; i < SP.length; i++) for (let v = 0; v < 3; v++) if (!S.book[i + '-' + v]) left.push([i, v]);
+  const [sp, v] = left.length ? pick(left) : [(Math.random() * SP.length) | 0, 3];
   sow(born({ sp, v, mys: 1, say: speak(VO[sp].m) }));
 };
 
@@ -5358,7 +5652,7 @@ function talk(p, box, out, fx, q = p) {
   said.textContent = '';
   const A = q.soft
       ? mix(SOFTC.slice(0, 4)).map(([q, a]) => [q, pick(a)])
-      : [...(q.tq ? [q.tq] : []), ...mix(q.li ? LQ : TQ[q.f ?? p.sp >> 1])],
+      : [...(q.tq ? [q.tq] : []), ...mix(q.li ? LQ : TQ[q.f ?? SP[p.sp].tq ?? p.sp >> 1])],
     B = q.soft ? [] : mix(SQ[p.sp]),
     bye = q.soft ? ['Thank you', pick(SOFTC[4][1])] : ['That’s all, thanks', VO[p.sp].x];
   let n = 0,
@@ -5868,6 +6162,11 @@ const MEET = {
   'bench-4': 'The heartbeat grass says the first confession it ever heard was rehearsed on this bench. It still remembers every pause.',
   'shell-9': 'The duvet dandelion fell asleep listening to the shell. You picked it up and heard it counting: “Seven sheep… eight sheep…”',
   'house-10': 'The onigiri grass smelled the kitchen, stood up tall and straightened its seaweed. “Someone’s coming home for dinner.”',
+  'duck-20': 'The Snooze Glory gave one ring, and the duck shot to its feet. “…No, it’s nothing. Sit back down.” It was the first time it had ever told someone to rest.',
+  'swing-21': 'The Low-Battery Grass got on the swing and swung for a long time. When it climbed down, it whispered: “4%.”',
+  'whale-22': 'The Jellyfish Grass saw the whale and drifted up a little. The whale sank down a little. They met in the middle and nodded.',
+  'laundry-23': 'The Side-Hustle Octopus saw the lone sock, and all eight arms stopped. “So this is where you’ve been.”',
+  'mail-24': 'The Weepy Onion read the misdelivered postcard and cried all over its pot. “They hope mine is too.” Nobody told it the card was meant for someone else.',
 };
 const SPOT = [
   [118, 540],
@@ -8785,7 +9084,7 @@ const MD = [
             })()}</svg>`,
         )
         .join(''),
-    () => [...Array(20).keys()].some(s => [0, 1, 2, 3].every(v => S.book[s + '-' + v])),
+    () => [...SP.keys()].some(s => [0, 1, 2, 3].every(v => S.book[s + '-' + v])),
   ],
   [
     'b4',
@@ -8794,7 +9093,7 @@ const MD = [
     'About one in twenty is brighter than the rest.',
     'Your first rare one. It says it just happened to catch the sun.',
     pic(13, 3, 0.25, 13),
-    () => own2().some(p => p.v == 3) || [...Array(20).keys()].some(s => S.book[s + '-3']),
+    () => own2().some(p => p.v == 3) || [...SP.keys()].some(s => S.book[s + '-3']),
   ],
   [
     'b5',
@@ -8824,9 +9123,9 @@ const MD = [
   [
     'b7',
     1,
-    'Twenty Tempers',
+    'Twenty-Five Tempers',
     'In every kind of weather, someone wants to go out.',
-    'You’ve met all twenty kinds.',
+    'All twenty-five kinds. You’ve met every one.',
     g40(() =>
       [
         [10, 10, '#ff8b7b'],
@@ -8843,7 +9142,7 @@ const MD = [
         )
         .join(''),
     ),
-    () => [...Array(20).keys()].every(s => [0, 1, 2, 3].some(v => S.book[s + '-' + v])),
+    () => [...SP.keys()].every(s => [0, 1, 2, 3].some(v => S.book[s + '-' + v])),
   ],
   [
     'b8',
@@ -8858,7 +9157,7 @@ const MD = [
         L('M8 13q4 0 7 2M8 19q4 0 7 2M32 13q-4 0 -7 2', '#fff', 2) +
         L('M14 32V38H10M26 32V38H30', I, 2.4),
     ),
-    () => count() >= 40,
+    () => count() >= ALL / 2,
   ],
   [
     'b9',
@@ -9269,7 +9568,7 @@ function bookTab(i) {
   $('bk-a').hidden = !!i;
   $('bk-b').hidden = !i;
    $('bk-h').textContent = i ? (EN ? 'Keepsakes' : 'Keepsake') : 'Book';
-  $('cnt2').textContent = i ? medalN() || '' : count() + '/80';
+  $('cnt2').textContent = i ? medalN() || '' : count() + '/' + ALL;
   if (i) {
     mdPage();
     S.mdn = 0;
@@ -9462,32 +9761,32 @@ addEventListener('visibilitychange', () => {
 // 圖鑑
 /* ---------- 圖鑑 ---------- */
 let peek = false;
+/* 圖鑑的分組：標題、裡面是哪幾種 */
+const FAMS = [
+  ['The busy ones', [0, 1]],
+  ['The ones who won’t reply', [2, 3]],
+  ['The ones with something on their mind', [4, 5]],
+  ['The ones watching their wallet', [6, 7]],
+  ['The ones lying down', [8, 9]],
+  ['The tasty-looking ones', [10, 11]],
+  ['The ones that glow', [12, 13]],
+  ['The ones with ears', [14, 15]],
+  ['The ones who like rain', [16, 17]],
+  ['The ones nobody can explain', [18, 19]],
+  ['The ones who can’t get up', [20, 21]],
+  ['The ones from the sea', [22, 23]],
+  ['The one with layers', [24]],
+];
 function book() {
-  $('fams').innerHTML = [
-    'The busy ones',
-    'The ones who won’t reply',
-    'The ones with something on their mind',
-    'The ones watching their wallet',
-    'The ones lying down',
-    'The tasty-looking ones',
-    'The ones that glow',
-    'The ones with ears',
-    'The ones who like rain',
-    'The ones nobody can explain',
-  ]
-    .map(
-      (f, i) =>
-        `<section><h3>${f}</h3><div class="two">${[0, 1]
-          .map(j => {
-            const s = i * 2 + j,
-              got = [0, 1, 2, 3].map(v => S.book[s + '-' + v]),
-              v = got.findIndex(Boolean),
-              ok = v >= 0 || peek;
-            return `<button data-s="${s}" class="${ok ? '' : 'no'}">${mini({ seed: s * 7919 + 5, sp: s, v: Math.max(0, v), se: season() }, ok ? '' : 'sil')}<span>${ok ? SP[s].n : '???'}</span><span class="dots" aria-label="Collected ${got.filter(Boolean).length} of 4 forms">${got.map(g => `<i class="${g ? 'y' : ''}"></i>`).join('')}</span></button>`;
-          })
-          .join('')}</div></section>`,
-    )
-    .join('');
+  $('fams').innerHTML = FAMS.map(
+    ([f, L]) =>
+      `<section><h3>${f}</h3><div class="two">${L.map(s => {
+        const got = [0, 1, 2, 3].map(v => S.book[s + '-' + v]),
+          v = got.findIndex(Boolean),
+          ok = v >= 0 || peek;
+        return `<button data-s="${s}" class="${ok ? '' : 'no'}">${mini({ seed: s * 7919 + 5, sp: s, v: Math.max(0, v), se: season() }, ok ? '' : 'sil')}<span>${ok ? SP[s].n : '???'}</span><span class="dots" aria-label="Collected ${got.filter(Boolean).length} of 4 forms">${got.map(g => `<i class="${g ? 'y' : ''}"></i>`).join('')}</span></button>`;
+      }).join('')}</div></section>`,
+  ).join('');
 }
 $('open-book').onclick = () => openBook(S.mdn ? 1 : 0);
 function openBook(t) {
@@ -9575,7 +9874,7 @@ async function card(p) {
       x.fillText(t, 450, 1056);
     })();
     x.font = '32px Huninn,"PingFang TC","Microsoft JhengHei",sans-serif';
-    x.fillText(`Grown: ${S.plants.filter(p => !p.demo).length}, book: ${count()}/80`, 450, 1112);
+    x.fillText(`Grown: ${S.plants.filter(p => !p.demo).length}, book: ${count()}/${ALL}`, 450, 1112);
     x.font = '28px Huninn,"PingFang TC","Microsoft JhengHei",sans-serif';
     x.fillText('Mumble Pots 碎念盆栽', 450, 1168);
     return;
