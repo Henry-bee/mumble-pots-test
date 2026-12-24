@@ -7726,7 +7726,7 @@ function gateArt() {
           .join('')}${P('M240 399l-11 -6v12zM240 399l11 -6v12z', '#e8505b') + O(240, 399, 3.5, '#c23a48')}`
       : R(222, 370, 36, 28, 5, '#fff3b8') + O(234, 384, 2.4, I) + O(246, 384, 2.4, I) + L('M236 390q4 3 8 0', I, 2)
   }
-    ${R(212, 424, 56, 25, 4, '#fff4e2') + L('M220 424L240 412L260 424', '#fff4e2', 2)}<text x="240" y="442" font-size="${EN ? 12.5 : 15}" text-anchor="middle" fill="${I}" font-family="Huninn,'PingFang TC','Microsoft JhengHei',sans-serif">碎念中</text>${O(270, 464, 5.5, '#ffd460') + O(268.5, 462.5, 1.8, '#fff')}</g></g>
+    ${(EN ? R(205, 424, 70, 25, 4, '#fff4e2') : R(212, 424, 56, 25, 4, '#fff4e2')) + L('M220 424L240 412L260 424', '#fff4e2', 2)}<text x="240" y="442" font-size="${EN ? 12 : 15}" text-anchor="middle" fill="${I}" font-family="Huninn,'PingFang TC','Microsoft JhengHei',sans-serif">碎念中</text>${O(270, 464, 5.5, '#ffd460') + O(268.5, 462.5, 1.8, '#fff')}</g></g>
   ${R(180, 504, 120, 13, 4, '#e6cdb6') + R(172, 515, 136, 12, 4, '#d2b698')}<g class="qs">${R(172, 511, 136, 7, 3, '#fff')}</g>
   ${H('mat', '門墊', P('M196 536H284L294 560H186z', '#c96d45') + L('M202 542H278M196 554H284', '#e8a27c', 3), 'M180 528H300V568H180z')}
   ${H('bell', '門鈴', '<g transform="translate(-3 -34)">' + L('M304 372v12', '#7a4a2a', 4) + P('M292 402Q292 384 304 384Q316 384 316 402L320 408H288z', '#ffc62e') + P('M304 384Q316 384 316 402L320 408H306z', '#e0a010') + O(304, 411, 4, '#7a4a2a') + R(296, 366, 16, 7, 3, '#7a4a2a') + '</g>', 'M282 322H320V392H282z')}
