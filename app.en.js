@@ -2059,7 +2059,18 @@ function wear(s, t, y) {
   return `<g transform="translate(2 ${t + 6}) rotate(-14)">${P('M0 4L-6 -8L-20 -8L-13 -18L-20 -30L-7 -27L0 -42L7 -27L20 -30L13 -18L20 -8L6 -8z', '#f0703a', 'stroke="#f0703a" stroke-width="4" stroke-linejoin="round"') + L('M0 6V-28M0 -14L-9 -20M0 -14L9 -20', '#c04a1c', 2.4)}</g>`;
 }
 
-function body(p, g) {
+/* 老朋友的小孩：一開始小小一株，交情滿了就跟大的一樣高 */
+const body = (p, g) => {
+  const s = plantArt(p, g);
+  return p.kid && s ? `<g transform="scale(${(0.62 + 0.38 * Math.min(1, (p.fp || 0) / 58)).toFixed(2)})">${s}</g>` : s;
+};
+/* 老朋友的小愛心牌：掛在花盆左邊；住花園的改成插一支小木牌 */
+const HTAG =
+    `<circle r="13" fill="#fff8ea" stroke="${I}" stroke-opacity=".16" stroke-width="1.500"/>` +
+    P('M0 8.500C-11 1 -9 -7.500 -4 -7.500Q0 -7.500 0 -3.500Q0 -7.500 4 -7.500C9 -7.500 11 1 0 8.500z', '#ff6f61'),
+  POTTAG = `<g transform="translate(-25 37) scale(1.320)">${L('M0 -22V-12', '#fff8ea', 2.6)}${HTAG}</g>`,
+  STAKE = `<g transform="translate(-44 -26) rotate(-7) scale(1.250)">${L('M0 12V28', '#8a5a3c', 3.6)}${HTAG}</g>`;
+function plantArt(p, g) {
   if (g <= 0) return '';
   const s = SP[p.sp],
     r = rng(p.seed);
@@ -2123,7 +2134,7 @@ function pot(p, bump) {
 }
 const full = (p, g, bump) => {
   const [x, y] = pot(p, bump);
-  return `${x}<g class="sway">${body(p, g)}</g>${y}${p.toy != null && ITEM[p.toy] ? `<g transform="translate(22 24) scale(1.350)">${ITEM[p.toy][5]}</g>` : ''}`;
+  return `${x}<g class="sway">${body(p, g)}</g>${y}${p.of ? POTTAG : ''}${p.toy != null && ITEM[p.toy] ? `<g transform="translate(22 24) scale(1.350)">${ITEM[p.toy][5]}</g>` : ''}`;
 };
 const mini = (p, cls = '') =>
   `<svg viewBox="-86 -186 172 264" class="${cls}" aria-hidden="true">${full(p, 1)}${p.wd && p.wd === today() ? DEW : ''}</svg>`;
@@ -3488,11 +3499,13 @@ function show() {
   const m = mode();
   for (const k of ['idle', 'water', 'bloom']) $('p-' + k).hidden = k != m;
   if (m == 'water')
-    $('wtitle').textContent = cur.mys
-      ? 'This seed is a bit mysterious'
-      : cur.mute
-        ? 'It waited for you to say something, then grew by itself'
-        : 'It’s drinking up your words';
+    $('wtitle').textContent = cur.by
+      ? `This is ${cur.by}’s gift to you`
+      : cur.mys
+        ? 'This seed is a bit mysterious'
+        : cur.mute
+          ? 'It waited for you to say something, then grew by itself'
+          : 'It’s drinking up your words';
   if (m == 'bloom') {
     $('pname').textContent = title(cur);
     $('isnew').hidden = !!S.book[cur.sp + '-' + cur.v];
@@ -3507,8 +3520,7 @@ function show() {
   }
   $('fill').style.width = (cur ? cur.g * 100 : 0) + '%';
   $('cnt').textContent = count();
-  $('seed').hidden = !S.seeds;
-  $('seed').textContent = 'Mystery seed ×' + S.seeds;
+  seedUI();
   sill();
   world();
   draw();
@@ -3565,8 +3577,8 @@ function bubble(p, txt, quiet) {
   const n = document.createElement('small');
   n.textContent = p.name;
   t.append(n, txt || p.say);
-  $('pop-see').textContent = fresh(p) ? 'It has news' : 'Visit';
-  o.className = quiet ? 'mute' : '';
+  $('pop-see').textContent = gifty(p) ? 'It has something' : fresh(p) ? 'It has news' : 'Visit';
+  o.className = quiet ? 'mute' : gifty(p) ? 'gift' : '';
   o.hidden = false;
   o.style.animation = 'none';
   o.offsetWidth;
@@ -3614,8 +3626,8 @@ function tag(p, txt) {
   }
   if (p) {
     s.textContent = p.name + ': ' + (txt || p.say);
-    const n = fresh(p);
-    b.textContent = n ? 'It has news' : 'Visit';
+    const n = gifty(p) || fresh(p);
+    b.textContent = gifty(p) ? 'It has something' : n ? 'It has news' : 'Visit';
     if (n) b.style.background = 'var(--sun)';
     b.onclick = () => detail(p);
     t.append(s, b);
@@ -4566,7 +4578,12 @@ function sow(p) {
 /* ---------- 神秘種子與廣告 ---------- */
 
 $('seed').onclick = () => {
-  if (busy || !S.seeds) return;
+  if (busy) return;
+  if (S.gs?.length) {
+    sow(palSeed(S.gs.shift()));
+    return;
+  }
+  if (!S.seeds) return;
   S.seeds--;
   const left = [];
   for (let i = 0; i < SP.length; i++) for (let v = 0; v < 3; v++) if (!S.book[i + '-' + v]) left.push([i, v]);
@@ -4968,6 +4985,9 @@ $('band').onclick = e => {
 let shown = null;
 function detail(p) {
   shown = p;
+  meet(p);
+  const gv = gifty(p);
+  if (gv) givePal(p);
   potRow(p);
   toyRow(p);
   $('pl-pic').innerHTML = E(0, 77, 56, 6, I, 'opacity=".22"') + full(p, 1);
@@ -4978,9 +4998,13 @@ function detail(p) {
     (EN ? VN[p.v].toLowerCase() : VN[p.v]) +
     ' form, plays the ' +
     INST[p.sp].n +
-    (p.at ? (EN ? ', planted ' + dateOf(p.at) : ', ' + dateOf(p.at) + '') : p.demo ? ', sample' : '');
+    (p.at ? (EN ? ', planted ' + dateOf(p.at) : ', ' + dateOf(p.at) + '') : p.demo ? ', sample' : '') +
+    (p.by ? (EN ? ', from ' + p.by : ', ' + p.by + '') : '');
   const h = heard?.id === p.id ? heard : p;
-  $('pl-say').textContent = quo(h != p || !longing(p) ? h.say : WANT[p.sp]);
+  $('pl-say').textContent = quo(gv ? pick(PALGIVE) : h != p || !longing(p) ? h.say : WANT[p.sp]);
+  $('pl-gift').hidden = !gv;
+  $('pl-gift').lastElementChild.textContent = `You got ${p.name}’s seed. It’s by the writing box.`;
+  $('pl-bh').textContent = p.of ? 'Old friend' : 'Friendship';
   const W = inWin(p) >= 0;
   $('pl-move').textContent = W ? 'To garden' : 'Put in window';
   $('pl-swap').hidden = !W;
@@ -4990,7 +5014,6 @@ function detail(p) {
   $('pl-dress').hidden = $('pl-pots').hidden && $('pl-toys').hidden;
   $('pl-text').hidden = !p.text;
   $('pl-text').textContent = p.text ? 'On the back: ' + p.text : '';
-  meet(p);
   talk(p, $('talk2'), $('pl-say'), undefined, h);
   const B = (S.bond[p.sp] ??= { r: 0 }),
     u = (B.r = Math.max(B.r || 0, TELL.filter(x => lv(p) >= x).length));
@@ -5089,7 +5112,7 @@ function beds() {
   );
   $('beds').innerHTML = L.map(
     p =>
-      `<button data-id="${esc(p.id)}" aria-label="${esc(title(p))}"><svg viewBox="-80 -190 160 206" aria-hidden="true">${E(0, 4, 40, 10, '#8a5a3c')}${body(p, 1)}${E(-20, 7, 9, 4, '#a06c48') + E(16, 8, 12, 4, '#a06c48')}${p.wd === today() ? `<g transform="translate(0 -44)">${DEW}</g>` : ''}</svg>${longing(p) ? '<b>Me!</b>' : ''}</button>`,
+      `<button data-id="${esc(p.id)}" aria-label="${esc(title(p))}"><svg viewBox="-80 -190 160 206" aria-hidden="true">${E(0, 4, 40, 10, '#8a5a3c')}${body(p, 1)}${p.of ? STAKE : ''}${E(-20, 7, 9, 4, '#a06c48') + E(16, 8, 12, 4, '#a06c48')}${p.wd === today() ? `<g transform="translate(0 -44)">${DEW}</g>` : ''}</svg>${longing(p) ? '<b>Me!</b>' : ''}</button>`,
   ).join('');
   marks();
 }
@@ -5633,6 +5656,7 @@ function mutter(p, tap) {
     if (POKE[pn]) return POKE[pn];
   }
   if (p.soft) return speak(SOFTLY);
+  if (p.of && Math.random() < 0.3) return speak(PAL);
   const c = clock(),
     r = Math.random();
   if (Math.random() < 0.26) {
@@ -5653,7 +5677,7 @@ function talk(p, box, out, fx, q = p) {
   const A = q.soft
       ? mix(SOFTC.slice(0, 4)).map(([q, a]) => [q, pick(a)])
       : [...(q.tq ? [q.tq] : []), ...mix(q.li ? LQ : TQ[q.f ?? SP[p.sp].tq ?? p.sp >> 1])],
-    B = q.soft ? [] : mix(SQ[p.sp]),
+    B = q.soft ? [] : mix(p.of ? [...SQ[p.sp], ...PALQ] : SQ[p.sp]),
     bye = q.soft ? ['Thank you', pick(SOFTC[4][1])] : ['That’s all, thanks', VO[p.sp].x];
   let n = 0,
     now3 = [];
@@ -5783,6 +5807,100 @@ async function tell(p, t) {
   if (!h.soft) hop(b.firstElementChild);
   tag(p, h.say);
   earUI();
+}
+
+// 老朋友：交情滿了以後的種子、小愛心牌、只跟老朋友說的話
+/* p.of=1 已經是老朋友，種子給過了。S.gs 是還沒種下的種子，記著是誰給的。
+   長出來的：p.by 誰給的；p.kid=1 是它的小孩，跟著交情慢慢長大 */
+const gifty = p => !!p && !p.demo && !p.of && lv(p) > 5;
+const PALGIVE = ['This is for you. I grew it myself.', 'I’ve been saving this for ages. Here.', 'Hold out your hand. …Don’t say thank you, I’ll get shy.'];
+/* 平常碎念的時候，偶爾說的 */
+const PAL = [
+  'Have you eaten today? Don’t answer. Just go and eat.',
+  'We’re close enough now to stare into space together.',
+  'You don’t have to be funny every time.',
+  'It’s fine to be late. I’m not going anywhere.',
+  'Drink some water. I mean it this time.',
+  'You’ve been holding on for ages. You can stop here for today.',
+  'Being quiet still counts as coming.',
+  'No need to bring anything. Just bring yourself.',
+  'Here’s a secret: when no one’s around, I practise being taller.',
+  'I was a bit scared of you at first. Now I’m only scared you’ll forget to sleep.',
+  'I’ve kept a patch of soil for your worries. It’s always there.',
+  'Next door asked who you are. I said, one of us.',
+];
+/* 接著聊的時候，多出來的話題 */
+const PALQ = [
+  ['How long have we known each other?', 'Long enough that I can tell when you’re pretending to be fine.'],
+  ['How have you been?', 'Good. A bit better now you’ve asked.'],
+  ['What do you do when I’m not here?', 'Grow leaves, catch the sun, save your seat.'],
+  ['Thanks for always being here', 'I’m a pot plant. Being here is what I do best.'],
+];
+function givePal(p) {
+  p.of = 1;
+  const { name: n, sp, v, se, seed, pot, old, c } = p;
+  (S.gs ||= []).push({ n, sp, v, se, seed, pot, old, c });
+  save();
+  seedUI();
+  row();
+  setTimeout(() => {
+    chime();
+    tap('ok');
+  }, 350);
+}
+function seedUI() {
+  const q = S.gs?.[0];
+  $('seed').hidden = !q && !S.seeds;
+  $('seed').textContent = q ? `${q.n}’s seed` : 'Mystery seed ×' + S.seeds;
+}
+/* 老朋友給的種子會長出誰。種下去的時候才決定：
+   1 同品種還沒收集到的樣子（稀有排最後）→ 2 介紹朋友：別的品種還缺的 → 3 全部收滿了：它的小孩 */
+function palSeed(q) {
+  const lack = s => [0, 1, 2, 3].filter(v => !S.book[s + '-' + v]),
+    one = s => {
+      const a = lack(s),
+        c = a.filter(v => v < 3);
+      return c.length ? pick(c) : a[0];
+    },
+    n = q.n,
+    o = { by: n, mys: 1 };
+  if (lack(q.sp).length)
+    return born({
+      ...o,
+      sp: q.sp,
+      v: one(q.sp),
+      say: pick([`${n} says you’re missing one of me.`, `${n} sent me. It says you listen first and water second.`]),
+    });
+  const all = [...SP.keys()].filter(s => lack(s).length);
+  if (all.length) {
+    const pals = Object.keys(PAIR)
+        .map(k => k.split('-').map(Number))
+        .filter(k => k.includes(q.sp))
+        .flat(),
+      fresh4 = all.filter(s => lack(s).length > 3),
+      near = a => a.filter(s => pals.includes(s)),
+      sp = pick([near(fresh4), fresh4, near(all), all].find(a => a.length));
+    return born({
+      ...o,
+      sp,
+      v: one(sp),
+      say: pick([`${n} told me to come. It says it’s good here.`, `${n} says someone here listens to plants. Really?`]),
+    });
+  }
+  const k = 'Little ',
+    { sp, v, se, seed, pot, old, c } = q;
+  return born({
+    ...o,
+    sp,
+    v,
+    se,
+    seed,
+    kid: 1,
+    ...(pot ? { pot } : {}),
+    ...(old ? { old, c } : {}),
+    name: n.startsWith(k) ? pick(NICK) : [...(k + n)].slice(0, 16).join(''),
+    say: pick([`I’m ${n}’s kid. It says there’s a good listener in this house.`, `${n} says I look just like it. I think I’m cuter.`]),
+  });
 }
 
 // 散步：六個地方、可以摸的東西、地圖
@@ -8471,7 +8589,9 @@ function arrive() {
         !taking &&
         !playing
       ) {
-        bubble(pick(W), pick(night() ? HI.night : HI[wxc]), 1);
+        const g = W.find(gifty);
+        if (g) bubble(g, 'I’ve got something for you.');
+        else bubble(pick(W), pick(night() ? HI.night : HI[wxc]), 1);
         touched = Date.now();
       }
     }, 520);
