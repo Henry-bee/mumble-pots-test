@@ -3224,6 +3224,7 @@ function show() {
   world();
   draw();
   guideUI();
+  earUI();
 }
 function view() {
   const v = !!(cur || pre);
@@ -3253,6 +3254,7 @@ function row() {
   $('open-garden').classList.toggle('call', g.some(longing));
   canUI();
   marks();
+  earUI();
 }
 const cell = p => $('grid').children[inWin(p)]?.firstElementChild;
 let moving = null,
@@ -3958,10 +3960,16 @@ function limitUI() {
     o.className = left ? '' : 'full';
     o.style.setProperty('--f', Math.round(f * 100) + '%');
     const s = cutN
-        ? `That’s too long for one pot. Only the first ${MAXC} characters went in.`
+        ? listener()
+          ? `Too much for one go. The first ${MAXC} characters went in.`
+          : `That’s too long for one pot. Only the first ${MAXC} characters went in.`
         : left
-          ? `Nearly full. Room for ${left} more characters.`
-          : 'This pot’s full. Plant it, then start another if there’s more.',
+          ? listener()
+            ? `Nearly full. Room for ${left} more characters.`
+            : `Nearly full. Room for ${left} more characters.`
+          : listener()
+            ? 'That’s full. Read this out first, then write some more.'
+            : 'This pot’s full. Plant it, then start another if there’s more.',
       b = o.lastElementChild;
     if (b.textContent != s) b.textContent = s;
   }
@@ -4124,24 +4132,13 @@ const FEEL = {
     'I read it out loud. The one next door laughed for three seconds.',
   ],
 };
-function grow(t) {
-  if (!t) {
-    const q = Math.random() < 0.5 ? { sp: 19 } : who();
-    return born({ ...q, v: roll(), say: speak(MUTE), mute: 1 });
-  }
-  if (SOFT.test(t))
-    return born({
-      ...who(GENTLE),
-      v: Math.random() < 0.25 ? 1 : 0,
-      say: speak(SOFTLY),
-      name: pick(['Crumb', 'Bubble', 'Edamame', 'Pomelo']),
-      soft: 1,
-    });
-  const z = feel(t),
-    q = who();
+/* 怎麼回你：只看你寫了什麼。種新的、念給家裡的聽，都用這個 */
+function answer(t) {
+  if (SOFT.test(t)) return { say: speak(SOFTLY), soft: 1 };
+  const z = feel(t);
   if (z) {
     const A = FEEL[z.k](z.u, z.n);
-    return born({ ...q, v: roll(), say: speak(A), alts: A, f: 9, li: 1 });
+    return { say: speak(A), alts: A, f: 9, li: 1 };
   }
   const f = classify(t);
   let tr = TRIG.filter(x => x[0].test(t));
@@ -4149,7 +4146,22 @@ function grow(t) {
   const T = tr.length ? pick(tr) : null,
     li = !T && f == 9 && t.length > 4 ? 1 : 0,
     A = T ? T[1] : li ? LISTEN : FAM[f].s;
-  return born({ ...q, v: roll(), say: speak(A), alts: A, f, li, ...(T ? { tq: T[2] } : {}) });
+  return { say: speak(A), alts: A, f, li, ...(T ? { tq: T[2] } : {}) };
+}
+function grow(t) {
+  if (!t) {
+    const q = Math.random() < 0.5 ? { sp: 19 } : who();
+    return born({ ...q, v: roll(), say: speak(MUTE), mute: 1 });
+  }
+  const a = answer(t);
+  if (a.soft)
+    return born({
+      ...who(GENTLE),
+      v: Math.random() < 0.25 ? 1 : 0,
+      name: pick(['Crumb', 'Bubble', 'Edamame', 'Pomelo']),
+      ...a,
+    });
+  return born({ ...who(), v: roll(), ...a });
 }
 /* 只記字數，不記內容 */
 function note(t) {
@@ -4185,17 +4197,26 @@ $('plant').onclick = async () => {
     careOpen();
     return;
   }
+  const L = listener();
+  if (L) {
+    tell(L, t);
+    return;
+  }
   busy = true;
   note(t);
   const p = grow(t);
   if (t && $('keeptext').checked) p.text = t;
   pre = p;
   draw();
-  const a = w.getBoundingClientRect(),
-    m = $('main').getBoundingClientRect(),
-    u = Math.min(m.width / 260, m.height / 300),
-    tx = m.left + m.width / 2,
-    ty = m.bottom - 88 * u,
+  const m = $('main').getBoundingClientRect(),
+    u = Math.min(m.width / 260, m.height / 300);
+  await flyWords(t, m.left + m.width / 2, m.bottom - 88 * u);
+  sow(p);
+};
+/* 字從輸入框飛到 (tx, ty)，輸入框清空 */
+async function flyWords(t, tx, ty) {
+  const w = $('worry'),
+    a = w.getBoundingClientRect(),
     ch = [...t].filter(c => c.trim()).slice(0, 36);
   w.value = '';
   hint();
@@ -4236,8 +4257,7 @@ $('plant').onclick = async () => {
         );
       }),
     );
-  sow(p);
-};
+}
 function sow(p) {
   cur = p;
   pre = null;
@@ -4424,7 +4444,9 @@ const slot = () => {
   return i >= 0 ? i : S.win.findIndex(x => byId(x)?.demo);
 };
 function finish() {
-  const { g, mys, mute: q, bud, alts, due, ...p } = cur;
+  const { g, mys, mute: q, bud, alts, due, ...p } = cur,
+    pd = potDay();
+  if (!mys && !bud) pd.n++;
   p.since = today();
   S.plants.push(p);
   S.book[p.sp + '-' + p.v] = 1;
@@ -4560,9 +4582,12 @@ $('grid').onclick = e => {
     return;
   }
   if (!p) {
-    tag(null, 'This spot’s empty. Write a line and someone will move in.');
+    tag(null, listener() ? 'Empty spot, saved for whoever comes tomorrow' : 'This spot’s empty. Write a line and someone will move in.');
     return;
   }
+  heard = null;
+  earId = p.demo ? null : p.id;
+  earUI();
   sing(p);
   hop(b.firstElementChild);
   gone = null;
@@ -4579,7 +4604,10 @@ const hush = () => {
     b.setAttribute('aria-label', mute ? 'Sound on' : 'Mute');
     b.setAttribute('aria-pressed', mute);
   }
+  earphones();
 };
+/* 耳機的提示：門口一次、第一次合奏一次，之後只留在設定裡。S.hp　1 門口看過了、2 都說過了 */
+const earphones = () => ($('g-hp').hidden = mute || !!S.hp);
 $('snd').onclick = () => {
   mute = !mute;
   S.mute = mute;
@@ -4631,6 +4659,14 @@ $('band').onclick = e => {
         ].join(', '),
     );
   else tag();
+  if (playing && S.hp !== 2) {
+    S.hp = 2;
+    save();
+    setTimeout(() => {
+      if (playing && !document.querySelector('dialog[open]'))
+        bubble(pick(win().filter(Boolean)), 'Got headphones? Put them on. The quiet ones are trying hard too.', 1);
+    }, 2600);
+  }
 };
 
 // 單株的頁面
@@ -4649,7 +4685,8 @@ function detail(p) {
     ' form, plays the ' +
     INST[p.sp].n +
     (p.at ? (EN ? ', planted ' + dateOf(p.at) : ', ' + dateOf(p.at) + '') : p.demo ? ', sample' : '');
-  $('pl-say').textContent = quo(longing(p) ? WANT[p.sp] : p.say);
+  const h = heard?.id === p.id ? heard : p;
+  $('pl-say').textContent = quo(h != p || !longing(p) ? h.say : WANT[p.sp]);
   const W = inWin(p) >= 0;
   $('pl-move').textContent = W ? 'To garden' : 'Put in window';
   $('pl-swap').hidden = !W;
@@ -4660,7 +4697,7 @@ function detail(p) {
   $('pl-text').hidden = !p.text;
   $('pl-text').textContent = p.text ? 'On the back: ' + p.text : '';
   meet(p);
-  talk(p, $('talk2'), $('pl-say'));
+  talk(p, $('talk2'), $('pl-say'), undefined, h);
   const B = (S.bond[p.sp] ??= { r: 0 }),
     u = (B.r = Math.max(B.r || 0, TELL.filter(x => lv(p) >= x).length));
   save();
@@ -4728,7 +4765,13 @@ $('pl-move').onclick = () => {
 
 // 花園
 /* ---------- 花園 ---------- */
-let gk = 'all';
+let gk = 'all',
+  dryAt = 0;
+/* 上方那行話。on：有人在說話、或正在澆水，變成貼在上面的泡泡，往下捲也看得到 */
+function gSay(t, on = 1) {
+  $('gd-t').textContent = t;
+  $('gd-t').classList.toggle('on', !!on);
+}
 function beds() {
   const all = garden(),
     w = all.filter(longing),
@@ -4740,13 +4783,16 @@ function beds() {
     b.setAttribute('aria-pressed', b.dataset.k == gk);
     if (b.dataset.k == 'want') b.textContent = 'Wants window ' + w.length;
   }
-  $('g-t').textContent = !all.length
-    ? 'The garden’s still empty. Once the window has nine plants, new ones will move in here.'
-    : !L.length
-      ? 'Nobody here at the moment.'
-      : w.length
-        ? 'The ones with a hand up have been out here for three days or more and would like a turn in the window.'
-        : 'Everyone’s doing fine. Tap one to chat, or put it in the window.';
+  gSay(
+    !all.length
+      ? 'The garden’s still empty. Once the window has nine plants, new ones will move in here.'
+      : !L.length
+        ? 'Nobody here at the moment.'
+        : w.length
+          ? 'The ones with a hand up have been out here for three days or more and would like a turn in the window.'
+          : 'All doing fine. Tap one to chat or move it.',
+    0,
+  );
   $('beds').innerHTML = L.map(
     p =>
       `<button data-id="${esc(p.id)}" aria-label="${esc(title(p))}"><svg viewBox="-80 -190 160 206" aria-hidden="true">${E(0, 4, 40, 10, '#8a5a3c')}${body(p, 1)}${E(-20, 7, 9, 4, '#a06c48') + E(16, 8, 12, 4, '#a06c48')}${p.wd === today() ? `<g transform="translate(0 -44)">${DEW}</g>` : ''}</svg>${longing(p) ? '<b>Me!</b>' : ''}</button>`,
@@ -4765,7 +4811,8 @@ $('open-garden').onclick = () => {
   }
   beds();
   canUI();
-  if (rf) $('g-t').textContent = 'It’s raining. The garden can filled itself.';
+  if (rf) gSay('It’s raining. The garden can filled itself.');
+  dryAt = 0;
   $('d-garden').showModal();
   $('d-garden').scrollTop = 0;
 };
@@ -4776,12 +4823,21 @@ $('g-f').onclick = e => {
     beds();
   }
 };
+const DRYW = ['Out of water? That’s all right. I can wait.', 'The can’s empty. Come back to me once it’s filled up.', 'No water left. I’m not thirsty yet, so let the others go first.'];
 $('beds').onclick = e => {
   const b = e.target.closest('[data-id]');
   if (b) {
     const p = byId(b.dataset.id);
     if (sip == 'g') {
       water(p, b);
+      return;
+    }
+    /* 水剛用完又點下一盆：說一聲，不要直接跳去單株的頁面 */
+    if (Date.now() - dryAt < 7000 && p.wd !== today()) {
+      gSay(p.name + ': ' + pick(DRYW));
+      hop(b.querySelector('svg'));
+      hop($('can-g'));
+      tap('tick');
       return;
     }
     sing(p);
@@ -4793,9 +4849,6 @@ $('can-g').onclick = () => sipOn('g');
 $('d-garden').addEventListener('close', () => {
   if (sip == 'g') sipOff();
   row();
-});
-$('d-plant').addEventListener('close', () => {
-  if ($('d-garden').open) beds();
 });
 $('d-plant').addEventListener('close', () => {
   if ($('d-garden').open) beds();
@@ -4818,7 +4871,7 @@ const lv = p => STEP.filter(x => (p.fp || 0) >= x).length,
     return ((p.fp || 0) - a) / (STEP[k] - a);
   };
 const cnt = k => ((S.n ||= {})[k] = (S.n[k] || 0) + 1);
-/* h 打招呼、c 聊天、d 喝水、w 散步 */
+/* h 打招呼、c 聊天、d 喝水、w 散步、r 聽你念 */
 function care(p, k, n) {
   if (!p) return 0;
   const d = today();
@@ -4846,7 +4899,12 @@ const hearts = p => {
   ).join('');
 };
 const dayWord = p => {
-  const a = [did(p, 'd') && 'had a drink', did(p, 'c') && 'had a chat', did(p, 'w') && 'went out'].filter(Boolean);
+  const a = [
+    did(p, 'd') && 'had a drink',
+    did(p, 'c') && 'had a chat',
+    did(p, 'w') && 'went out',
+    did(p, 'r') && 'heard you out',
+  ].filter(Boolean);
   return a.length ? 'Today: ' + a.join(', ') + '.' : '';
 };
 /* ---------- 澆水壺：櫥窗和花園各一個，各三份水，四小時補一份 ---------- */
@@ -4909,7 +4967,7 @@ function sipOn(k) {
     if (k == 'w') tag();
     return;
   }
-  const say = t => (k == 'w' ? tag(null, t) : ($('g-t').textContent = t));
+  const say = t => (k == 'w' ? tag(null, t) : gSay(t));
   if (!can(k).n) {
     say(dryWord());
     hop($('can-' + k));
@@ -4947,7 +5005,7 @@ function marks() {
 }
 async function water(p, b) {
   const k = sip,
-    say = t => (k == 'w' ? bubble(p, t, 1) : ($('g-t').textContent = p.name + ': ' + t));
+    say = t => (k == 'w' ? bubble(p, t, 1) : gSay(p.name + ': ' + t));
   touched = Date.now();
   if (p.demo) {
     tag(null, 'This one’s a sample. No watering needed.');
@@ -4960,7 +5018,7 @@ async function water(p, b) {
   }
   const c = can(k);
   if (!c.n) {
-    sipOff();
+    say(k == 'w' ? dryWord() : pick(DRYW));
     return;
   }
   if (c.n == FULL) c.t = now();
@@ -4992,10 +5050,11 @@ async function water(p, b) {
       if (k == 'w') {
         const s = cell(p);
         if (s) s.outerHTML = mini(p);
-      }
+      } else b.querySelector('svg')?.insertAdjacentHTML('beforeend', `<g transform="translate(0 -44)">${DEW}</g>`);
     },
     calm ? 0 : 780,
   );
+  if (!c.n && k == 'g') dryAt = Date.now();
   if (!c.n || !thirsty(k).length)
     setTimeout(
       () => {
@@ -5008,7 +5067,7 @@ async function water(p, b) {
           const s = document.createElement('span');
           s.textContent = t;
           $('tag').append(s);
-        } else $('g-t').textContent = t;
+        } else gSay(t);
       },
       calm ? 60 : 1500,
     );
@@ -5288,7 +5347,8 @@ function mutter(p, tap) {
   }
   return r < 0.3 && c ? speak(c) : r < 0.42 ? p.say : speak(VO[p.sp].m);
 }
-function talk(p, box, out, fx) {
+/* q 是聊天的主題：平常是它自己，剛聽你念完就是那件事 */
+function talk(p, box, out, fx, q = p) {
   const mix = a =>
       a
         .map(x => [Math.random(), x])
@@ -5296,11 +5356,11 @@ function talk(p, box, out, fx) {
         .map(x => x[1]),
     said = out.previousElementSibling;
   said.textContent = '';
-  const A = p.soft
+  const A = q.soft
       ? mix(SOFTC.slice(0, 4)).map(([q, a]) => [q, pick(a)])
-      : [...(p.tq ? [p.tq] : []), ...mix(p.li ? LQ : TQ[p.f ?? p.sp >> 1])],
-    B = p.soft ? [] : mix(SQ[p.sp]),
-    bye = p.soft ? ['Thank you', pick(SOFTC[4][1])] : ['That’s all, thanks', VO[p.sp].x];
+      : [...(q.tq ? [q.tq] : []), ...mix(q.li ? LQ : TQ[q.f ?? p.sp >> 1])],
+    B = q.soft ? [] : mix(SQ[p.sp]),
+    bye = q.soft ? ['Thank you', pick(SOFTC[4][1])] : ['That’s all, thanks', VO[p.sp].x];
   let n = 0,
     now3 = [];
   const next = () => ((n + now3.length) % 2 ? B.shift() || A.shift() : A.shift() || B.shift());
@@ -5330,12 +5390,12 @@ function talk(p, box, out, fx) {
       add(bye[0], () => {
         say(bye, 1);
       });
-    if (!n && p.alts?.length > 1)
+    if (!n && q.alts?.length > 1)
       add(
         'Say it another way',
         () => {
-          p.say = speak(p.alts);
-          out.textContent = quo(p.say);
+          q.say = speak(q.alts);
+          out.textContent = quo(q.say);
           fx?.();
           save();
         },
@@ -5383,6 +5443,53 @@ setInterval(() => {
   touched = Date.now() - 3000;
   setTimeout(() => $('tag').setAttribute('aria-live', 'polite'), 500);
 }, 2000);
+
+// 一天能種幾盆新的、種滿之後念給家裡的盆栽聽
+/* 寫字永遠不限制，限制的是「新的盆栽」。神秘種子和花苞不算在內，第一天也不限。
+   S.np　d0 開始玩的那天（0 表示更早）、d 哪一天、n 那天種了幾盆、t 那天念了幾次 */
+const DAYPOT = 5;
+const potDay = () => {
+  const q = (S.np ||= { d0: S.n?.pl || S.plants.some(p => !p.demo) ? 0 : today() });
+  if (q.d !== today()) Object.assign(q, { d: today(), n: 0, t: 0 });
+  return q;
+};
+let earId = null,
+  heard = null;
+/* 誰來聽：最後點的那一盆 → 今天還沒聽過的 → 輪流。還能種新的就回傳 null */
+function listener() {
+  const q = S.np;
+  if (!q || q.d !== today() || q.n < DAYPOT || q.d0 === today()) return null;
+  const own = win().filter(p => p && !p.demo),
+    a = own.length ? own : garden().filter(p => !p.demo);
+  return a.find(p => p.id === earId) || a.find(p => !did(p, 'r')) || a[q.t % a.length] || null;
+}
+function earUI() {
+  const p = listener();
+  $('plant').textContent = p ? `Tell ${p.name}` : 'Plant it';
+  $('tell-t').hidden = !p;
+  document.body.classList.toggle('telling', !!p);
+}
+const QUIET = ['You don’t have to say it. I’ll sit here.', 'Okay. Let’s be quiet for a bit.', 'Mm. I heard you not saying it.'];
+async function tell(p, t) {
+  busy = true;
+  note(t);
+  unpop();
+  const b = cell(p)?.parentNode || $('open-garden'),
+    r = b.getBoundingClientRect(),
+    h = t ? answer(t) : { say: speak(QUIET) };
+  await flyWords(t, r.left + r.width / 2, r.top + r.height * 0.55);
+  busy = false;
+  potDay().t++;
+  heard = { id: p.id, ...h };
+  if (care(p, 'r', 2)) heart(b);
+  touched = Date.now();
+  save();
+  tap('light');
+  sing(p, h.soft ? 0.14 : 0.22);
+  if (!h.soft) hop(b.firstElementChild);
+  tag(p, h.say);
+  earUI();
+}
 
 // 散步：六個地方、可以摸的東西、地圖
 /* ---------- 散步：窗外可以走進去 ---------- */
@@ -7929,6 +8036,7 @@ function toGate() {
   gateArt();
   lampUI();
   $('g-b').hidden = true;
+  earphones();
   $('gate').hidden = false;
   locked(true);
   skies();
@@ -7943,6 +8051,10 @@ async function enter() {
   if (opening || G.hidden) return;
   opening = true;
   audio();
+  if (!$('g-hp').hidden) {
+    S.hp = 1;
+    save(1);
+  }
   $('g-b').hidden = true;
   $('g-t').hidden = true;
   const A = [],

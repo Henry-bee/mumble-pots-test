@@ -61,6 +61,7 @@
     <div id="room" aria-live="polite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9H19L17.4 20.2Q17.2 21.5 15.900 21.500H8.100Q6.800 21.500 6.600 20.200z" fill="var(--tile)"/><path class="lv" d="M5 9H19L17.4 20.2Q17.2 21.5 15.900 21.500H8.100Q6.800 21.500 6.600 20.200z" fill="#ff7a68"/><rect x="3.500" y="4.500" width="17" height="5.500" rx="2" fill="#e4604f"/></svg><span></span></div>
     <div id="try1" class="talk" role="group" aria-label="不知道寫什麼的話"><button>今天好累</button><button>午餐吃太飽</button><button>沒什麼</button></div>
     <div class="line"><button class="go" id="plant">種下去</button><button id="tomorrow" data-ic="moon">留給明天</button></div>
+    <small id="tell-t" hidden>今天的花盆都有人住了。想換誰聽，點一下它。</small>
     <label class="keepbox"><input type="checkbox" id="keeptext">把這句話留在植物背後，只有你看得到</label>
     <small id="g0t">種下去，字就會消失。</small>
     
@@ -85,7 +86,7 @@
   <div id="g-h"><svg id="g-art" viewBox="0 0 480 640" role="group" aria-label="一間小屋"></svg></div>
   <canvas class="fx" id="fx-g" data-g=".8" aria-hidden="true"></canvas>
   <div id="g-top"><div><h1 class="brand">Mumble Pots<small lang="zh-Hant">碎念盆栽</small></h1><div id="g-w" aria-live="polite"></div><button id="inst" data-ic="plus" hidden>加到主畫面</button></div><button class="gear" data-ic="set" aria-label="設定"></button><button class="snd2" aria-pressed="false" aria-label="靜音"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5v5h3l4 3.5V5L7 8.5z" fill="currentColor"/><path class="wave" d="M14.5 8q2 3 0 6M17 5.5q4 5.5 0 11"/></svg></button></div>
-  <p id="g-t">點一下門就能進屋，門口的東西也可以摸摸看</p><div id="g-b" hidden aria-live="polite"></div><div id="g-fade"></div></section>
+  <div id="g-t"><span>點一下門就能進屋，門口的東西也可以摸摸看</span><small id="g-hp" data-ic="ear" hidden>戴耳機更好聽</small></div><div id="g-b" hidden aria-live="polite"></div><div id="g-fade"></div></section>
 <dialog id="d-book"><div>
   <div class="top"><h2><span id="bk-h">圖鑑</span> <span id="cnt2"></span></h2><button class="gx" data-close data-ic="x" aria-label="關閉"></button></div>
   <div class="seg" id="bk-t" role="group" aria-label="分頁"><button data-i="0" aria-pressed="true">圖鑑</button><button data-i="1" aria-pressed="false">紀念章</button></div><div id="bk-b" hidden><div id="md-top"><div id="md-pl"></div><div><div id="md-w"></div></div><span></span><button id="md-e">改門牌</button></div><div id="md-g"></div></div><div id="bk-a">
@@ -93,9 +94,9 @@
   <div id="next"><span id="nx"></span></div>
   <div id="fams"></div>
   <details id="mails"><summary id="mail-n"></summary><div id="mail-l"></div></details>
-  <p style="margin-top:22px"><small>型態機率：普通 62%、異色 23%、季節 10%、稀有 5%。季節限定的裝扮每三個月換一次。</small></p></div>
+  <p style="margin-top:22px"><small>同一種也會長得不太一樣。季節的裝扮，每三個月換一次。</small></p></div>
 </div></dialog>
-<dialog id="d-garden"><div class="gtop"><h2>花園 <span id="g-n"></span></h2><button id="can-g" data-ic="can" aria-pressed="false">澆水</button><button class="gx" data-close data-ic="x" aria-label="關閉"></button></div><div class="line" id="g-f" role="group" aria-label="篩選"><button data-k="all" aria-pressed="true">全部</button><button data-k="want" aria-pressed="false"></button><button data-k="rare" aria-pressed="false">稀有和季節</button></div><p id="g-t"></p><div id="beds"></div></dialog>
+<dialog id="d-garden"><div class="gtop"><h2>花園 <span id="g-n"></span></h2><button id="can-g" data-ic="can" aria-pressed="false">澆水</button><button class="gx" data-close data-ic="x" aria-label="關閉"></button></div><div class="line" id="g-f" role="group" aria-label="篩選"><button data-k="all" aria-pressed="true">全部</button><button data-k="want" aria-pressed="false"></button><button data-k="rare" aria-pressed="false">稀有和季節</button></div><p id="gd-t" aria-live="polite"></p><div id="beds"></div></dialog>
 <div id="trip" popover="manual" aria-hidden="true"></div>
 <dialog id="d-walk"><div id="walk" data-t="day">
   <div class="wtop"><h2>散步</h2><button class="snd2" aria-pressed="false" aria-label="靜音"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5v5h3l4 3.5V5L7 8.5z" fill="currentColor"/><path class="wave" d="M14.5 8q2 3 0 6M17 5.5q4 5.5 0 11"/></svg></button><button id="w-home" data-ic="home">回家</button></div>
@@ -119,14 +120,14 @@
 <dialog id="d-md"><button class="x" data-close data-ic="x" aria-label="關閉" autofocus></button><div class="col"><svg id="md-pic" viewBox="-52 -52 104 104" aria-hidden="true"></svg><h2 id="md-n"></h2><div id="md-l"></div><button class="go" id="md-b"></button></div></dialog>
 <dialog id="d-home"><button class="x" data-close data-ic="x" aria-label="關閉" autofocus></button><div class="col"><h2>門牌</h2><div id="hm-pic"></div><label for="hm-n">這個家叫什麼名字？</label><div id="hm-row"><input id="hm-n" maxlength="10" placeholder="例如：麻糬之家" autocomplete="off"><button id="hm-r">幫我想</button></div><h3>材質</h3><div class="pickr" id="hm-p"></div><small id="hm-t" aria-live="polite"></small><h3 id="hm-mh">別上紀念章</h3><div id="hm-m" role="group" aria-label="別上紀念章"></div><button class="go" id="hm-ok">掛上去</button></div></dialog>
 <dialog id="d-set"><button class="x" data-close data-ic="x" aria-label="關閉" autofocus></button><div class="col"><h2>設定</h2>
-<div class="setr"><span>聲音</span><button class="sw" id="st-s" role="switch" aria-checked="true" aria-label="聲音"></button></div>
+<div class="setr"><span>聲音<small>戴耳機更好聽</small></span><button class="sw" id="st-s" role="switch" aria-checked="true" aria-label="聲音"></button></div>
 <div class="setr" id="st-vr"><span>震動</span><button class="sw" id="st-v" role="switch" aria-checked="true" aria-label="震動"></button></div>
 <div class="setr"><span>蝸牛敲門</span><div class="seg" id="st-n" role="group" aria-label="蝸牛敲門"><button data-n="0">不用</button><button data-n="9">早上</button><button data-n="21">晚上</button></div></div>
 <small id="st-nt" aria-live="polite"></small>
 <div class="setr"><span>語言</span><div class="seg" id="st-l" role="group" aria-label="語言"><button data-l="zh" lang="zh-Hant">中文</button><button data-l="en" lang="en">English</button></div></div>
 <div class="setr"><span>門牌<small id="st-h"></small></span><button id="st-home">修改</button></div>
 <div class="setl"><button id="st-how">怎麼玩</button><button id="st-care">想找人聊聊</button><button id="st-priv">隱私</button><button id="st-inst" hidden>加到主畫面</button></div>
-<small id="ver">Mumble Pots 碎念盆栽 1.0.2</small></div></dialog>
+<small id="ver">Mumble Pots 碎念盆栽 1.1.1</small></div></dialog>
 <dialog id="d-how"><button class="x" data-close data-ic="x" aria-label="關閉" autofocus></button><div class="col"><h2>怎麼玩</h2><div class="how"><i data-ic="sprout"></i><span>隨便寫一句，按住澆水，就會長出一株。字種下去就消失。</span></div><div class="how"><i data-ic="moon"></i><span>會遇到誰，看天氣、時間、月亮和一點運氣。</span></div><div class="how"><i data-ic="seed"></i><span>「留給明天」會把話包成花苞，隔天早上打開。</span></div><div class="how"><i data-ic="can"></i><span>每株一天喝一次水。壺空了會慢慢補，也可以去池塘裝。</span></div><div class="how"><i data-ic="feet"></i><span>帶一株去散步，看到什麼都摸摸看。撿到的東西可以跟鄰居換。</span></div><div class="how"><i data-ic="home"></i><span>幾天沒來也沒關係，它們不會枯。</span></div></div></dialog>
 <dialog id="d-inst"><button class="x" data-close data-ic="x" aria-label="關閉" autofocus></button><div class="col">
 <h2 data-k="ios android">加到主畫面</h2><h2 data-k="chat">換個瀏覽器打開</h2>

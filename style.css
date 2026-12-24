@@ -1939,6 +1939,9 @@ button[data-ic] {
 [data-ic='x'] {
   --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
 }
+[data-ic='ear'] {
+  --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17v-4.500a8 8 0 0 1 16 0V17M4 15.500a2 2 0 0 1 2-2h1.500V20H6a2 2 0 0 1-2-2zM20 15.500a2 2 0 0 0-2-2h-1.500V20H18a2 2 0 0 0 2-2z'/%3E%3C/svg%3E");
+}
 [data-ic='moon'] {
   --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 14.5A8 8 0 1 1 10 4.5a6.5 6.5 0 0 0 9.5 10z'/%3E%3C/svg%3E");
 }
@@ -2425,8 +2428,29 @@ dialog .x {
   border-radius: 0;
   padding-bottom: 0;
 }
-#g-t {
-  padding: 10px 16px 12px;
+#gd-t {
+  position: sticky;
+  top: calc(76px + var(--st));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  margin: 8px 12px 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  line-height: 1.35;
+}
+#gd-t:not(.on) {
+  position: static;
+  padding-inline: 4px;
+}
+#gd-t.on {
+  background: var(--bub);
+  color: var(--ink);
+}
+/* 手指點在圖上，一律算點到那一盆 */
+#beds svg {
+  pointer-events: none;
 }
 #d-garden button {
   background: var(--chip);
@@ -2513,6 +2537,8 @@ dialog .x {
   font-size: 16px;
 }
 #g-t {
+  padding: 10px 16px 12px;
+  text-align: center;
   font-size: 16px;
   background: var(--bub);
   border-radius: 22px;
@@ -3646,6 +3672,45 @@ button {
 #pl-text {
   max-height: 13.5em;
   overflow-y: auto;
+}
+
+/* 耳機的提示：門口那行字下面，小一點、淡一點 */
+#g-hp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 3px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.72;
+}
+#g-hp[hidden] {
+  display: none;
+}
+#g-hp::before {
+  width: 15px;
+  height: 15px;
+}
+/* 今天的新盆栽種滿了：改成念給家裡的聽，原本勾選的那一行換成說明 */
+#tell-t {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.35;
+}
+#tell-t[hidden],
+.telling .keepbox {
+  display: none;
+}
+#plant {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* 試玩網頁版才有的東西 */
