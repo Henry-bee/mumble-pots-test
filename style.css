@@ -2894,6 +2894,11 @@ dialog .x {
   gap: 20px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
 }
+#md-g .hush {
+  margin: -4px 0 8px;
+  color: var(--sub);
+  font-size: 14px;
+}
 #md-g h3 {
   font-size: 16px;
   color: var(--sub);
@@ -3405,6 +3410,13 @@ button {
   #fams,
   #md-g {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 沒人說過的：橫跨兩欄，一排六枚 */
+  #md-g .wide {
+    grid-column: 1 / -1;
+  }
+  #md-g .wide .three {
+    grid-template-columns: repeat(6, 1fr);
   }
   .three svg {
     width: 96px;

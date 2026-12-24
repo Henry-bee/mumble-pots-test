@@ -3805,6 +3805,8 @@ function skies() {
     (q.wx ||= {})[w] = 1;
     if (b) q.bow = 1;
     if (n && clearSky() && lit() > 0.97) q.moon = 1;
+    (q.ss ||= {})[season()] = 1;
+    if (n && moonFace() >= 0) (q.mf ||= {})[moonFace()] = 1;
     save();
   }
   if (w != old && booted) {
@@ -4485,6 +4487,7 @@ function note(t) {
   } else {
     const z = feel(t);
     if (z && /echo|mash|laugh/.test(z.k)) n[z.k] = 1;
+    secretWords(t);
   }
   if (new Date(now()).getHours() < 5) n.late = 1;
 }
@@ -4796,6 +4799,7 @@ function finish() {
   {
     const n = nn();
     n.pl = (n.pl || 0) + 1;
+    if (new Date(now()).getDay() == 1) (n.mon ||= {})[today()] = 1;
     (n.sp ||= {})[p.sp] = (n.sp[p.sp] || 0) + 1;
     if (!p.soft) mdHold = 0;
   }
@@ -5403,6 +5407,8 @@ async function water(p, b) {
     say = t => (k == 'w' ? bubble(p, t, 1) : gSay(p.name + ': ' + t));
   touched = Date.now();
   if (p.wd === today()) {
+    cnt('full');
+    save();
     say(pick(SATED));
     sing(p, 0.14);
     return;
@@ -5416,6 +5422,8 @@ async function water(p, b) {
   c.n--;
   p.wd = today();
   cnt('wt');
+  p.wn = (p.wn || 0) + 1;
+  if (k == 'w' && diagonal()) nn().diag = 1;
   care(p, 'd', 2);
   save();
   canUI();
@@ -5537,6 +5545,7 @@ const DROP =
   '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C16 9 19 13 19 17A9 8.5 0 0 1 1 17C1 13 4 9 10 1z"/></svg>';
 function fillUp(b4, g) {
   dipped = 1;
+  cnt('pond');
   g.querySelector('.pw')?.remove();
   const o = $('w-say'),
     wait = calm ? 0 : 1500;
@@ -7332,7 +7341,7 @@ $('bag').onclick = e => {
 };
 $('d-walk').addEventListener('close', () => {
   place(-1);
-  care(mate, 'w', 2);
+  if (care(mate, 'w', 2)) mate.wk = (mate.wk || 0) + 1;
   skies();
   show();
   row();
@@ -8395,6 +8404,7 @@ function gateHit(k, g) {
     enter();
     return;
   }
+  porchTouch(k);
   if (k == 'plate') {
     T(4);
     openHome();
@@ -8700,6 +8710,8 @@ const PLATE = [
   { n: 'Chalkboard', b: '#3c5a50', e: '#c98a55', t: '#fdf8e8', k: 9 },
   { n: 'Brass', b: '#e2b45a', e: '#a8772a', t: '#4a3010', k: 16 },
   { n: 'Starry Sky', b: '#2e3a78', e: '#ffd460', t: '#fff3c4', k: 25 },
+  { n: 'Blossom', b: '#ffdbe4', e: '#d9839a', t: '#6a2f45', k: 36 },
+  { n: 'Aurora', b: '#1d4556', e: '#7fe0c0', t: '#eafff6', k: 50 },
 ];
 const HOMES = [
   'Lie-Flat Institute',
@@ -8741,7 +8753,25 @@ function plateArt(o = {}) {
           .join('')
       : s.n == 'Plain Wood'
         ? L('M-58 -8H-30M22 9H56', '#c4823f', 1.6)
-        : '') +
+        : s.n == 'Blossom'
+          ? [
+              [-58, 8],
+              [-50, -10],
+              [58, 9],
+              [44, -11],
+            ]
+              .map(
+                ([x, y], i) =>
+                  `<path d="M0 -4C4 -4 5 1 0 4C-5 1 -4 -4 0 -4z" fill="#ff9fb8" transform="translate(${x} ${y}) rotate(${i * 70})"/>`,
+              )
+              .join('')
+          : s.n == 'Aurora'
+            ? P(
+                'M-68 -6Q-44 -18 -20 -8T28 -10T68 -7V-11Q68 -17 62 -17H-62Q-68 -17 -68 -11z',
+                '#4fc0a0',
+                'opacity=".55"',
+              ) + P('M-68 4Q-40 -10 -8 0T68 0V-7Q44 -14 24 -8T-20 -8T-68 -6z', '#8f7fe0', 'opacity=".34"')
+            : '') +
     (n
       ? ''
       : R(-61, -12, 122, 24, 4, 'none', `stroke="${s.t}" stroke-width="1.600" stroke-dasharray="4 4" opacity=".55"`)) +
@@ -8757,6 +8787,7 @@ function homeUI() {
   $('hm-pic').innerHTML = `<svg viewBox="-92 -40 184 72" role="img" aria-label="House sign preview">${plateArt()}</svg>`;
   $('hm-p').innerHTML = PLATE.map((s, i) => {
     const o = plateOK(i);
+    if (!o && s.k > 36) return ''; // 要靠隱藏的紀念章才有，拿到之前不透露
     return `<button data-p="${i}" aria-pressed="${i == h.p}" class="${o ? '' : 'lock'}"><svg viewBox="-76 -24 152 50" aria-hidden="true">${`<rect x="-72" y="-20" width="144" height="42" rx="9" fill="${s.e}"/><rect x="-66" y="-15" width="132" height="32" rx="6" fill="${s.b}"/>`}</svg><span>${o ? s.n : '???'}</span></button>`;
   }).join('');
   $('hm-mh').hidden = $('hm-m').hidden = !got.length;
@@ -9388,7 +9419,7 @@ const MD = [
     2,
     'Puddle Inspector',
     'After the rain, the path is full of mirrors.',
-    'Twenty puddles, each one personally stepped in.',
+    'Forty puddles, each one stepped in personally.',
     g40(
       () =>
         E(20, 28, 17, 7, '#5fb4d8') +
@@ -9396,7 +9427,7 @@ const MD = [
         P('M20 4C24 10 26 13 26 16A6 6 0 0 1 14 16C14 13 16 10 20 4z', '#5fb4d8') +
         L('M7 18l-3 -5M33 18l3 -5', '#5fb4d8', 2.6),
     ),
-    () => nn().pud >= 20,
+    () => nn().pud >= 40,
   ],
   [
     'c3',
@@ -9416,7 +9447,7 @@ const MD = [
     2,
     'Full Pockets',
     'Some things on the path are waiting to be picked up.',
-    'Twelve little things. You make a noise when you walk.',
+    'Eighteen little things. You rattle when you walk.',
     g40(
       () =>
         P('M6 10H34V27Q34 36 25 36H15Q6 36 6 27z', '#7fb4ee') +
@@ -9425,7 +9456,7 @@ const MD = [
         P('M18 10L22 1L27 10z', '#ff8b7b') +
         E(30, 7, 4, 5, '#7ecfa0'),
     ),
-    () => keys(mw().it) >= 12,
+    () => keys(mw().it) >= 18,
   ],
   [
     'c5',
@@ -9510,9 +9541,9 @@ const MD = [
     3,
     'A Quick Water',
     'If there’s water in the can, don’t be shy.',
-    'Ten times. They stand up straighter when you walk past.',
+    'Twenty times. They stand up a little straighter when you walk by.',
     () => `<g transform="translate(-2 4) scale(.480) translate(-62 178)">${CAN}</g>`,
-    () => nn().wt >= 10,
+    () => nn().wt >= 20,
   ],
   [
     'd3',
@@ -9622,12 +9653,13 @@ const MD = [
   ],
 ];
 const MDX = Object.fromEntries(MD.map(m => [m[0], m])),
-  MG = ['The things you said', 'The things you grew', 'The places you went', 'The things at home'],
+  MG = ['The things you said', 'The things you grew', 'The places you went', 'The things at home', 'The ones nobody mentioned'],
   MC = [
     ['#ff9a86', '#e8705a'],
     ['#8fd6ae', '#5db584'],
     ['#97c2f2', '#6b9fdd'],
     ['#ffd86b', '#e8ae2c'],
+    ['#b49cf0', '#8468d6'],
   ];
 const SCAL = (() => {
   let d = '';
@@ -9689,7 +9721,7 @@ setInterval(() => {
   mdNew = 1;
   o.innerHTML = q.pl
     ? `<svg viewBox="-80 -26 160 56" class="wide" aria-hidden="true"><rect x="-72" y="-20" width="144" height="42" rx="9" fill="${q.pl.e}"/><rect x="-66" y="-15" width="132" height="32" rx="6" fill="${q.pl.b}"/></svg><span><small>House sign</small>New material: ${q.pl.n}</span>`
-    : `<svg viewBox="-50 -50 100 100" aria-hidden="true">${stamp(q.m)}</svg><span><small>${q.many ? 'Down the back of the sofa' : 'Keepsake'}</small>${q.many ? `Found ${q.many} keepsakes from before` : q.m[2]}</span>`;
+    : `<svg viewBox="-50 -50 100 100" aria-hidden="true">${stamp(q.m)}</svg><span><small>${q.many ? 'Down the back of the sofa' : q.m[1] == SECRET ? 'The ones nobody mentioned' : 'Keepsake'}</small>${q.many ? `Found ${q.many} keepsakes from before` : q.m[2]}</span>`;
   o.onclick = () => {
     hide();
     if (q.pl) {
@@ -9743,14 +9775,19 @@ const openMdUI = m => {
 function mdPage() {
   const A = S.ach || {},
     n = medalN();
-  $('md-g').innerHTML = MG.map(
-    (t, i) =>
-      `<section><h3>${t}</h3><div class="three">${MD.filter(m => m[1] == i)
-        .map(m => {
-          const g = A[m[0]] != null;
-          return `<button data-m="${m[0]}" class="${g ? '' : 'no'}" aria-label="${g ? esc(m[2]) : 'A keepsake you haven’t met yet'}"><svg viewBox="-52 -52 104 104" aria-hidden="true">${g ? stamp(m) : blank(m)}</svg>${g ? `<span>${m[2]}</span>` : ''}</button>`;
-        })
-        .join('')}</div></section>`,
+  /* 沒人說過的：只放拿到的，一枚都沒有就整區不出現 */
+  const show = i => MD.filter(m => m[1] == i && (i != SECRET || A[m[0]] != null));
+  $('md-g').innerHTML = MG.map((t, i) =>
+    !show(i).length
+      ? ''
+      : `<section${i == SECRET ? ' class="wide"' : ''}><h3>${t}</h3>${i == SECRET ? '<p class="hush">No hints here. They turn up when they turn up.</p>' : ''}<div class="three">${show(
+          i,
+        )
+          .map(m => {
+            const g = A[m[0]] != null;
+            return `<button data-m="${m[0]}" class="${g ? '' : 'no'}" aria-label="${g ? esc(m[2]) : 'A keepsake you haven’t met yet'}"><svg viewBox="-52 -52 104 104" aria-hidden="true">${g ? stamp(m) : blank(m)}</svg>${g ? `<span>${m[2]}</span>` : ''}</button>`;
+          })
+          .join('')}</div></section>`,
   ).join('');
   $('md-pl').innerHTML = `<svg viewBox="-92 -40 184 72" aria-hidden="true">${plateArt()}</svg>`;
   $('md-w').textContent = n ? 'Any you get can go on your house sign, one at a time.' : 'They won’t tell you how to get one.';
@@ -9792,6 +9829,528 @@ for (const i of ['cp', 'dl'])
     save();
   });
 
+// 沒人說過的：完全隱藏的紀念章
+/* 圖鑑裡沒有空格、沒有提示，也不說還剩幾枚，拿到了才會出現。完整名單在 docs/紀念章.md。
+   次數記在 S.n，跟著某一盆的記在那一盆身上（wn 喝過幾次、wk 出門幾天）。
+   原則：不用連續、漏掉不會重來；傷心的內容不給獎勵；不鼓勵熬夜 */
+const SECRET = 4; // 第幾組
+const eyes = (x, y, w = 5, r = 1.5) => O(x - w, y, r, I) + O(x + w, y, r, I),
+  smile = (x, y, w = 3) => L(`M${x - w} ${y}q${w} ${w} ${w * 2} 0`, I, 1.8),
+  drop = (x, y, k = 1, c = '#5fb4e0') =>
+    `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -8C4 -3 6 0 6 3A6 6 0 0 1 -6 3C-6 0 -4 -3 0 -8z" fill="${c}"/>`,
+  tiny = (x, y, k, c, d) =>
+    `<g transform="translate(${x} ${y}) scale(${k})">` +
+    L('M0 0V-9', '#3b9470', 2.6) +
+    P('M0 -6C0 -12 -5 -15 -11 -14C-10 -8 -6 -5 0 -6zM0 -8C1 -14 6 -17 12 -15C11 -9 6 -7 0 -8z', '#4bb083') +
+    P('M-10 0H10L7 13H-7z', c) +
+    `<rect x="-12" y="-2" width="24" height="5" rx="2.500" fill="${d}"/></g>`;
+/* 道謝的說法；「花都謝了」不算 */
+const THANKS =
+  /\bthank|\bthx\b|\bgrateful|\bgratitude|\bappreciate|\bcheers\b|謝謝|感謝/i;
+const BRIM = 0.9; // 寫到花盆的九成就算滿（中文 450 字、英文 900 個字母）
+/* 句子的遊戲：只看這一句，不留下內容 */
+function secretWords(t) {
+  const n = nn(),
+    one = [...t],
+    s = [...t.toLowerCase()].filter(c => /[\p{L}\p{N}]/u.test(c));
+  if (EN ? t.split(/\s+/).length == 1 : one.length == 1) cnt('one');
+  if (THANKS.test(t)) n.thx = 1;
+  if (one.length >= MAXC * BRIM) n.brim = 1;
+  if (s.length > 4 && new Set(s).size > 2 && s.join('') == [...s].reverse().join('')) n.pal = 1;
+  const low = ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `,
+    has = m => ([...m].length < 2 ? false : /[a-z]/i.test(m) ? low.includes(` ${m.toLowerCase()} `) : t.includes(m));
+  if (S.plants.some(p => has(p.name))) n.call = 1;
+}
+/* 改名字：離開輸入框的時候才看 */
+$('pl-name').addEventListener('change', () => {
+  const p = shown;
+  if (!p) return;
+  const v = p.name.trim().toLowerCase(),
+    k = SP[p.sp].n.toLowerCase();
+  if (S.plants.some(q => q !== p && q.name.trim().toLowerCase() == v)) nn().same = 1;
+  if (EN ? v.length > 3 && k.split(/[\s-]/).includes(v) : v == k) nn().sci = 1;
+  save();
+});
+/* 今天櫥窗只澆了三盆，而且剛好連成斜線 */
+const diagonal = () => {
+  const a = win()
+    .map((p, i) => (p?.wd === today() ? i : -1))
+    .filter(i => i >= 0)
+    .join();
+  return a == '0,4,8' || a == '2,4,6';
+};
+/* 這一格月亮：0 新月、1 上弦、2 滿月、3 下弦；前後大約兩天都算 */
+const moonFace = () => {
+  const p = moonP() * 4,
+    k = Math.round(p);
+  return Math.abs(p - k) < 0.28 ? k % 4 : -1;
+};
+/* 門口每次都在的東西；貓在屋頂或躲雨都算 */
+const PORCH = ['chim', 'attic', 'mat', 'bell', 'lamp', 'mail', 'pot'];
+function porchTouch(k) {
+  if (k == 'cat' || k == 'catw') cnt('cat');
+  (nn().gt ||= {})[k == 'catw' ? 'cat' : k] = 1;
+  save();
+}
+/* 發呆和聽合奏：每十秒看一次，加起來算，不用一次做完 */
+let stillAt = Date.now();
+for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => (stillAt = Date.now()), true);
+setInterval(() => {
+  if (!booted || document.hidden || document.querySelector('dialog[open]')) return;
+  const n = nn();
+  if (playing) n.bs = (n.bs || 0) + 10;
+  else if (zone == 'home' && Date.now() - stillAt > 1e4) n.idle = (n.idle || 0) + 10;
+  else return;
+  if ((playing ? n.bs : n.idle) % 30 == 0) save();
+}, 1e4);
+const DAY30 = 30 * 864e5;
+/* [代號, 組, 名字, （沒有提示）, 拿到時說的話, 圖, 條件] */
+const SECRETS = [
+  // 照顧
+  [
+    'e1',
+    'Personal Waterer',
+    'Ten waterings for the same plant. It knows your footsteps by now.',
+    () =>
+      `<g transform="translate(-6 -2) scale(.420) translate(-62 178)">${CAN}</g>` +
+      `<g transform="translate(17 17) scale(1.250)">${P('M0 8.500C-11 1 -9 -7.500 -4 -7.500Q0 -7.500 0 -3.500Q0 -7.500 4 -7.500C9 -7.500 11 1 0 8.500z', '#ff6f61')}</g>`,
+    () => S.plants.some(p => p.wn >= 10),
+  ],
+  [
+    'e2',
+    'Roll Call',
+    'You chatted with all nine in one day. Nobody got left out.',
+    g40(() =>
+      [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        .map(i => {
+          const x = 6 + (i % 3) * 14,
+            y = 6 + ((i / 3) | 0) * 14;
+          return (
+            P(
+              `M${x - 5} ${y - 5}h10q1.500 0 1.500 1.500v6q0 1.500 -1.500 1.500h-6l-3 3v-3h-1q-1.500 0 -1.500 -1.500v-6q0 -1.500 1.500 -1.500z`,
+              ['#ff9a86', '#8fd6ae', '#97c2f2', '#ffd86b', '#b49cf0'][i % 5],
+            ) + L(`M${x - 2.5} ${y - 0.5}l1.800 1.800l3.200 -3.400`, '#fff', 1.7)
+          );
+        })
+        .join(''),
+    ),
+    () => win().every(p => p && did(p, 'c')),
+  ],
+  [
+    'e3',
+    'Diagonal Thinker',
+    'Three waterings, one neat diagonal. They say you know your own mind.',
+    g40(() =>
+      [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        .map(i => {
+          const x = 6 + (i % 3) * 14,
+            y = 7 + ((i / 3) | 0) * 14;
+          return i % 4 ? O(x, y, 3, '#d9cfe6') : drop(x, y + 1, 1);
+        })
+        .join(''),
+    ),
+    () => nn().diag,
+  ],
+  [
+    'e4',
+    'Honestly, It’s Full',
+    'It told you it was full. You offered five more times. That’s love.',
+    g40(
+      () =>
+        `<path d="M20 1C29 12 35 19 35 26A15 13 0 0 1 5 26C5 19 11 12 20 1z" fill="#6fbce8"/>` +
+        E(11, 27, 4, 3, '#ff9fb4', 'opacity=".8"') +
+        E(29, 27, 4, 3, '#ff9fb4', 'opacity=".8"') +
+        L('M11.500 22q2.500 -3 5 0M23.500 22q2.500 -3 5 0M18 28q2 2 4 0', I, 1.9),
+    ),
+    () => nn().full >= 5,
+  ],
+  [
+    'e5',
+    'The Usual',
+    'Same plant, five walks. There’s a bit of sea in its soil now.',
+    g40(
+      () =>
+        L('M3 37H37', '#9ed0ee', 3) +
+        tiny(20, 19, 1.15, '#ff7a5c', '#e8674b') +
+        L('M15 33v3h-3.500M25 33l2 3h3.500', I, 2.4) +
+        L('M4 14h5M2 20h6M4 26h4', '#b49cf0', 2.2),
+    ),
+    () => S.plants.some(p => p.wk >= 5),
+  ],
+  [
+    'e6',
+    'Round Table',
+    'Three old friends, one table. Nothing to discuss. Just sitting.',
+    g40(
+      () =>
+        O(8, 15, 7, '#ff9a86') +
+        O(32, 15, 7, '#7ecfa0') +
+        O(20, 9, 7, '#ffd23f') +
+        eyes(8, 14, 2.4, 1.2) +
+        eyes(32, 14, 2.4, 1.2) +
+        eyes(20, 8, 2.4, 1.2) +
+        E(20, 26, 18, 7, '#c98a55') +
+        E(20, 24.5, 18, 6.5, '#e2ab74') +
+        [13, 20, 27].map(x => E(x, 24, 2.6, 1.5, '#fff')).join('') +
+        L('M20 32v7M14 39h12', '#a86c3a', 3),
+    ),
+    () => S.plants.filter(p => p.of).length >= 3,
+  ],
+  [
+    'e7',
+    'Thirty Days',
+    'One of them has lived here thirty days. It says no party needed, but it brought cups.',
+    g40(
+      () =>
+        O(20, 9, 7, '#ffe27a') +
+        eyes(20, 8.5, 2.4, 1.1) +
+        [
+          [11, -12, '#ff9a86'],
+          [29, 12, '#b49cf0'],
+        ]
+          .map(
+            ([x, r, c]) =>
+              `<g transform="translate(${x} 28) rotate(${r})">${P('M-7 -9H7L5 2Q0 6 -5 2z', c)}${L('M0 4v6M-4 10h8', c, 2.4)}${E(0, -9, 7, 1.8, '#fff', 'opacity=".6"')}</g>`,
+          )
+          .join('') +
+        L('M20 15v3M15 17l1.500 2M25 17l-1.500 2', '#ffb03b', 2),
+    ),
+    () => own2().some(p => p.at && now() - p.at >= DAY30),
+  ],
+  // 句子
+  [
+    'e8',
+    'Someone Called?',
+    'You wrote its name, and the whole plant stood up straight.',
+    g40(
+      () =>
+        tiny(12, 25, 1.05, '#7fb4ee', '#5f93d6') +
+        L('M12 13V7', '#4bb083', 3) +
+        P('M22 4H36Q38 4 38 6V17Q38 19 36 19H29L25 24V19H22Q20 19 20 17V6Q20 4 22 4z', '#ff8b7b') +
+        L('M29 7.500V12.500', '#fff', 2.8) +
+        O(29, 16, 1.5, '#fff'),
+    ),
+    () => nn().call,
+  ],
+  [
+    'e9',
+    'Same Backwards',
+    'It reads the same from either end. The plants went round twice before they noticed.',
+    g40(() => L('M6 12H32M26 6l6 6l-6 6', '#ff8b7b', 4) + L('M34 28H8M14 22l-6 6l6 6', '#7fb4ee', 4)),
+    () => nn().pal,
+  ],
+  [
+    'e10',
+    'One Word Will Do',
+    'Three times, just one word. They said they understood.',
+    g40(() => BUB('#b49cf0', O(20, 17.5, 4, '#fff'))),
+    () => nn().one >= 3,
+  ],
+  [
+    'e11',
+    'Don’t Mention It',
+    'You said thank you. The whole window pretended to look somewhere else.',
+    g40(
+      () =>
+        O(20, 21, 15, '#ffb06a') +
+        E(10, 25, 3.6, 2.4, '#ff7a68', 'opacity=".75"') +
+        E(27, 25, 3.6, 2.4, '#ff7a68', 'opacity=".75"') +
+        O(16, 19, 3.4, '#fff') +
+        O(27, 19, 3.4, '#fff') +
+        O(18, 18, 1.7, I) +
+        O(29, 18, 1.7, I) +
+        L('M18.500 27.500q2.500 2 5 0', I, 1.9) +
+        L('M35 7q3 2 1 5M31 3q5 0 7 4', '#8fd6ae', 2.2),
+    ),
+    () => nn().thx,
+  ],
+  [
+    'e12',
+    'Not a Drop Left',
+    'You poured out a whole potful of words. Feel any lighter?',
+    g40(
+      () =>
+        P('M7 14H33L30 37H10z', '#ff7a5c') +
+        `<rect x="4" y="11" width="32" height="6" rx="3" fill="#e8674b"/>` +
+        L('M9 7H31M12 2.500H28', '#8f7fc0', 2.6) +
+        L('M12 22H28M13 27H27M14 32H23', '#ffe0d6', 2.4),
+    ),
+    () => nn().brim,
+  ],
+  [
+    'e29',
+    'Say No More',
+    'Ten times without a single word. They’ve learned to read the room.',
+    g40(
+      () =>
+        O(17, 24, 14, '#8fbdf2') +
+        E(7.5, 27.5, 3.2, 2.1, '#ff9fb4', 'opacity=".8"') +
+        E(26.5, 27.5, 3.2, 2.1, '#ff9fb4', 'opacity=".8"') +
+        L('M9 22.500q2.500 2.400 5 0M20 22.500q2.500 2.400 5 0M14.500 29q2.500 2.200 5 0', I, 1.9) +
+        `<rect x="21" y="1" width="18" height="11" rx="5.500" fill="#fff" stroke="#b49cf0" stroke-width="1.600"/>` +
+        [25.5, 30, 34.5].map(x => O(x, 6.5, 1.3, '#b49cf0')).join(''),
+    ),
+    () => nn().mute >= 10,
+  ],
+  // 排列和名字
+  [
+    'e13',
+    'Triplets',
+    'Three of a kind on one shelf. They insist they look nothing alike.',
+    () =>
+      [-24, 0, 24]
+        .map(x => `<g transform="translate(${x} 9) scale(.200)">${full({ sp: 6, v: 0, seed: 11, se: 3 }, 1)}</g>`)
+        .join(''),
+    () => {
+      const W = win();
+      return [0, 3, 6].some(i => W[i] && W[i + 1]?.sp === W[i].sp && W[i + 2]?.sp === W[i].sp);
+    },
+  ],
+  [
+    'e14',
+    'Uniform Day',
+    'Nine matching pots. Very tidy on the outside.',
+    g40(() =>
+      [
+        [10, 8],
+        [30, 8],
+        [10, 28],
+        [30, 28],
+      ]
+        .map(
+          ([x, y]) =>
+            P(`M${x - 7} ${y - 3}h14l-2 13h-10z`, '#5f86de') +
+            `<rect x="${x - 8.5}" y="${y - 6}" width="17" height="5" rx="2.500" fill="#4768b8"/>` +
+            P(`M${x - 1.6} ${y}h3.200l1.400 5l-3 3l-3 -3z`, '#ffd23f'),
+        )
+        .join(''),
+    ),
+    () => {
+      const W = win();
+      return !!W[0]?.pot && W.every(p => p?.pot === W[0].pot);
+    },
+  ],
+  [
+    'e15',
+    'Namesakes',
+    'You called once, and two of them turned round.',
+    g40(() =>
+      [
+        [11, 13, -7, '#ff9a86'],
+        [28, 27, 7, '#8fd6ae'],
+      ]
+        .map(
+          ([x, y, r, c]) =>
+            `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="${c}"/><rect x="-8" y="-2" width="16" height="7.500" rx="1.500" fill="#fff"/>${L('M-5 1.700H5', I, 2)}${O(0, -5, 1.4, '#fff')}</g>`,
+        )
+        .join(''),
+    ),
+    () => nn().same,
+  ],
+  [
+    'e16',
+    'Full Name',
+    'You called it by its species. It felt told off and went a bit stiff.',
+    g40(
+      () =>
+        `<rect x="2" y="7" width="36" height="26" rx="4" fill="#fff" stroke="#b49cf0" stroke-width="2"/><rect x="2" y="7" width="36" height="6" rx="3" fill="#b49cf0"/><rect x="6" y="16.500" width="12" height="13" rx="2" fill="#dff1e6"/>` +
+        tiny(12, 24, 0.42, '#ff7a5c', '#e8674b') +
+        L('M22 18.500H34M22 23H34M22 27.500H29', '#b9a8d6', 2),
+    ),
+    () => nn().sci,
+  ],
+  [
+    'e17',
+    'Too Bright',
+    'Three golden ones in the window. No need for a lamp tonight.',
+    g40(
+      () =>
+        `<path d="${star(20, 14)}" transform="translate(20 20)" fill="#ffc62e"/>` +
+        O(20, 20, 13, '#ffd84f') +
+        `<rect x="8.500" y="14.500" width="10" height="7.500" rx="3" fill="${I}"/><rect x="21.500" y="14.500" width="10" height="7.500" rx="3" fill="${I}"/>` +
+        L('M18 17H22', I, 2.2) +
+        L('M11 17l2.500 -1M24 17l2.500 -1', '#fff', 1.4) +
+        smile(20, 26, 3.4),
+    ),
+    () => win().filter(p => p?.v == 3).length >= 3,
+  ],
+  // 時間和地方
+  [
+    'e18',
+    'Did Nothing',
+    'You’ve spent five whole minutes here doing nothing. That’s serious work.',
+    g40(
+      () =>
+        P('M9 33C1 33 0 22 8 21C7 11 19 8 23 15C31 11 38 18 34 25C39 28 36 34 31 34H10z', '#c5d6e8') +
+        L('M12 25q2.500 2.500 5 0M23 25q2.500 2.500 5 0', I, 2) +
+        O(20, 29, 1.6, I) +
+        L('M27 9h5l-5 5h5M34 2h4l-4 4h4', '#8f7fc0', 1.9),
+    ),
+    () => nn().idle >= 300,
+  ],
+  [
+    'e19',
+    'Long Time No See',
+    'No need to say where you’ve been. Your seat’s still here. So is the water.',
+    g40(
+      () =>
+        L('M11 3V37M29 21V37M11 23H29', '#a86c3a', 3.6) +
+        P('M12 5h7q2 0 2 2v9q0 2 -2 2h-7z', '#e2ab74') +
+        P('M9 19H31Q33 19 33 21.500Q33 24 31 24H9z', '#ff9a86') +
+        drop(33, 9, 0.9),
+    ),
+    () => nn().back,
+  ],
+  [
+    'e20',
+    'Four Mondays',
+    'Four Mondays, four pots. Mondays aren’t so tough.',
+    g40(
+      () =>
+        `<rect x="3" y="6" width="34" height="31" rx="4" fill="#fff" stroke="#e2cf9f" stroke-width="1.500"/><path d="M3 15V10Q3 6 7 6H33Q37 6 37 10V15z" fill="#ff8b7b"/>` +
+        L('M12 2V9M28 2V9', I, 2.6) +
+        [
+          [13, 21],
+          [27, 21],
+          [13, 31],
+          [27, 31],
+        ]
+          .map(([x, y]) => L(`M${x - 4} ${y}l3 3l5 -6`, '#5db584', 2.8))
+          .join(''),
+    ),
+    () => keys(nn().mon) >= 4,
+  ],
+  [
+    'e21',
+    'Four Faces of the Moon',
+    'New, half, full and half again. You’ve seen them all. Every one counts.',
+    () =>
+      `<circle r="37" fill="#2e3a78"/>` +
+      [
+        [-15, -14, 0],
+        [15, -14, 1],
+        [15, 15, 2],
+        [-15, 15, 3],
+      ]
+        .map(
+          ([x, y, k]) =>
+            `<g transform="translate(${x} ${y})"><circle r="11" fill="${k == 2 ? '#fff6d6' : '#4a5a98'}"/>${k == 1 ? '<path d="M0 -11A11 11 0 0 1 0 11z" fill="#fff6d6"/>' : k == 3 ? '<path d="M0 -11A11 11 0 0 0 0 11z" fill="#fff6d6"/>' : ''}</g>`,
+        )
+        .join(''),
+    () => keys(nn().mf) >= 4,
+  ],
+  [
+    'e22',
+    'All Four Seasons',
+    'Spring, summer, autumn, winter. The plants say you must be a perennial.',
+    g40(
+      () =>
+        [0, 72, 144, 216, 288]
+          .map(d => `<circle cx="10" cy="5" r="3.600" fill="#ff9fc0" transform="rotate(${d} 10 10)"/>`)
+          .join('') +
+        O(10, 10, 2.6, '#ffd23f') +
+        L(
+          'M30 1V3.500M30 16.500V19M21 10H23.500M36.500 10H39M23.600 3.600l1.800 1.800M34.600 14.600l1.800 1.800M36.400 3.600l-1.800 1.800M25.400 14.600l-1.800 1.800',
+          '#ffb03b',
+          2.2,
+        ) +
+        O(30, 10, 5, '#ffd23f') +
+        P(
+          'M10 21l2 4l4 -1l-1 4l4 2l-5 2.500l1 4l-4 -1.500l-1 4l-1 -4l-4 1.500l1 -4l-5 -2.500l4 -2l-1 -4l4 1z',
+          '#ff8f4a',
+        ) +
+        L(
+          'M30 21V39M22 25.500l16 9M38 25.500l-16 9M27.500 22.500l2.500 2.500l2.500 -2.500M27.500 37.500l2.500 -2.500l2.500 2.500',
+          '#6fb8ea',
+          2.2,
+        ),
+    ),
+    () => keys(nn().ss) >= 4,
+  ],
+  [
+    'e23',
+    'Porch Patrol',
+    'You’ve touched everything outside the door. The letterbox says it tickles.',
+    g40(
+      () =>
+        `<rect x="18" y="24" width="4" height="14" rx="1" fill="#8a5a3c"/>` +
+        P('M5 27V17A10 10 0 0 1 15 7H27A10 10 0 0 1 37 17V27z', '#e8505b') +
+        P('M5 27V17A10 10 0 0 1 25 17V27z', '#c23a48') +
+        L('M9 17q2.500 -2.500 5 0M17 17q2.500 -2.500 5 0M13 22q2.500 2.500 5 0', '#fff', 1.9) +
+        L('M2 7l3 3M8 2l1.500 4M38 4l-3 3', '#b49cf0', 2.4),
+    ),
+    () => PORCH.every(k => nn().gt?.[k]) && nn().gt.cat,
+  ],
+  [
+    'e24',
+    'Encore',
+    'Three minutes of the band. Someone was off-key. Nobody’s owning up.',
+    g40(
+      () =>
+        O(18, 22, 15, I) +
+        `<g fill="none" stroke="#6a5a78" stroke-width="1.200"><circle cx="18" cy="22" r="11.500"/><circle cx="18" cy="22" r="8.500"/></g>` +
+        O(18, 22, 5, '#b49cf0') +
+        O(18, 22, 1.4, '#fff') +
+        L('M31 20V5L38 3', '#ff8b7b', 2.6) +
+        E(28.5, 20.5, 3.4, 2.7, '#ff8b7b'),
+    ),
+    () => nn().bs >= 180,
+  ],
+  [
+    'e25',
+    'The Cat Knows You',
+    'Twenty strokes. It still pretends not to know you, but it didn’t walk off.',
+    () =>
+      `<g transform="translate(2 4) scale(1.120)">${CATART}</g><g transform="translate(20 -18) scale(1)">${P('M0 8.500C-11 1 -9 -7.500 -4 -7.500Q0 -7.500 0 -3.500Q0 -7.500 4 -7.500C9 -7.500 11 1 0 8.500z', '#ff6f61')}</g>`,
+    () => nn().cat >= 20,
+  ],
+  [
+    'e26',
+    'Regular at the Pond',
+    'Seven trips to the pond for water. The fish are saving your spot.',
+    g40(
+      () =>
+        E(20, 31, 18, 7, '#9ed8ee') +
+        E(20, 30, 13, 4, '#c9ecf7') +
+        P('M8 17C13 7 26 7 31 17C26 27 13 27 8 17z', '#ff9a62') +
+        P('M9 17L1 10V24z', '#ff7a4a') +
+        P('M18 10Q22 4 26 11z', '#ff7a4a') +
+        O(25, 15, 1.8, I) +
+        L('M27 20q-2 1.500 -4 .5', I, 1.7) +
+        O(36, 9, 2, '#9ed8ee') +
+        O(34, 3, 1.4, '#9ed8ee'),
+    ),
+    () => nn().pond >= 7,
+  ],
+  [
+    'e27',
+    'The Last Page',
+    'You’ve met them all. The book says it can rest now. So can you.',
+    g40(
+      () =>
+        `<rect x="6" y="3" width="28" height="34" rx="3" fill="#5db584"/><rect x="6" y="3" width="6" height="34" rx="2" fill="#3f9d74"/><rect x="16" y="9" width="14" height="13" rx="2" fill="#fffaf0"/>` +
+        `<path d="${star(5, 2.4)}" transform="translate(23 15.500)" fill="#ffc62e"/>` +
+        P('M25 24h5v14l-2.500 -2.500l-2.500 2.500z', '#ff6f61'),
+    ),
+    () => count() >= ALL,
+  ],
+  [
+    'e28',
+    'A Little One',
+    'There’s a little one in the house. It has your patience and its parent’s temper.',
+    g40(
+      () =>
+        tiny(13, 21, 1.15, '#ff7a5c', '#e8674b') +
+        tiny(31, 29, 0.6, '#ffd23f', '#e0a010') +
+        smile(13, 27, 2.4) +
+        eyes(13, 25, 3, 1.1),
+    ),
+    () => S.plants.some(p => p.kid),
+  ],
+];
+MD.push(...SECRETS.map(([k, n, t, art, f]) => [k, SECRET, n, '', t, art, f]));
+for (const m of MD) MDX[m[0]] = m;
+
 // 每天的信和花苞
 /* ---------- 每天：蝸牛送信、明天的花苞 ---------- */
 const ripe = () => S.bud && today() > S.bud.day;
@@ -9827,6 +10386,7 @@ function daily() {
     if (S.plants.some(p => !p.demo) && !S.mail) S.mail = post();
     save();
   } else if (t > S.day) {
+    if (t - S.day >= 7) nn().back = 1;
     S.day = t;
     if (!S.mail && S.plants.length) S.mail = post();
     save();
