@@ -2230,7 +2230,7 @@ dialog .x {
   border-radius: 50%;
 }
 @media (max-width: 640px) {
-  dialog:not(#d-book):not(#d-garden):not(#d-walk) {
+  dialog:not(#d-book):not(#d-garden):not(#d-walk):not(#d-talk) {
     margin: auto 0 0;
     width: 100vw;
     max-width: none;
@@ -2683,7 +2683,7 @@ dialog .x {
   background: #fae6b4;
 }
 @media (max-width: 640px) {
-  dialog:not(#d-book):not(#d-garden):not(#d-walk) {
+  dialog:not(#d-book):not(#d-garden):not(#d-walk):not(#d-talk) {
     background: color-mix(in srgb, var(--paper) 99.5%, transparent);
   }
 }
@@ -3213,6 +3213,218 @@ dialog .sw[aria-checked='true'] {
   font-size: 13px;
 }
 
+/* ===== 「我想自己說」：自己打字聊天的那一頁 ===== */
+/* 選項最後面那一個，虛線框，跟現成的話分開 */
+#panel .talk button.self,
+.talk button.self {
+  background: none;
+  box-shadow: none;
+  border: 2px dashed var(--line);
+  padding: 4px 13px;
+}
+#d-talk {
+  position: fixed;
+  inset: var(--vt, 0) 0 auto;
+  width: 100%;
+  max-width: none;
+  height: var(--vh, 100%);
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: calc(10px + var(--st)) max(16px, calc(50vw - 280px)) calc(14px + var(--sb));
+  overflow: hidden;
+  animation: none;
+}
+#d-talk[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* 泡泡先留好兩行的位置，回話的時候植物才不會跳來跳去 */
+.tk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.tk-top h2 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tk-pic {
+  flex: 1 1 0;
+  min-height: 96px;
+  width: 100%;
+}
+#tk-pl {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+#d-talk p {
+  margin: 0;
+  flex: none;
+  font-size: 18px;
+  line-height: 1.45;
+  border-radius: var(--r2);
+  padding: 11px 15px;
+  overflow-wrap: anywhere;
+}
+#tk-say {
+  position: relative;
+  background: var(--bub);
+  color: var(--ink);
+  max-height: 34%;
+  overflow-y: auto;
+  min-height: 75px;
+}
+#tk-say b {
+  display: block;
+  font-weight: 400;
+  margin-top: 6px;
+}
+#tk-say i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: tkdot 1s ease-in-out infinite;
+}
+#tk-say i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+#tk-say i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+@keyframes tkdot {
+  40% {
+    transform: translateY(-4px);
+    opacity: 0.8;
+  }
+}
+/* 你說的話：靠右、淺黃。被它喝進去以後淡一點 */
+#tk-me {
+  align-self: flex-end;
+  max-width: 86%;
+  min-height: 48px;
+  max-height: 76px;
+  overflow-y: auto;
+  background: #ffe9a8;
+  color: #3a2440;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+#tk-me[hidden] {
+  display: block;
+  visibility: hidden;
+}
+#tk-me.in {
+  background: #fbeecb;
+  color: #80697a;
+}
+[data-t='night'] #tk-me.in {
+  background: #4b5590;
+  color: #f1e6c8;
+}
+#tk-t {
+  flex: none;
+}
+#tk-f {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+#tk-in {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  max-height: 112px;
+  resize: none;
+  font-size: 18px;
+  line-height: 1.4;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: var(--r2);
+  background: var(--field, #fff);
+  color: #3a2440;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+#d-talk #tk-go {
+  flex: none;
+  width: auto;
+  min-width: 72px;
+  height: 48px;
+  margin: 0;
+  padding: 0 18px;
+}
+/* 鍵盤打開的時候：省一點空間 */
+#d-talk.low {
+  gap: 7px;
+  padding-bottom: 10px;
+}
+#d-talk.low p {
+  font-size: 17px;
+  padding: 8px 13px;
+}
+/* 名字先收起來，關閉的按鈕疊在畫面上，話題只留一排 */
+#d-talk.low .tk-top {
+  position: absolute;
+  z-index: 1;
+  top: calc(16px + var(--st));
+  right: max(22px, calc(50vw - 274px));
+}
+#d-talk.low h2 {
+  display: none;
+}
+#d-talk.low #tk-t {
+  height: 44px;
+  overflow: hidden;
+}
+#d-talk.low #tk-say {
+  min-height: 66px;
+}
+#d-talk.low #tk-me {
+  min-height: 41px;
+  max-height: 41px;
+}
+/* 小手機打開鍵盤，真的很矮：話題也收起來 */
+#d-talk.tiny #tk-t {
+  display: none;
+}
+#d-talk.tiny #tk-pic {
+  min-height: 84px;
+}
+@media (min-width: 700px) {
+  #d-talk {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 460px;
+    height: min(720px, calc(var(--vh, 100vh) - 48px));
+    border-radius: var(--r3, 24px);
+    padding: 16px 20px 20px;
+  }
+  #d-talk.low .tk-top {
+    top: 20px;
+    right: 28px;
+  }
+  #d-talk.low {
+    top: calc(var(--vt, 0px) + 12px);
+    transform: translateX(-50%);
+    height: calc(var(--vh) - 24px);
+  }
+}
+
+#p-bloom .line button {
+  white-space: nowrap;
+}
+
 /* 手機和平板：瀏海、底部橫條、iPad、鍵盤、之後加的小功能 */
 /* ===== 手機與平板 ===== */
 /* 瀏海、底部橫條：天空鋪滿，內容讓開 */
@@ -3404,7 +3616,7 @@ button {
     grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
     padding-inline: 16px;
   }
-  dialog:not(#d-book):not(#d-garden):not(#d-walk) {
+  dialog:not(#d-book):not(#d-garden):not(#d-walk):not(#d-talk) {
     width: 460px;
   }
   #fams,

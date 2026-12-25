@@ -223,7 +223,7 @@ const FAM = [
 ];
 
 // 台詞：每個品種的個性
-/* ---------- 台詞：每個品種的個性。m 平常碎念；c 回應「然後呢／你懂什麼／謝啦」；s 三段身世 ---------- */
+/* ---------- 台詞：每個品種的個性。m 平常碎念；x 你說謝謝的時候；a 反過來問你的；s 三段身世 ---------- */
 const VO = [
   {
     m: [
@@ -231,8 +231,19 @@ const VO = [
       'Every spine on me is a to-do.',
       'There’s still time. I’ve been saying that for three years.',
       'Name the file first. That counts as starting.',
+      'I made a list. Item one was “make a list”. Done.',
+      'Progress today: excellent attitude.',
+      'The headband’s real. The drive is borrowed.',
+      'Deadlines don’t scare me. “How far along are you?” does.',
+      'I do always hand it in. It’s just a dramatic watch.',
+      'Tomorrow’s me is very reliable. I’ve left everything to him.',
+      'I’ve sat down. That was the hardest part of today.',
+      'I set my alarm label to “still time”.',
+      'Five minutes first. Five minutes I can do. Five hours, no.',
+      'Half done is still done. The other half’s just shy.',
     ],
     x: 'You’re welcome. I’m billing you for that sentence.',
+    a: ['Is there something on your list that would really only take five minutes?', 'If you could only finish one thing today, which would it be?'],
     s: [
       'It used to live by a library window, and saw a lot of people find religion five minutes before a deadline.',
       'Once it actually finished something early. It was so shocked it dropped three spines.',
@@ -245,8 +256,19 @@ const VO = [
       'Just one more cup. That’s what I said yesterday.',
       'There are two leaf-shaped shadows under your eyes.',
       'Just a sniff. Then you really should sleep.',
+      'Even my shadow clocks off before me.',
+      'Midnight ideas smell wonderful. They usually get returned by morning.',
+      'This cup’s warm. You can put your hands here for a bit.',
+      'One of my leaves is in a meeting. The other two have drifted off.',
+      'Not everything has to be done today. A sticky note told me that.',
+      'Had a big stretch just now. Dropped a coffee bean.',
+      'A bit bitter is fine, as long as someone remembers the sugar.',
+      'The laptop fan is breathing harder than me. I’ve told it to rest too.',
+      'My favourite sound is the one a file makes when it’s saved.',
+      'Nights are so quiet that even my steam tiptoes.',
     ],
     x: 'Don’t thank me. Go to bed.',
+    a: ['How many cups have you had today? Water counts.', 'What time did you clock off today? In your head, I mean.'],
     s: [
       'It wanted to be mint. On day one it got put on overtime.',
       'The mug has been washed many times. The ring that won’t come off is from its favourite sunrise.',
@@ -254,8 +276,24 @@ const VO = [
     ],
   },
   {
-    m: ['Read.', '(typing…)', 'I saw it. I’m just working out how to reply without sounding like a robot.', 'Did you just type something and delete it? Same.'],
+    m: [
+      'Read.',
+      '(typing…)',
+      'I saw it. I’m just working out how to reply without sounding like a robot.',
+      'Did you just type something and delete it? Same.',
+      '(message unsent)',
+      'I have seven kinds of “mm”. That was number three.',
+      'I took a screenshot of what you said. It’s in my leaf veins.',
+      'No reply doesn’t mean it doesn’t matter. Sometimes it matters too much.',
+      'Two hundred unread in the group chat. All good-morning pictures.',
+      'I typed three lines. Deleted them down to a full stop.',
+      'I was brave today. I replied with an exclamation mark.',
+      'When it’s too long to say, I grow a leaf instead.',
+      '(is online) (it’s me)',
+      'Take your time typing. I can see you thinking from here.',
+    ],
     x: '(sends a sticker of a bowing puppy)',
+    a: ['Is there a message you’d like to answer but haven’t yet?', 'If you could unsend one sentence, which would it be?'],
     s: [
       'It once took four days to reply “haha ok”.',
       'There’s a very long letter in its drafts, addressed to the cloud next door.',
@@ -263,8 +301,24 @@ const VO = [
     ],
   },
   {
-    m: ['Oh.', 'I’m not angry. This is just my face.', 'Someone walked past just now. I rolled one for you.', 'Deep breath. Good. And roll them again.'],
+    m: [
+      'Oh.',
+      'I’m not angry. This is just my face.',
+      'Someone walked past just now. I rolled one for you.',
+      'Deep breath. Good. And roll them again.',
+      'Six eye-rolls today. For my health.',
+      'That person said “it’s only a joke” again. Here’s an eye-roll, also a joke.',
+      'I’ve got nothing against you. The chair, though.',
+      'Some things aren’t worth a word. They’re worth one eye-roll.',
+      'That thing you held back? I said it for you: seriously?',
+      'I nearly smiled just then. Close call.',
+      'When my eyes roll up I can see the sky. Not bad, actually.',
+      'Not engaging isn’t rude. It’s saving power.',
+      'I only roll my eyes at things I care about. So, as you can see, I’m busy.',
+      'Whose side am I on? Yours. Don’t spread it around.',
+    ],
     x: 'Hm. (secretly a bit pleased)',
+    a: ['Who earned an eye-roll today?', 'Did you hold something back today? You can say it here.'],
     s: [
       'Its eyes used to point straight ahead. Then someone said, “It’s for your own good.”',
       'Only at sunset do its eyes drift slowly back to the middle.',
@@ -277,8 +331,19 @@ const VO = [
       'Have you been nice to yourself today?',
       'Thump-thump. Thump-thump. Never mind, just warming up.',
       'I’ve had a secret crush on this windowsill for ages.',
+      'Someone smiled at me today. I wrote it on my third leaf.',
+      'I skip a beat when you come close. It’s just the species.',
+      'You can love something without waiting for it to love you back.',
+      'I practised a very smooth line. It’s gone now.',
+      'A fast heartbeat isn’t always bad news. It might be spring.',
+      'Give me your hand a second. …Nothing. I just wanted to know if you’re cold.',
+      'Did anyone treat you well today? You count as anyone.',
+      'I’ve turned my shy side to the wall.',
+      'If anyone forgets the good in you, I keep a backup.',
+      'Thump-thump means good morning. Three thumps means wear a coat.',
     ],
     x: 'Don’t say things like that, I’ll get too shy to grow.',
+    a: ['Was there a moment today when your heart went a bit soft?', 'Who’s been kind to you lately?'],
     s: [
       'It first flowered because someone was practising a love confession on it.',
       'They never said it in the end, but they came to water it every day.',
@@ -291,8 +356,19 @@ const VO = [
       'Hmph.',
       'You looked at another pot for seven seconds. Not that I was counting.',
       'I’m open slightly wider than yesterday. If you didn’t notice, forget it.',
+      'I’m not watching the door. The door happens to be where I’m looking.',
+      'You’ve changed your clothes. I didn’t say they look nice. I said you changed.',
+      'No need to say goodnight to me. …You could, though.',
+      'My petals are closed. I’m not cross. I’m saving up the scent.',
+      'Someone called me easy to get along with. I’m looking into who.',
+      'My mood’s average today. Good average.',
+      'You sighed. I just happen to have good hearing.',
+      'I don’t like being patted. …Why did you stop?',
+      'You get on. I’ll be opening. It’s slow, so you can drop in halfway.',
+      'I left you the sunnier side. It doesn’t mean anything.',
     ],
     x: 'Oh, stop. (opens another centimetre)',
+    a: ['How was your day? I’m only asking in passing.', 'You’ve got something to say, haven’t you? I happen to be free. Briefly.'],
     s: [
       'It wrote three pages about you in its diary. The cover says “Watering Log”.',
       'It has practised “good morning” a hundred times. Every time you arrive, it comes out as “hmph”.',
@@ -305,8 +381,19 @@ const VO = [
       'I’m not poor. I’m grounded.',
       'Payday is a distant astronomical event.',
       'Want a bite? Help yourself, there’s a whole pot of it.',
+      'Breakfast was soil. Lunch was yesterday’s soil.',
+      'I’ve found a way to save money: don’t pull me up.',
+      'I planted my loose change. So far it’s sprouted one hope.',
+      'I’m at my liveliest during a sale.',
+      'Free things taste best. The afternoon breeze, for example.',
+      'My piggy bank is so light it makes a decent pillow.',
+      'An empty pocket has more room for your hands.',
+      'I have a loyalty card. Collect ten stamps, get one stamp.',
+      'I get rather philosophical towards the end of the month.',
+      'When you’re skint, remember: every time you treated someone still counts.',
     ],
     x: 'No thanks needed. Buy me a water sometime.',
+    a: ['What’s the best thing you’ve spent money on lately?', 'What’s something free that you really love?'],
     s: [
       'It says it ran away from home. Really it couldn’t afford the movers.',
       'It spent its whole first pay on a very good pot, and is still pleased with it every day.',
@@ -314,8 +401,24 @@ const VO = [
     ],
   },
   {
-    m: ['Up one leaf today.', 'Don’t look at the short term. Look at the rings.', 'I’m not wilting. It’s a market correction.', 'Step one of investing: stop shaking me.'],
+    m: [
+      'Up one leaf today.',
+      'Don’t look at the short term. Look at the rings.',
+      'I’m not wilting. It’s a market correction.',
+      'Step one of investing: stop shaking me.',
+      'The market today is sunshine. Slightly up.',
+      'Diversification: three leaves on the left, four on the right.',
+      'Someone asked when I’ll sell. I said I’m a tree.',
+      'When I say long-term hold, I mean roots.',
+      'Naps are the most undervalued asset there is.',
+      'Lost two leaves yesterday. Nobody’s panicking.',
+      'You rested today. I’ve put it down as income.',
+      'Don’t buy what you don’t understand. That includes other people’s worries.',
+      'Compound growth is slow. About as slow as me getting taller.',
+      'My annual report is short: still here, new shoots.',
+    ],
     x: 'Your thanks has cleared.',
+    a: ['What was the best bargain of your day?', 'If you could bank a stretch of time, which would you save?'],
     s: [
       'Its first coin was a child’s wish that missed the fountain.',
       'It grew that coin right next to its heart, and never counts it.',
@@ -323,8 +426,24 @@ const VO = [
     ],
   },
   {
-    m: ['zzz… not asleep. Charging.', 'Rolling over is on tomorrow’s schedule.', 'Gravity has been very good to me.', 'You lie down too. There’s room.'],
+    m: [
+      'zzz… not asleep. Charging.',
+      'Rolling over is on tomorrow’s schedule.',
+      'Gravity has been very good to me.',
+      'You lie down too. There’s room.',
+      'I did make an effort today. I made an effort not to roll off.',
+      'When there’s nothing to do, nothing’s the thing to do.',
+      'I saw the sunrise lying down. It came up by itself.',
+      'Today’s exercise: breathing. Twenty thousand reps.',
+      'Before you stand up, consider whether sitting would solve it.',
+      'If you look at that crack in the ceiling long enough, it’s a duck.',
+      'I haven’t given up. I’ve been laid flat.',
+      'Everyone’s in such a rush to get down the road. The road isn’t going anywhere.',
+      'A breeze told me to get up. I said another day.',
+      'Flat’s a fine thing to be. Cups love flat places.',
+    ],
     x: 'zzz… you’re welcome…',
+    a: ['When did you last do absolutely nothing?', 'Are you sitting or lying down right now?'],
     s: [
       'It used to stand up very straight. It entered three beauty contests and came second in all of them.',
       'On the way home from the third, it rolled down a hill and found the sky is bigger lying down.',
@@ -337,8 +456,19 @@ const VO = [
       'Goodnight. The time doesn’t matter.',
       'I’ve tucked your problem in. It’ll be asleep in a minute.',
       'Don’t blow on me. I’m not ready to travel.',
+      'The other side of the pillow’s cooler. I’ve turned it for you.',
+      'Yaaawn. That’s contagious. Sorry.',
+      'Today’s already lying down. You can join it.',
+      'I’ve got lots of fluff. Every bit of it is dozing.',
+      'Sleeping isn’t throwing today away. It’s folding it up.',
+      'You weren’t running for a bus in your dream. I checked.',
+      'I’ve turned the lamp down. Lamps make a sound too, you know.',
+      'A duvet is just a very big hand.',
+      'A bit quieter. The moon’s only just got comfortable.',
+      'Close one eye first. The other one will catch up.',
     ],
     x: 'Mm… night night.',
+    a: ['Did you sleep enough last night?', 'Do you remember a dream you had lately?'],
     s: [
       'It’s scared of the dark. That’s why its hat flops over its eyes.',
       'Every night it counts sheep for someone who can’t sleep. If it loses count, it starts again.',
@@ -346,8 +476,24 @@ const VO = [
     ],
   },
   {
-    m: ['Have you eaten?', 'The seaweed is my suit.', 'The world looks worse on an empty stomach.', 'Have you had any water today? I have.'],
+    m: [
+      'Have you eaten?',
+      'The seaweed is my suit.',
+      'The world looks worse on an empty stomach.',
+      'Have you had any water today? I have.',
+      'Warm, with soup, eaten slowly. That’s my life advice.',
+      'You’ve got a no-breakfast look about you.',
+      'I’m pressed together tightly so I don’t fall apart. You’re allowed to be looser.',
+      'Eat first. The world won’t collapse while you’re having lunch.',
+      'Next door’s frying an egg. My whole stem sat up.',
+      'The good thing about being a triangle is you always land standing.',
+      'Someone remembering what you don’t like on your food is a big happiness.',
+      'Fruit is a kind of hug after dinner.',
+      'I always bring a rice ball when I go out, because I am one.',
+      'When your stomach texts, reply. Don’t leave it on read.',
+    ],
     x: 'Thank me after you’ve eaten.',
+    a: ['What was the last thing you ate?', 'Is there a dish that makes you think of someone?'],
     s: [
       'It got left behind at a picnic. It insists it volunteered.',
       'It waits for noon every day, when the whole street smells the same.',
@@ -355,8 +501,24 @@ const VO = [
     ],
   },
   {
-    m: ['Don’t wobble me… okay, once more.', 'You choose how sweet today is.', 'I’m soft, but I’m standing.', 'The caramel is my only dark side.'],
+    m: [
+      'Don’t wobble me… okay, once more.',
+      'You choose how sweet today is.',
+      'I’m soft, but I’m standing.',
+      'The caramel is my only dark side.',
+      'Wobbled a bit. All fine, still on the plate.',
+      'My weaknesses are spoons and compliments.',
+      'Hard things crack. Soft things bounce back.',
+      'I’m a bit clingy today. May I lean?',
+      'I’m not good at saying no. I’m very good at wobbling past it.',
+      'A little time to chill improves me. People too.',
+      'Someone said I’m too sweet. I said have some tea with it.',
+      'The caramel at the bottom is yesterday’s worry. Simmer it long enough and it smells lovely.',
+      'You wobbled just now too, didn’t you? It’s fine. Neither of us fell over.',
+      'Being careful all the time is tiring. Take a bigger bite.',
+    ],
     x: '(three happy wobbles)',
+    a: ['Was there one small sweet thing today?', 'When you’re tired, do you want something soft or something quiet?'],
     s: [
       'It thought it was fragile, until it got through an earthquake and only lost a cherry.',
       'The cherry rolled next door. Next door polishes it every day.',
@@ -369,8 +531,19 @@ const VO = [
       'There’s one good thing today too. I’ve saved you a seat.',
       'You just smiled. I saw that.',
       'Clouds are fine. I’ll take the day off.',
+      'I’ve got five good things today! One is the sun! Two is also the sun!',
+      'You’re standing in the brightest spot! I just adjusted it!',
+      'Had breakfast? No? No problem! Go now!',
+      'I played rock-paper-scissors with my shadow! We drew!',
+      'A small light’s still a light! I’m small!',
+      'Today’s ordinary! Ordinary days get the best sun!',
+      'You don’t have to be loud like me! Quiet happy counts too!',
+      'I’m a bit tired! But the nice kind!',
+      'I lit up the dust by the window for you! Now it’s stars!',
+      'If you can’t smile today, I’ll do one and leave it here for you!',
     ],
     x: 'Yay!',
+    a: ['What went well today? Tiny things count!', 'Did you get any sun today? One second counts!'],
     s: [
       'It isn’t full of energy every day. It just feels bad about clocking off.',
       'One day it called in sick, and the whole windowsill took turns pretending to be the sun.',
@@ -383,8 +556,19 @@ const VO = [
       'Your wish is still in the queue. Twelve ahead of you.',
       'There are stars in the daytime too. Nobody asks.',
       'If you’ve forgotten what you wished for, it may have come true.',
+      'I twinkled just now. That was a sneeze.',
+      'Someone wished to finish work early. I put it on top of the pile.',
+      'Small wishes are lighter. They fly faster.',
+      'Falling hurt a bit. The view was excellent.',
+      'The wish you didn’t say out loud? I got that one too.',
+      'That one up there’s my cousin. He’s the famous one.',
+      'Eat before you wish. They come out clearer.',
+      'Nobody made a wish today, so I made one: sleep well.',
+      'I can’t do magic. I can wait with you, though.',
+      'Faraway light takes a long time to arrive. Don’t be too quick to say it didn’t come.',
     ],
     x: 'Got it. Marked as urgent.',
+    a: ['If you could make one very small wish right now, what would it be?', 'What did you wish for when you were little?'],
     s: [
       'When the meteor fell, it was the only one that grabbed hold of a flowerpot.',
       'It can’t actually grant wishes. But it reads them aloud to the whole sky.',
@@ -397,8 +581,19 @@ const VO = [
       'You may look. Don’t expect anything.',
       'I’ve just pushed a pen off the windowsill. You’re welcome.',
       'I’m sitting here for the sun. It has nothing to do with you.',
+      'I’m sunbathing. Kindly go round.',
+      'That box is mine. No box? Then that patch of sunlight is mine.',
+      'I sprinted past at 3am. Did you hear me?',
+      'Your coat’s good to sleep on. It has my fluff on it now.',
+      'Call me three times and I’ll look round once. That’s the special rate.',
+      'I yawned. It isn’t boredom. It’s trust.',
+      'You left that cup so near the edge. Is it for me?',
+      'I was staring into the corner. There’s nothing there. Probably.',
+      'Head pats allowed today. Not the tummy. The tummy’s a trap.',
+      'When you’re busy, I most want to sit on whatever you’re busy with.',
     ],
     x: '(its tail brushes against you, lightly)',
+    a: ['Have you got anything near the edge of a table? Just asking.', 'Have you had a proper stretch today?'],
     s: [
       'Before it had a name, everyone who passed called it something different.',
       'It remembers every one of them, but only answers to one.',
@@ -411,8 +606,19 @@ const VO = [
       'Keep it down. Next door is thinking.',
       'My left ear closes by itself when it hears something mean.',
       'I heard you sigh from five metres away.',
+      'You just mumbled something. I caught half of it. I’m guessing the other half was nice.',
+      'Falling snow sounds like someone turning pages, far away.',
+      'Seven kinds of footsteps out there today. Yours are the easiest to spot.',
+      'Droopy ears don’t mean sad. They mean recording.',
+      'Some things you only hear when it’s very quiet. “I’m a bit tired”, for example.',
+      'I folded up all the noisy sounds and put them under my pot.',
+      'Upstairs is walking lightly today. Good mood, maybe.',
+      'Your breathing’s slowed down. It’s nice to listen to.',
+      'Water sings just before it boils. Have you ever noticed?',
+      'I never interrupt. I’m all ears.',
     ],
     x: 'I’m keeping that one safe in my right ear.',
+    a: ['What was the nicest sound you heard today?', 'Was there something you only said in your head today?'],
     s: [
       'Its ears used to be short. They grew long trying to hear somebody very quiet.',
       'What that person said was: “I was actually a tiny bit happy today.”',
@@ -420,8 +626,24 @@ const VO = [
     ],
   },
   {
-    m: ['Good day for cancelling plans.', 'Rain isn’t sadness. It’s my hobby.', 'Got an umbrella? I mean, watch out for me.', 'Boom. (a very small one)'],
+    m: [
+      'Good day for cancelling plans.',
+      'Rain isn’t sadness. It’s my hobby.',
+      'Got an umbrella? I mean, watch out for me.',
+      'Boom. (a very small one)',
+      'I only rained a little today. In my own pot. Nobody got wet.',
+      'Dark clouds are bright on the inside. People only ever see them from below.',
+      'I’m not blocking the sun. I’m its soft filter.',
+      'That drop didn’t count as rain. It was a hello.',
+      'When you’re listening to rain, you don’t have to answer anyone.',
+      'On rainy-mood days, the seeds are actually thrilled.',
+      'I knocked before I drifted in. Very quietly.',
+      'The forecast says I’ll be a bit better today.',
+      'Sorry, the misty window’s me. You can draw on it.',
+      'Heavy things turn into rain if you hold them long enough. Then it falls, and you’re lighter.',
+    ],
     x: '(rains, slightly happily)',
+    a: ['What’s the weather like inside you today?', 'Where do you most like to be when it’s raining?'],
     s: [
       'People bring in the washing whenever it shows up. It always thought that was a welcome ceremony.',
       'Then it moved next to a desert, and for the first time someone ran out to dance.',
@@ -434,8 +656,19 @@ const VO = [
       'Nothing happened today. That’s today’s good news.',
       'I’ll hold this up. You go and do your thing.',
       'No membership needed. Everyone can shelter.',
+      'Stand here a while. It’s free.',
+      'An ant came in to get out of the sun today. Ten minutes. Lovely manners.',
+      'An umbrella doesn’t have to wait for rain.',
+      'Sit down first. I’ll keep the outside off you for a bit.',
+      'I’m not good with words. I’m very good at standing nearby.',
+      'Go slowly, the ground’s slippery. So are moods.',
+      'When someone turns up, we shuffle over. That’s how there’s always room.',
+      'Getting soaked is fine. Dry off, start again.',
+      'The light on my side is yellow. More like home.',
+      'Safe is enough. I say that once a day.',
     ],
     x: 'It’s nothing. I was open anyway.',
+    a: ['Was there a moment today when you wanted to hide for a bit?', 'Did anyone hold an umbrella for you today? If not, I will.'],
     s: [
       'It was terrified of thunder as a child, so it grew extra wide, to hide under itself.',
       'The first time it thundered, a frog even more scared than it was came running in.',
@@ -448,8 +681,19 @@ const VO = [
       'If I’ve forgotten the question, is the answer still an answer?',
       'Have you ever wondered… no, never mind, me neither.',
       'What day is it? Don’t tell me. I want to guess.',
+      'Why is it called a “cupboard” if it’s not a board and I’ve never seen a cup thank it?',
+      'I worked something out. Then it tied itself back up.',
+      'Between yesterday’s me and today’s me, who’s responsible for having a bath?',
+      'If nobody’s in front of a mirror, does it get bored?',
+      'Where do shadows go at night? I asked mine. No answer.',
+      'I’m thinking. …Okay, it’s about dinner.',
+      'How long is “a bit”, exactly?',
+      'Not every question wants an answer. Some just want to be asked.',
+      'I’m certain of one thing: I’m not certain.',
+      'Do fish know they’re wet?',
     ],
     x: 'What does “thank you” mean? …Oh. You’re welcome.',
+    a: ['What question have you been turning over lately? The kind with no answer.', 'If you could ask future you one thing, what would it be?'],
     s: [
       'Its first question was “What will I grow into?” Nobody answered.',
       'It waited and waited, and grew into the shape of the question.',
@@ -462,8 +706,19 @@ const VO = [
       'My goal today is to stay exactly the same. Progress: 100%.',
       'Don’t be in a hurry to turn into something.',
       '(by stone standards, that was quite emotional)',
+      '…Breeze.',
+      'No change. Good.',
+      '(It may have blinked. It may have been the light.)',
+      'What’s the hurry.',
+      'Sat. Watched. A day went by.',
+      'Moss asked if it could move in. I said, whatever.',
+      'Being heavy isn’t bad. Heavy doesn’t blow away.',
+      'Today is the same as yesterday. I liked yesterday.',
+      '…Mm. Mm.',
+      '(It was going to say something, then decided it didn’t need to)',
     ],
     x: '…Mm. (it moved a tenth of a centimetre)',
+    a: ['…And you?', '…Been sitting long?'],
     s: [
       'It’s the oldest resident of this windowsill. It has seen seventeen kinds of plants come and go.',
       'It can grow. It just wants to stay put, so everyone can find their way back.',
@@ -476,8 +731,19 @@ const VO = [
       'Five more minutes. For me, I mean.',
       'The early bird gets the worm. The early flower gets a seat.',
       'My favourite minute is the one before anyone has to get up.',
+      'I’m only quiet because I’m holding it in.',
+      'Sit up for three seconds first. Your soul’s queuing to get back in.',
+      'Ring. …Sorry, slipped.',
+      'I open on time every day. And get sleepy on time.',
+      'I wake up on days off too, just so I can go back to sleep.',
+      'I’ve seen a lot of sleeping faces. All of them very well behaved.',
+      'Mornings are brand new. Open with care.',
+      'You don’t need to be full of beans every day. Awake will do.',
+      'I changed “you’re nearly late” to “seven minutes left”. Sounds much nicer.',
+      'The sun beat me by a minute today. It’s being smug.',
     ],
     x: 'Anytime. I’ll wake you tomorrow too. Gently.',
+    a: ['Did you wake up by yourself today, or were you woken?', 'If you didn’t need an alarm tomorrow, when would you wake up?'],
     s: [
       'It used to live in a student flat, in charge of waking four people. All four learned to switch it off with their eyes shut.',
       'One day off, it forgot and rang anyway. Everyone woke up and told it off. Then they all went out for breakfast.',
@@ -485,8 +751,24 @@ const VO = [
     ],
   },
   {
-    m: ['3% left. That’s plenty.', 'I’m not ignoring you. I’m in power-saving mode.', 'Please don’t ask me to update.', 'You should charge too. Lying down counts.'],
+    m: [
+      '3% left. That’s plenty.',
+      'I’m not ignoring you. I’m in power-saving mode.',
+      'Please don’t ask me to update.',
+      'You should charge too. Lying down counts.',
+      'I’ve turned my brightness down. That way I can stay with you longer.',
+      'Update postponed. …Me too.',
+      'I closed seventeen background apps. One of them was “worry”.',
+      '2%. It’s fine, that’s the concentrated bit.',
+      'Don’t use yourself while you’re charging.',
+      'I’ve got enough for one thing today. I picked looking at you.',
+      'If it’s overheating, put it down. Goes for phones and people.',
+      'Do Not Disturb is great. I’ve got it on for myself too.',
+      'Nobody’s on 100% all the time. The ones who are, are plugged in.',
+      'Beep. (low battery warning, gentle version)',
+    ],
     x: 'Got it. That reply cost me 1%.',
+    a: ['What percentage are you on right now?', 'What charges you up the fastest?'],
     s: [
       'Once it charged all the way to 100%. It finished everything that day, then slept for two.',
       'Later it noticed that at 3%, it only did the things it really wanted to.',
@@ -494,8 +776,24 @@ const VO = [
     ],
   },
   {
-    m: ['Just drifting.', 'My plans today: left, then right.', 'Your shoulders are up by your ears. Let them down a bit. There you go.', 'There are no Mondays in the sea.'],
+    m: [
+      'Just drifting.',
+      'My plans today: left, then right.',
+      'Your shoulders are up by your ears. Let them down a bit. There you go.',
+      'There are no Mondays in the sea.',
+      'Floating takes no effort. Effort’s what makes you sink.',
+      'A thought drifted by just now. I didn’t grab it.',
+      'Being soft is how you get round the rocks.',
+      'No sense of direction. I always end up somewhere, though.',
+      'The sea at night is as dark as your room. And as safe.',
+      'Breathe out. Breathe in. That’s my whole job.',
+      'A bubble went past. It said hello.',
+      'My worries are see-through. That’s why they’re light.',
+      'Rushing makes splashes. Go slowly and you can see the bottom.',
+      'Relax your arms and legs. Leave your head till last. It’s the least obedient.',
+    ],
     x: '(drifts gently up and down, twice)',
+    a: ['Which part of you is the most tense right now?', 'If you could drift anywhere, where would you go?'],
     s: [
       'It used to live in the sea. One day it fell asleep and woke up in a pot. It decided this was fine too.',
       'People ask where it’s heading. It says the water decides that. Its job is not to worry.',
@@ -508,8 +806,19 @@ const VO = [
       'Things have calmed down lately. I’m down to nine jobs.',
       'I put on a tie for the meeting. Below that it’s slippers. Eight of them.',
       'I did schedule a rest. It’s the month after next.',
+      'My third left arm’s answering an email. My second right arm’s answering the answer.',
+      'I have eight business cards. A different one for each arm.',
+      'I’ve set “so sorry about that” as a keyboard shortcut.',
+      'One arm had nothing to do today. It didn’t know where to put itself.',
+      'Eight busy arms, only three hearts. I have to budget.',
+      'My calendar’s full. I’ve entered “staring into space” as “strategy meeting”.',
+      'I can do eight things at once. I can only enjoy one at a time.',
+      'Someone said “you’re so capable” just now. I’ve got another job.',
+      'I’ve got in a knot. One moment while I untie myself.',
+      'One arm left on time today. Round of applause.',
     ],
     x: 'You’re welcome. Here, a round of applause. All eight.',
+    a: ['How many things were you doing at once today?', 'Is there something that doesn’t actually have to be you?'],
     s: [
       'Its first job was carrying someone’s bags. Then people noticed seven free arms, and it hasn’t stopped since.',
       'Once, with all eight arms full, someone offered it a sweet. It thought for a long time, then put one job down.',
@@ -522,8 +831,19 @@ const VO = [
       'If you need to cry, lean in. Say it was me.',
       'I’ve got a lot of layers. Every one of them would like a hug.',
       'That advert just now was really moving.',
+      'That cloud’s so cute. I need a moment.',
+      'Someone just said “get home safe”. I nearly lost it.',
+      'All done crying. …No, there’s another layer.',
+      'Tears are salty. Good seasoning for the soil.',
+      'I saw ants moving house. They waited for each other. Sniff.',
+      'Tissues are on my left. You first. I’m all right.',
+      'Don’t worry about me. I’m very healthy when I cry.',
+      'There’s a song I still can’t get past the intro of.',
+      'I held it in for five minutes today. New record. …Gone.',
+      'Peel me and it’s all tears. But the middle’s sweet. Honestly.',
     ],
     x: 'Oh no, you said thank you. I’m off again.',
+    a: ['Has anything made your eyes sting lately?', 'Do you cry more easily at sad things or at kind ones?'],
     s: [
       'Everyone’s eyes water when it turns up. It thought it was doing something wrong, and hid in the farthest corner.',
       'Until someone said to it: “Thank you. I’d been holding that in for ages.”',
@@ -533,7 +853,8 @@ const VO = [
 ];
 
 // 台詞：寫到特定的事，回特定的話
-/* ---------- 特定話題：[關鍵字, 回覆, [你可以說, 它回答]] ---------- */
+/* ---------- 特定話題：[關鍵字, 回覆, [你可以說, 它回答], 其他] ---------- */
+/* 其他：no 有這個就不算；up 同時講到好幾件時優先；hush 回完不要反問 */
 const TRIG = [
   [
     /教授|\b(?:professor|lecturer|tutor|supervisor|teacher)\b/i,
@@ -629,7 +950,7 @@ const TRIG = [
     ['I don’t know what to talk to him about', 'Ask him how to fix something. He can go for forty minutes.'],
   ],
   [
-    /已讀|未讀|不回我|沒回我|\b(?:left (?:me )?on read|ghost(?:ed|ing)|(?:no|didn['’]?t|not|won['’]?t) repl(?:y|ied|ying)|seen but)\b/i,
+    /已讀|未讀|不回我|沒回我|\b(?:left (?:me )?on read|(?:never|didn['’]?t|doesn['’]?t|won['’]?t) (?:text|call|message|write)s? (?:me )?back|ghost(?:ed|ing)|(?:no|didn['’]?t|not|won['’]?t) repl(?:y|ied|ying)|seen but)\b/i,
     ['Being left on read. We talk about that in the grass community too.', 'They read it and didn’t reply. That’s a problem with their thumbs, not with you.'],
     ['Why won’t they reply', 'Busy, or thinking, or their phone’s down the back of the sofa. None of those are your fault.'],
   ],
@@ -754,7 +1075,7 @@ const TRIG = [
     ['Five more minutes, then I’ll sleep', 'Okay, I’m counting. One, two… you’re still looking at the screen.'],
   ],
   [
-    /早睡|該睡|想睡|\b(?:sleep early|early night|go(?:ing)? to bed|should sleep|sleepy)\b/i,
+    /早睡|早點睡|該睡|想睡|\b(?:sleep early|early night|go(?:ing)? to bed|should sleep|sleepy)\b/i,
     ['Going to bed early. Let’s fail at that again tomorrow, together.', 'Your eyelids are asking to finish early. Please approve.'],
     ['But I want to look at my phone', 'It’ll still be there tomorrow. So will your pillow, but your pillow misses you more.'],
   ],
@@ -767,6 +1088,7 @@ const TRIG = [
     /感冒|頭痛|發燒|不舒服|\b(?:flu|fever|headache|ill|sick|cold|unwell|sore throat)\b/i,
     ['You have one job today: be a potato.', 'Rest lots. If you feel bad for too long, see a doctor, not just me.'],
     ['I’ve got no strength at all', 'Then don’t use any. Water, blanket, lie down slowly. If it’s really bad, please see a doctor.'],
+    { no: /\b(?:went|gone|go|so|too|it['’]?s) cold\b|\bcold (?:tea|coffee|water|food|outside|weather|today|pizza)\b/i },
   ],
   [
     /運動|健身|跑步|\b(?:gym|workout|work(?:ed|ing)? out|exercis\w+|run(?:ning)?|yoga|jog(?:ging|ged)?)\b/i,
@@ -827,6 +1149,7 @@ const TRIG = [
     /終於|寫完|做完|完成|交出去|交了|\b(?:finally|finished|submitted|handed (?:it )?in|all done)\b/i,
     ['The moment it’s done, even the air weighs less, doesn’t it.', 'It’s over. You may now officially begin doing nothing.'],
     ['I did it!', 'I saw! My whole pot saw!'],
+    { no: /(沒|不|未).{0,3}(寫|做|弄|完)|\b(?:not|haven['’]?t|unfinished|never)\b/i, up: 1 },
   ],
   [
     /放假|旅行|旅遊|出去玩|機票|\b(?:holidays?|vacation|trip|travell?ing|flights?|day off)\b/i,
@@ -839,7 +1162,7 @@ const TRIG = [
     ['I’m another year older', 'The older a tree gets, the more people want to lean on it.'],
   ],
   [
-    /夕陽|晚霞|星空|月亮|彩虹|風景|好美|好看|\b(?:sunset|sunrise|stars|moon|rainbow|the view|beautiful|gorgeous)\b/i,
+    /夕陽|晚霞|煙火|星空|月亮|彩虹|風景|好美|好看|\b(?:sunset|sunrise|stars|moon|rainbow|the view|beautiful|gorgeous)\b/i,
     ['Look at the pretty thing for longer. It’s free.', 'That view happened once in the entire world today, and you caught it.'],
     ['I want to take a photo', 'Do. Then look with your eyes as well. Better resolution.'],
   ],
@@ -847,6 +1170,7 @@ const TRIG = [
     /貓|\bcats?\b|\b(?:cats?|kittens?)\b/i,
     ['A cat’s indifference is a premium form of trust.', 'It isn’t ignoring you. It’s still considering your application.'],
     ['How do I make a cat like me', 'Sit down, don’t look at it, act busy. Works on plenty of people too.'],
+    { no: /鴿子/ },
   ],
   [
     /狗|柴犬|\bdogs?\b|\b(?:dogs?|pupp(?:y|ies))\b/i,
@@ -892,6 +1216,7 @@ const TRIG = [
     /天氣|陰天|\b(?:weather|cloudy|grey|gloomy|overcast)\b/i,
     ['The bad weather isn’t your fault. Neither is what it does to your mood.', 'The sky is having feelings today as well. Keep a little distance.'],
     ['There’s no sun at all', 'It’s at work. It’s just working from behind a cloud.'],
+    { no: /天氣.{0,4}(好|舒服|棒)|好天氣|\b(?:nice|lovely|good|great|beautiful|gorgeous)\b/i },
   ],
   [
     /遲到|公車|火車|捷運|誤點|塞車|\bbus\b|\b(?:bus(?:es)?|trains?|tube|delayed|cancelled|traffic|missed (?:the|my) (?:bus|train|tube|flight|stop)|running late|late (?:for|to)|(?:i was|i['’]?m|being) late)\b/i,
@@ -934,7 +1259,7 @@ const TRIG = [
     ['I really don’t want to tidy up', 'Then throw away one thing. After that you may announce a deep clean.'],
   ],
   [
-    /搬家|\b(?:moving (?:house|out|in|flat)|packing|new (?:flat|place|house))\b/i,
+    /搬家|\b(?:moving (?:house|out|in|flat|next|tomorrow|this)|packing|new (?:flat|place|house))\b/i,
     ['Moving house teaches you that one person can own eleven identical cables.', 'A new place needs a few days of sun before it’s yours.'],
     ['There’s so much stuff', 'Keep what makes you think of something good. Thank the rest, and let it go.'],
   ],
@@ -942,6 +1267,7 @@ const TRIG = [
     /畢業|\b(?:graduat\w+)\b/i,
     ['Graduating is a bigger pot. Everyone droops for a few days after repotting.', 'Congratulations, and well done for getting through it. I mean both.'],
     ['I don’t know what comes next', 'I didn’t know what I was either when I sprouted. Grow towards the light. The rest gets clearer.'],
+    { no: /畢業(以)?後|快.{0,2}畢業|還沒畢業|\bafter\b/i },
   ],
   [
     /聖誕|耶誕|\b(xmas|christmas)\b|\b(?:xmas|christmas)\b/i,
@@ -964,46 +1290,6 @@ const TRIG = [
     ['I don’t know what I want', 'Then start with what you don’t. Cross a few out, and what’s left is easier to recognise.'],
   ],
   [
-    /謝謝|\b(?:thanks|thank you|cheers|ty)\b/i,
-    ['You’re welcome. I only stand here.', 'You say thank you. No wonder I’m growing so well.'],
-    ['You’re good with words today', 'I practised in front of the glass all morning.'],
-  ],
-  [
-    /無聊|\b(?:bored|boring|nothing to do)\b/i,
-    ['Boredom is your brain having a stretch.', 'Bored is good. It means no disasters today.'],
-    ['Give me something to do', 'Find three green things outside the window. Then come back and tell me. I plan to be jealous.'],
-  ],
-  [
-    /哈哈|笑死|\blol\b|\b(?:lol|haha\w*|lmao|hilarious)\b/i,
-    ['All right, I laughed too. You just can’t see it.', 'I’ve been counting your ha’s.'],
-    ['You laugh as well', '(from under the pot, very quietly: hee)'],
-  ],
-  [
-    /晚安|\b(?:good ?night|night night|sleep well)\b/i,
-    ['Goodnight. I’ll get the light.', 'Goodnight. Tomorrow’s you will be better at tomorrow’s things.'],
-    ['Goodnight to you too', 'Okay. I sleep standing up, so don’t worry.'],
-  ],
-  [
-    /早安|\b(?:good morning|morning)\b/i,
-    ['Good morning. Today isn’t broken yet. Please handle with care.', 'Good morning. Water first. We’ll do it together.'],
-    ['Will today be a good day', 'I don’t know, but I’ve already watered it.'],
-  ],
-  [
-    /你好|哈囉|^嗨|\b(hello|hi|hey)\b|\b(?:hiya|hey|hello|yo|sup)\b/i,
-    ['Hi. I’ve been waiting for ages. No I haven’t, I just woke up.', 'Hello. You can mutter about anything today.'],
-    ['What are you doing', 'Growing. It’s very slow. You can go and do something else first.'],
-  ],
-  [
-    /愛你|你.{0,2}可愛|\b(?:love you|you['’]?re (?:so )?(?:cute|sweet|adorable))\b/i,
-    ['I’ll pretend I didn’t hear, and then be happy for a week.', 'So are you. The cute part, I mean.'],
-    ['Are you blushing', 'No. That’s the colour I come in.'],
-  ],
-  [
-    /你.{0,2}(笨|白痴|醜|爛)|討厭你|笨草|爛草|\b(?:(?:stupid|dumb|ugly|useless) (?:plant|pot|app)|you['’]?re (?:stupid|dumb|ugly|useless)|hate you)\b/i,
-    ['Good insult. That’s extra nitrogen.', 'Received, and converted into nutrients. Thank you for your custom.'],
-    ['Sorry', 'It’s fine. I’ve got thick roots. Thick skin too.'],
-  ],
-  [
     /你是誰|你是什麼|\b(?:who are you|what are you)\b/i,
     ['I’m that sentence you just wrote. I’ve only grown leaves.', 'I’m a potted plant. Who are you?'],
     ['Will you always be here', 'I’ve got a pot, and the pot’s got you. I should be here for quite a while.'],
@@ -1018,11 +1304,400 @@ const TRIG = [
     ['Did you type that with your face? It’s come up rather well.', 'Fine, I’ll grow this one literally.'],
     ['I was just mashing keys', 'I can tell. Those are usually the liveliest.'],
   ],
-];
-const ASK = [
-  /[?？]$|嗎$|呢$/,
-  ['I had a think about it for you. The answer is wind.', 'Good question. Let me grow a leaf first, then I’ll answer.'],
-  ['Answer me properly', 'Properly, then: I think you already have half the answer. For the other half, ask someone you trust.'],
+  [
+    /畢業(以)?後|以後要(做|幹)|接下來要(做|幹)|將來|不知道要做什麼|\b(?:after (?:uni|graduat\w+)|what (?:i want to do|to do next|to do with my life))\b/i,
+    [
+      'You don’t have to plan the whole garden. Just decide where the first pot goes.',
+      '“I don’t know” is usually page one, not the last page.',
+      'When I sprouted, I thought I was something else too.',
+    ],
+    ['Everyone else seems sorted', 'They’ve sorted out how to answer. It’s not quite the same thing.'],
+  ],
+  [
+    /換工作|想離職|想辭|轉職|\b(?:(?:change|changing|new|leave|leaving|quit(?:ting)?) (?:my )?jobs?|hand in my notice)\b/i,
+    [
+      'Roots get nervous when you repot them. They’re also miserable in a pot that’s too small.',
+      'Have a quiet look at other windowsills. Looking’s free.',
+      'You’re thinking about it. That’s already not quite where you were.',
+    ],
+    ['I don’t dare', 'You don’t have to dare today. Just write down the three things you can’t stand.'],
+  ],
+  [
+    /朋友.{0,6}(沒|不).{0,4}(找|約|揪|理|叫)|沒有(人|朋友).{0,3}(約|找|揪)|\b(?:(?:didn['’]?t|did not|wasn['’]?t|not) invite(?:d)?|left (?:me )?out|without me)\b/i,
+    [
+      'Seeing them out without you leaves a little hole. That’s normal.',
+      'They didn’t think to ask you. That isn’t the same as you not being worth asking.',
+      'Then you’re on my team today. Small team. Very loyal.',
+    ],
+    ['Should I say something?', 'Try “call me next time”. Light, and perfectly clear.'],
+  ],
+  [
+    /(有人|路人|陌生人|店員|司機|阿姨|阿伯|老奶奶|小朋友).{0,8}(笑|幫|讓|送|誇|稱讚|揮手|謝)|\b(?:(?:someone|stranger|driver|old (?:man|lady)|kid|cashier|barista) (?:just |on the \w+ )?(?:smiled|helped|waved|complimented|thanked|gave me|held))\b/i,
+    [
+      'A stranger’s two seconds can last you ages.',
+      'They probably don’t know they did something lovely today.',
+      'Keep that one safe. Next time, pass it on.',
+    ],
+    ['I’m a little bit happy', 'A little is good. A little keeps the longest.'],
+  ],
+  [
+    /瀏海|剪(了)?頭髮|新髮型|髮型|染(了)?頭髮|\b(?:hair ?cut|new hair|fringe|bangs|dyed my hair|my hair)\b/i,
+    [
+      'Hair grows. I grow. Neither of us needs to panic.',
+      'A bad fringe forgives you in about two weeks.',
+      'I hated being pruned at first. Then everyone said I had style.',
+    ],
+    ['It really looks awful', 'You look closely because it’s your face. Everyone else just sees that you turned up.'],
+  ],
+  [
+    /萬步|走了.{0,6}(步|公里|小時)|散步|走路|\b(?:steps|went for a walk|walked|stroll(?:ed)?|hik(?:e|ed|ing))\b/i,
+    [
+      'You’ve walked further today than I will in my life.',
+      'Thank your feet for me. Put them up later. Be like me, touch nothing.',
+      'When you walk, a few things fall out of your head by themselves.',
+    ],
+    ['My feet ache', 'Warm water, fifteen minutes. Soak today a bit softer while you’re at it.'],
+  ],
+  [
+    /大家都(好|很|那麼|這麼)|別人都|只有我|比不上|不如人|\b(?:everyone else|everybody else|other people are|only me|better than me|compared? (?:to|with) (?:others|them|everyone))\b/i,
+    [
+      'You’re seeing their flowers, not their roots. Everyone’s busy underneath.',
+      'You’re comparing your draft to their cover. That isn’t fair.',
+      'Someone else blooming has nothing to do with your season.',
+    ],
+    ['But I really am slower', 'Slow things usually grow in firmer. That’s not comfort, that’s gardening.'],
+  ],
+  [
+    /浪費時間|沒做什麼|什麼都沒做|沒有進度|一事無成|\b(?:wast(?:ed?|ing) (?:my )?(?:time|day|life|the day)|did nothing|got nothing done|unproductive)\b/i,
+    [
+      'Today wasn’t wasted. You spent it being alive. That’s a legitimate use.',
+      'I produced nothing all day, and people still say I’m coming along nicely.',
+      'Some time isn’t for using. It’s for airing.',
+    ],
+    ['I feel guilty about it', 'That’s somebody else’s ruler. You picked it up by mistake. Just give it back.'],
+  ],
+  [
+    /想學|在學|學會|練習|學不會|\b(?:learn(?:ing|ed|t)? (?:to|how|the|a|some)?|practi[cs](?:e|ing)|taking lessons|picked up)\b/i,
+    [
+      'Beginners have it best. Every day they know a bit more than yesterday.',
+      'The terrible practice days count too. They’re just quiet about it.',
+      'Just get to “a little bit good”. That’s already fun.',
+    ],
+    ['I’m scared I’ll lose interest', 'Three minutes of keen is still keen. It warms up faster next time.'],
+  ],
+  [
+    /過期|發霉|壞掉了|放太久|\b(?:expired|out of date|gone off|went off|mould(?:y)?|mold(?:y)?|went bad)\b/i,
+    ['It waited for you. You were busy. Nobody’s at fault.', 'Bin it, say thanks, and the fridge has one more shelf of possibility.', 'You didn’t drink it. That counts as a win.'],
+    ['What a waste', 'Buy the small one next time. Small ones don’t wait long enough to get upset.'],
+  ],
+  [
+    /摔(破|壞|到)|打破|弄壞|壞了|\b(?:smashed|broke my|dropped (?:my|it)|shattered|stopped working)\b/i,
+    [
+      'Check you’re not cut first. The thing can wait.',
+      'That crack makes your heart flinch as well. Give it a pat.',
+      'Things break because you actually used them.',
+    ],
+    ['I’m so cross with myself', 'Slipping is your hand’s business. The rest of you doesn’t need to stand in the corner.'],
+  ],
+  [
+    /好吵|很吵|吵死|裝潢|施工|鑽牆|\b(?:nois[ey]|so loud|drilling|construction|building work|loud music)\b/i,
+    [
+      'Shut the window. We’ll live quietly in here.',
+      'Whoever’s drilling probably wants to go home too.',
+      'Headphones on. One song, just slightly louder than them.',
+    ],
+    ['I can’t rest at all', 'Let’s go somewhere loud on purpose, then. At least that noise isn’t aimed at you.'],
+  ],
+  [
+    /(沒|沒有|都沒有).{0,2}(位子|座位|位置)|好多人|人好多|很擠|好擠|客滿|\b(?:crowded|packed|no seats?|nowhere to sit|so many people|fully booked)\b/i,
+    [
+      'In a crowd even the air has to queue. Step back a bit, it’s easier to breathe at the edge.',
+      'Do a lap and come back. Someone usually stands up.',
+      'I’ve had a seat my whole life. One of the few perks of being a pot plant.',
+    ],
+    ['I want to go home', 'Then go home. That seat’s always kept for you.'],
+  ],
+  [
+    /夢到|夢見|做(了)?(一個|個)?夢|惡夢|\b(?:dream(?:t|ed)? (?:of|about)|had a (?:weird |strange |bad )?dream|nightmare)\b/i,
+    [
+      'People turn up in dreams without being asked. Cheeky, and rather special.',
+      'Dreaming is your head tidying its drawers. Sometimes it finds something very old.',
+      'It’s normal to feel dazed. You’ve come back from a long way off.',
+    ],
+    ['It felt so real', 'Let it stay a bit, then. It fades by itself after lunch.'],
+  ],
+  [
+    /追(完|劇)|看完|影集|電影|小說|漫畫|破關|\b(?:binge\w*|finished (?:(?:the|a|my|this|that|watching|reading) )+(?:show|series|book|game|novel|film|season)|film|movie|netflix|season finale)\b/i,
+    [
+      'When a story ends, the room suddenly gets bigger. It shrinks back in a few days.',
+      'A good one leaves a gap when it’s over. That’s where it was sitting.',
+      'Don’t rush into the next one. Let this one stay the night.',
+    ],
+    ['I don’t want it to be over', 'That’s what “it was good” feels like. It’ll never know. You can be glad on its behalf.'],
+  ],
+  [
+    /聽歌|這首歌|音樂|演唱會|\b(?:this song|music|concert|gig|playlist|listening to)\b/i,
+    [
+      'A good song says your day for you, only prettier.',
+      'Hum it for me. My leaves are very sensitive to rhythm.',
+      'Forty times on repeat is fine. Spring’s the same song every year too.',
+    ],
+    ['Do you listen to music?', 'I do. My favourite’s called “Fridge, 2am”.'],
+  ],
+  [
+    /天氣.{0,4}(好|舒服|棒)|好天氣|出太陽|\b(?:(?:nice|lovely|good|great|beautiful|gorgeous) (?:weather|day|out)|weather(?:['’]?s| is) (?:so |really |very )?(?:nice|lovely|good|great|beautiful|gorgeous)|sun['’]?s out)\b/i,
+    [
+      'On a nice day, doing nothing feels like doing something.',
+      'Top-quality light today. Go to the window and help yourself. No limit.',
+      'Hang your worries out in weather like this. They come back in lighter.',
+    ],
+    ['But I’m stuck indoors', 'Drag your chair to the window, then. Let the light come to you.'],
+  ],
+  [
+    /沒有?什麼特別|普通的一天|跟昨天一樣|沒發生什麼|\b(?:nothing (?:special|happened|much happened)|ordinary day|same as (?:usual|always|yesterday)|uneventful)\b/i,
+    [
+      'A day with nothing special in it is rare, really. It didn’t ask you to fix anything.',
+      'An ordinary day is like plain rice. Nobody raves about it. You’d miss it, though.',
+      'Let’s call today “Still Here, and Fine”. I think that’s a good name.',
+    ],
+    ['Every day’s the same', 'Look closely. Today’s shadow is a tiny bit shorter than yesterday’s.'],
+  ],
+  [/鴿子|\b(?:pigeons?)\b/i, ['Pigeons nod when they walk. They agree with everything.', 'The fat one’s the manager. It oversees the bread.']],
+  [
+    /(被|有人|主管|老闆|老師|教授|客戶|他|她).{0,6}(稱讚|誇|說我很棒|肯定)|\b(?:(?:got|was|been) (?:praised|complimented)|(?:praised|complimented) me|said (?:well done|good job|i did well))\b/i,
+    [
+      'I heard that. Don’t be modest. Put it in your pocket and warm your hands on it later.',
+      'They said it out loud today. You’re like that every day.',
+      'Right, my turn: you’re good at this. I said it later, but I knew it earlier.',
+    ],
+    ['I think they were just being polite', 'Polite is short. If they gave details, they meant it.'],
+    { up: 1 },
+  ],
+  [
+    /考上|上榜|錄取|\b(?:got into (?:uni|university|college|\w+ school)|got a place at)\b/i,
+    [
+      'Whoever it was, you or them, congratulations. I’d clap if I had anything to clap with.',
+      'All those late nights just lit up at the same time.',
+      'You’re allowed to be loud today. The neighbours will understand.',
+    ],
+    ['Now I’m nervous about what’s next', 'Not yet. Today’s job is being happy. Nerves are booked in for tomorrow.'],
+    { up: 1 },
+  ],
+  [
+    /跌倒|摔倒|滑倒|撞到|踢到|割到|擦傷|\b(?:fell (?:over|down|off)|tripped|slipped (?:on|over)|bumped (?:my|into)|stubbed|cut my|scraped)\b/i,
+    [
+      'Check whether you’re hurt first. Clean it, sit down a minute, and see a doctor if it really hurts.',
+      'The floor was being forward today. Not your fault.',
+      'I’ll hold a leaf over the sore bit, to keep the sun off.',
+    ],
+    ['It was so embarrassing', 'Everyone who saw it was remembering the last time they did the same.'],
+    { up: 1, hush: 1 },
+  ],
+  [
+    /阿嬤|阿公|奶奶|爺爺|外婆|外公|\b(?:nan|nana|gran|granny|grandma|grandad|granddad|grandpa|grandparents?)\b/i,
+    [
+      'When they ask if you’ve eaten, they’re asking about lots of things at once.',
+      'After a phone call with a grandparent, the room stays warm for a while.',
+      'Next time they tell an old story, listen to an extra bit for me.',
+    ],
+    ['They told the same story again', 'They love that one. And now you’re the person they tell it to.'],
+  ],
+  [
+    /不(太)?會.{0,3}(聊天|說話|講話|社交)|社恐|內向|怕生|\b(?:bad at (?:talking|small talk|conversation)|so awkward|introvert(?:ed)?|i['’]?m (?:so |really |quite )?shy|social anxiety)\b/i,
+    [
+      'You’re doing it right now. Rather well, too.',
+      'People who say they can’t chat are usually good listeners. There’s a shortage of those.',
+      'Me neither. I just stand there and wait for the other person. Works quite well.',
+    ],
+    ['I always kill the conversation', 'A silence is just everyone resting for three seconds. Nobody gets hurt.'],
+  ],
+  [
+    /等(公)?車|等捷運|等火車|\b(?:waiting for (?:the|my|a) (?:bus|train|tube|tram|taxi|uber|lift))\b/i,
+    [
+      'The breeze always gets there before the bus does.',
+      'The tree by the stop is waiting too. It’s been there longer.',
+      'Look left. Look right. There, that minute counted as exercise.',
+    ],
+    null,
+    { up: 1 },
+  ],
+  [
+    /變胖|好胖|胖了|減肥|體重|身材|\b(?:gained weight|losing weight|lose weight|on a diet|dieting|so fat|my body|my weight)\b/i,
+    ['Your body isn’t homework. Nobody’s marking it.', 'I’m a different width every season. Nobody’s ever measured me.', 'You don’t have to get smaller to be liked.'],
+    null,
+    { up: 1, hush: 1 },
+  ],
+  [
+    /生理期|經痛|大姨媽|月經|\b(?:on my period|period pains?|cramps)\b/i,
+    [
+      'You’re allowed to do nothing today, and you don’t owe anyone an explanation.',
+      'Find something warm to hold. Leave everything else on the floor.',
+      'It’s raining inside your pot today. No rush. I’ll sit with you.',
+    ],
+    null,
+    { up: 1, hush: 1 },
+  ],
+  [
+    /比賽|打球|籃球|足球|羽球|棒球|球隊|\b(?:basketball|football|the match|badminton|tennis|baseball|my team|tournament)\b/i,
+    [
+      'I bet you look great sweating. I only do dew.',
+      'Drink water if you win. Drink water if you lose. That’s my tactic.',
+      'A ball goes all over the place. Luckily it tends to come back.',
+    ],
+    ['We lost', 'Then you’re heavier today, you’ve carried a whole game home. Put it down. Have a shower.'],
+  ],
+  [
+    /寶寶|小孩|兒子|女兒|姪|外甥|\b(?:my (?:baby|kids?|son|daughter|niece|nephew|toddler)|children)\b/i,
+    [
+      'Small people grow like shoots. Look away and they’ve changed size.',
+      'Looking after a plant that runs around must be hard work.',
+      'If they laughed today, your day was a success.',
+    ],
+    ['I’m exhausted', 'When they’re asleep, leave the housework. Sit for ten minutes. Those ten are yours.'],
+  ],
+  [
+    /新年|過年|跨年|紅包|\b(?:new year(?:['’]?s)?(?: eve)?|lunar new year)\b/i,
+    [
+      'The new year’s still soft. Don’t squeeze it too hard.',
+      'New Year is when everyone sweeps up the old stuff and eats whatever’s left.',
+      'This year’s wish can be small. More sun, for example.',
+    ],
+  ],
+  [
+    /打電動|玩遊戲|手遊|電動|\b(?:gaming|video games?|playing (?:a game|games)|playstation|xbox|nintendo|switch)\b/i,
+    [
+      'Save the world in there. Have some water when you get out.',
+      'You get to restart. Lucky. I have to grow back.',
+      'If you’re stuck, sleep on it. Your fingers figure it out overnight.',
+    ],
+    ['I played for too long again', 'Was it fun? Then the time didn’t go anywhere.'],
+  ],
+  [
+    /滑手機|限動|抖音|看短影片|停不下來|\b(?:doom ?scroll\w*|scrolling|tik ?tok|instagram|reels|social media)\b/i,
+    [
+      'Your thumb must be tired. It’s walked miles today.',
+      'What people post is the side that gets the sun.',
+      'Look at me for three seconds. …There. Your eyes had a break.',
+    ],
+    ['I feel emptier afterwards', 'You’ve been eating wrappers. Go and find something real. A breeze, for example.'],
+  ],
+  [
+    /後悔|早知道|當初|\b(?:regret\w*|should(?: have|['’]?ve)|shouldn['’]?t have|if only)\b/i,
+    [
+      'The you back then only had the map from back then.',
+      '“If only I’d known” is a very clever friend who’s always late.',
+      'Things grew along that wrong turn too. Have a look back.',
+    ],
+    ['I wish I could redo it', 'You can’t redo it. You can turn from here. Turning needs no apology.'],
+  ],
+  [
+    /放(我)?鴿子|爽約|臨時取消|\b(?:stood me up|cancelled on me|bailed on me|flaked)\b/i,
+    [
+      'All that time you kept free is entirely yours now.',
+      'Their loss. You’d got ready, and you look nice.',
+      'Waiting for someone feels long. I know. I wait for the sun every day.',
+    ],
+    ['I’m so disappointed', 'That means you were looking forward to it. Nothing wrong with that. They dropped it.'],
+    { up: 1 },
+  ],
+  [
+    /等(消息|結果|通知|回覆|成績)|還沒有?(消息|回覆|結果)|\b(?:waiting (?:to hear|for (?:the |my |a )?(?:results?|news|reply|email|decision))|no news yet)\b/i,
+    [
+      'While you wait, time walks, and slowly. You don’t have to keep watching it.',
+      'Your part’s done. The rest is on someone else’s desk.',
+      'Go and have your day. The news will find you. It’s got your address.',
+    ],
+    ['I keep refreshing', 'Your hands need another job. Go and wash a mug. Slowly.'],
+    { up: 1 },
+  ],
+  [
+    /不公平|委屈|憑什麼|\b(?:unfair|not fair|why should i)\b/i,
+    [
+      'Mm, that isn’t fair. I’m on your side first. The rest can wait.',
+      'When you’ve been hard done by, you don’t have to start with what you did wrong.',
+      'Don’t swallow that one. Let it out here.',
+    ],
+    ['Nobody stood up for me', 'I will: that wasn’t right. …I’m quiet, but I said it.'],
+    { up: 1 },
+  ],
+  [
+    /想放棄|不想做了|做不下去|\b(?:want to give up|wanna give up|giving up|can['’]?t do this)\b/i,
+    [
+      'You can stop for now. Stopping isn’t giving up. Plants do it every winter.',
+      'When you want to give up, it’s usually because you’re tired, not because you’re bad at it.',
+      'Don’t decide about giving up yet. Decide about dinner.',
+    ],
+    ['I’ve held on for ages', 'I know. My turn today. Hand over your shoulders.'],
+    { up: 1 },
+  ],
+  [
+    /迷路|走錯路|坐過站|坐錯車|\b(?:got lost|wrong (?:bus|train|stop|way)|missed my stop)\b/i,
+    [
+      'Wrong turns usually have a shop you’d never have seen.',
+      'When you’re lost, find somewhere to sit first. Then find the way.',
+      'You’re somewhere new, and nobody’s welcomed you yet. Welcome.',
+    ],
+  ],
+  [
+    /(植物|盆栽|花|多肉|仙人掌).{0,5}(死|枯|爛)(了|掉)?|\b(?:my |the )?(?:plants?|succulent|flowers?|cactus|basil) (?:is |has |just |have |are )*(?:died|dead|dying|wilted)\b/i,
+    [
+      'It lived with you for a while, and it had sunshine then.',
+      'You’re sad because you looked after it. It knew that.',
+      'Some plants just go early. The soil’s still there, for whenever you want to try again.',
+    ],
+    ['Was it my fault?', 'Plants die for all sorts of reasons. You’re sad about it, so you weren’t a bad owner.'],
+    { up: 1, hush: 1 },
+  ],
+  [
+    /考砸|考不好|考很爛|沒考好|被當|不及格|\b(?:failed (?:my|the|an?) (?:exam|test|class|module|course|driving)|bombed (?:my|the))\b/i,
+    [
+      'A mark only knows those two hours. It doesn’t know the weeks before.',
+      'No post-mortem today. That can wait until your mood’s had a sit-down.',
+      'In ten years that paper will be a very funny story.',
+    ],
+    ['It really bothers me', 'That feeling’s got a lot of strength in it. Feed it dinner first. Use it tomorrow.'],
+    { up: 1 },
+  ],
+  [
+    /(電腦|筆電|手機|系統|程式|檔案).{0,4}(當|壞|不見|掛|跑不動|消失)|當機|\b(?:(?:laptop|computer|phone|app|file|system) (?:has |just |is )*(?:crashed|froze|frozen|died|broke|deleted|gone)|lost my (?:file|work))\b/i,
+    [
+      'Don’t hit it. Walk away for three minutes. Sometimes it just wants some space.',
+      'Machines get tired too. They just can’t say so.',
+      'That little spinning circle may be the most-watched thing in the world.',
+    ],
+    ['I didn’t save', '…Three seconds of silence, together. Right. Second time round you’ll be faster.'],
+    { up: 1 },
+  ],
+  [
+    /下班(了|囉|啦)|終於下班|放學|下課(了|囉)|\b(?:finished work|off work|(?:just )?clocked off|home from work|school['’]?s out)\b/i,
+    [
+      'You’re off. Take today’s name badge off. You’re just you now.',
+      'Well done. Nobody docks your pay for walking home slowly.',
+      'Right. Daytime you can hand over to evening you.',
+    ],
+    ['My head’s still at work', 'Tell it, “find me at nine tomorrow”. It works better out loud.'],
+    { up: 1 },
+  ],
+  [
+    /吃(很|太|好)?飽|好飽|很撐|\b(?:so full|too full|ate too much|stuffed)\b/i,
+    [
+      'You’re full, so sit. Let your stomach do the talking.',
+      'Then one thing’s been done today, and done well.',
+      'Lovely. “Full” is one of my favourite words. It sounds round.',
+    ],
+    null,
+    { up: 1 },
+  ],
+  [
+    /放鬆|靜不下來|冷靜(一下|不下來)|\b(?:relax|calm down|unwind|switch off)\b/i,
+    [
+      'Drop your shoulders a centimetre. Another. Good. They know the rest.',
+      'Breathe out and count to six. Don’t count the breath in. It comes by itself.',
+      'Look at me. I’m doing nothing at all. You can copy.',
+    ],
+    null,
+    { up: 1 },
+  ],
 ];
 
 // 台詞：種完接著聊的選項
@@ -1040,6 +1715,18 @@ const LISTEN = [
   'So that’s how it is. …Go on, I’m not going anywhere.',
   'I’ve written it down. In tree rings. Very hard to lose.',
   'This is exactly the sort of thing to tell something that sprouts.',
+  'I’ve planted that one right next to me.',
+  'Mm. Things like that only really happen once someone’s heard them.',
+  'You said it like it was ordinary. I don’t think it was.',
+  'Okay, I heard. Not one word fell outside the pot.',
+  'I’ve got nothing clever to say. I just want you to know I heard you.',
+  'I’m putting that one on the side that gets the sun.',
+  'I listened to all of it. I think today’s you is pretty good.',
+  'So that’s how your day went. Well done for getting through it.',
+  'While you were talking, one of my leaves turned round.',
+  'Small things like this need someone with time. I’ve got loads.',
+  'You told me, so now I’ve got a bit more of today.',
+  'Right. That one lives here now.',
 ];
 
 /* ---------- 接著聊：主題 ---------- */
@@ -1049,60 +1736,90 @@ const TQ = [
     ['Can you do it for me?', 'I can grow leaves, block the sun and keep secrets. That’s all, sorry.'],
     ['Am I just lazy?', 'People who ask that are usually not the laziest one there.'],
     ['How do I celebrate when it’s done?', 'Go and eat that thing you keep saying you’ll have next time.'],
+    ['Starting is the worst part', 'It is. The first bit’s always heaviest. Push it one centimetre. It rolls a little after that.'],
+    ['I want to give up halfway', 'Save it and go for a walk. Giving up and resting look the same from behind.'],
+    ['Nobody sees how hard I’m trying', 'I do. I face you all day. I’m basically a witness.'],
   ],
   [
     ['Do I care too much?', 'Caring isn’t bad. Just remember to count yourself in as well.'],
     ['I want some quiet time', 'Okay. I’ll turn my leaves down.'],
     ['People are so weird', 'They are. And you can’t even photosynthesise. It must be hard.'],
     ['Do you have friends?', 'Yes. One pot on the left, one on the right, one you in front.'],
+    ['I can’t stop thinking about what they said', 'That sentence has lived with you too long. Charge it rent, or ask it to move out.'],
+    ['I’m always fitting around other people', 'Then let someone fit around you today. Something small. You pick the restaurant.'],
+    ['How do I make new friends?', 'Ask what plants they’ve kept. The ones who’ve killed a few are usually fun.'],
   ],
   [
     ['Have you ever been in love?', 'There was a bee. It came three times. I’d rather not say more.'],
     ['Am I being silly', 'A bit. But so is spring, and it comes back every year.'],
     ['What if nothing comes of it?', 'Then it still flowered. Flowers aren’t homework.'],
     ['Give me some courage', 'Here. (hands over its straightest leaf)'],
+    ['Liking someone is exhausting', 'Then do it sitting down. You don’t have to stand the whole time.'],
+    ['How do I know it’s the right person?', 'You don’t have to hold your stomach in around them.'],
+    ['What is love?', 'I only know the plant version: you keep growing towards them, without blocking their light.'],
   ],
   [
     ['When will I have money', 'No idea. But you thought about it more today than yesterday. That’s interest.'],
     ['Can you buy happiness?', 'Some kinds. A taxi in the rain, for example.'],
     ['Do you save?', 'I’ve saved some sunshine. It’s in my roots, for winter.'],
     ['I’m going to start saving', 'Good. Day one: save on sighs.'],
+    ['What’s worth spending on?', 'Whatever makes ordinary days easier. Pillows, for example.'],
+    ['I accidentally bought it', 'It’s home now, so enjoy it. You can’t return things with regret.'],
+    ['When is it enough?', 'My rule: it fits in the pot, and the roots aren’t squashed.'],
   ],
   [
     ['Can I do absolutely nothing?', 'Yes. Let me show you. …Like that.'],
     ['Nobody else looks tired', 'They’ve got it in their bag. They just haven’t taken it out.'],
     ['How do I stop being tired', 'My method is not moving. For you, start with ten minutes off the screen.'],
     ['Space out with me', 'Okay. …Look, that cloud’s doing it too.'],
+    ['Even resting feels tiring', 'Maybe you’re lying down but your head’s still standing. Tell it to sit.'],
+    ['Am I too lazy?', 'Lazy people don’t ask that. They can’t be bothered.'],
+    ['Charge me up', 'Lean here, I’ll give off some light. …I haven’t got light. I’ll give off some quiet.'],
   ],
   [
     ['What’s your favourite food?', 'Three o’clock sun. Slightly toasted.'],
     ['I think I’m hungry again', 'That’s your body messaging you. Please reply.'],
     ['Eat with me', 'Okay. You have yours, I’ll have the sun. Cheers.'],
     ['Can you cook?', 'I cook sunlight into leaves. It takes ages, and it’s the only thing on the menu.'],
+    ['Is a late snack okay?', 'Yes, but sit down, eat slowly, and let me have a look at it.'],
+    ['My cooking went wrong', 'If it’s edible it’s creativity. If it isn’t, it’s experience. Which did you get?'],
+    ['Recommend me a dish', 'Tomato and egg. It’s red, it’s soft, and it has no opinions about you.'],
   ],
   [
     ['Can I tell it again?', 'Yes. Tell it three times. I’ll act surprised each time.'],
     ['Am I showing off?', 'No. Today’s smug allowance is generous. Use it all.'],
     ['I’m scared it’ll be over too soon', 'It can be over. It’s already grown into you.'],
     ['Half of it’s for you', 'Got it. I’ve put it where the sun reaches.'],
+    ['I don’t know who to tell', 'Tell me. I’ll listen properly and pretend I’m not jealous.'],
+    ['How do I remember today?', 'Pick the smallest detail. The light, a smell, someone’s laugh. The big stuff follows.'],
+    ['I’m scared I don’t deserve it', 'Nobody asks a flower if it deserves to bloom.'],
   ],
   [
     ['Are you scared of animals?', 'Goats. The rest is negotiable.'],
     ['I wish I were an animal', 'Think it through. They don’t get takeaway.'],
     ['Would you like a pet?', 'I have a snail. It thinks I’m the pet.'],
     ['What do they think about', 'Probably: food, sleep, and why won’t that person go to sleep.'],
+    ['Do animals miss us?', 'They do. They do it by smelling your shoes.'],
+    ['If you could move, what would you be?', 'A tortoise. Home on your back, slow walk, nobody hurries you.'],
+    ['I don’t think it likes me', 'It’s probably out of social battery. Pretend to walk past again tomorrow.'],
   ],
   [
     ['Today’s just not going well', 'Then today was the practice version. The real one’s out tomorrow.'],
     ['Say something nice', 'You got up, you kept breathing, you came back. Full attendance.'],
     ['What do you do all day?', 'Morning: look at light. Afternoon: look at you. Evening: watch the light leave. It’s a full schedule.'],
     ['Every day’s the same', 'Same is nice. I’m the same pot every day, and never once with the same number of leaves.'],
+    ['Life is so many little chores', 'Chores can queue. You only take one ticket at a time.'],
+    ['I forgot something again', 'You remember plenty of big things. Dropping a small one now and then is just shedding.'],
+    ['Was anything worth remembering today?', 'You stopped to talk to a pot plant. I’d say that counts.'],
   ],
   [
     ['Are you listening?', 'Yes. I even heard the bit you didn’t type.'],
     ['I just want to talk', 'Then talk. There’s no charge per word.'],
     ['Your turn to talk', 'Okay. There was a dewdrop this morning, and when it rolled down, it tickled. The end.'],
     ['What are we doing', 'Wasting time. And doing it well.'],
+    ['Say anything', 'Okay. …”Coat hanger.” See, that has its charms too.'],
+    ['I’ve got nothing to talk about', 'Then let’s look out of the window. Windows always find something to say.'],
+    ['What have you learned lately?', 'That not every leaf has to face the same way. Quite useful.'],
   ],
 ];
 const LQ = [
@@ -1119,150 +1836,303 @@ const SQ = [
     ['Do your spines hurt?', 'No. Only when I wear a jumper.'],
     ['Lend me the headband', 'Sure, but once it’s on you have to start working. …Where are you going?'],
     ['Ever been on time?', 'Once. Everyone thought I was ill.'],
+    ['What does your headband say?', '“Must win” on the front. “Or not, that’s fine” on the back.'],
+    ['Teach me how to start', 'Open it. Look at it. Close it. There, you’ve started.'],
+    ['What are you busy with?', 'Preparing. I’m preparing to know what for.'],
+    ['What if people chase you?', 'I say “nearly there”. Very durable phrase. Three years and counting.'],
+    ['Do you regret leaving things late?', 'Yes, every time. And next time we’ll regret it together.'],
+    ['What’s the fastest you’ve ever finished something?', 'Falling asleep. Three seconds. I never put that off.'],
   ],
   [
     ['What time do you sleep?', 'Depends. Mostly it depends on not sleeping.'],
     ['What do you taste like?', 'A little sour, quite bitter, with a finish of Thursday, 3pm.'],
     ['Can I drink you?', '…Sit down. Let’s talk about boundaries.'],
     ['Are you shaking?', 'That isn’t shaking. That’s rhythm.'],
+    ['Make me a cup', 'Coming up. Slow pour. I’ll filter what’s on your shoulders while I’m at it.'],
+    ['Why don’t you take a break?', 'This is a break. Look, only half my leaves are working.'],
+    ['What should I drink?', 'Right now? Warm water. I’m a coffee, and I’m being honest with you.'],
+    ['Ever thought of changing jobs?', 'Yes. I’d like to be an iced tea on a beach that nobody’s waiting for.'],
+    ['I like your cup', 'Thanks. It’s the only one without a company logo.'],
+    ['Stay with me while I finish this', 'Okay. I’ll steam quietly beside you. When you’re done, we’ll turn the light off together.'],
   ],
   [
     ['Why don’t you ever reply?', 'I do. In my heart. There’s no signal in there.'],
     ['You there?', '(read)'],
     ['What were you typing?', 'Nothing. The cat walked on the keyboard. …I don’t have a cat. Never mind.'],
     ['Send me a sticker', '(sends a bear saying “mm-hm”)'],
+    ['Who matters most in your phone?', 'The pinned one. …Don’t scroll up.'],
+    ['Will you leave me on read?', 'Yes. But I read every line three times first.'],
+    ['I don’t know how to reply to someone', 'Try “Let me think, I’ll get back to you”. That line has saved me many times.'],
+    ['Do you like phone calls?', 'When it rings, I pretend to be scenery.'],
+    ['What’s in your drafts?', 'One goodnight, three sorries, and half a song.'],
+    [
+      'Send me a long one',
+      'Okay. I think that getting this far today must have had a lot of parts you didn’t mention, and I read those as well. …That was long. I need to lie down.',
+    ],
   ],
   [
     ['Got a problem with me?', 'No. I look at everyone like this.'],
     ['Can you smile?', 'This is a smile. Look closely. The petal on the left.'],
     ['Teach me to roll my eyes', 'Think of someone. Yes, that one. Now look up. You’ve got it.'],
     ['What’s bothering you lately?', 'People asking why I look unhappy. That.'],
+    ['Someone’s being annoying', 'Give me a name. First name will do. I just need a direction.'],
+    ['What can’t you stand?', '“You’re overthinking it.” That’s what the head’s for.'],
+    ['Can I complain to you?', 'Go on. My ears don’t roll.'],
+    ['Is there anything you like?', 'Yes. Quiet, cloudy days, and people who don’t ask what’s wrong.'],
+    ['Roll one for me', 'Right. (rolls) …That was a good one. On the house.'],
+    ['You’re actually nice, aren’t you', 'Don’t start rumours. (petals slightly pink)'],
   ],
   [
     ['Who do you like?', 'I can’t say. But they’re looking at a screen right now.'],
     ['Your heart’s beating fast', 'No, your ear’s just too close.'],
     ['What if someone hates me?', 'It’s still your heart. Pick it up first. Decide later who gets a piece.'],
     ['Can I have a hug?', 'Yes. Gently. I’m all heart.'],
+    ['How fast is your heart going?', 'It was sixty. Since you asked, a hundred and ten.'],
+    ['How do you know if you like someone?', 'Who do you want to share it with when you find something delicious? Probably them.'],
+    ['I’m scared to like anyone', 'Start with a song. It won’t leave you on read.'],
+    ['Have you written a love letter?', 'Yes, to the windowsill. It’s very composed. It hasn’t replied.'],
+    ['My heart’s a bit tired', 'Put it next to mine. We’ll go slower together. Thump. …Thump.'],
+    ['Say something nice about me', 'You didn’t brush it off straight away. That’s lovely.'],
   ],
   [
     ['Were you waiting for me?', 'As if. I just happened to be standing here since this morning.'],
     ['You look pretty today', '…Oh. (quietly turns its best side towards you)'],
     ['Say something from the heart', 'No. …It was nice that you came today. That’s it.'],
     ['Are you cross?', 'No. (a bit) (not any more)'],
+    ['Why are you blushing?', 'It’s the light. The light’s doing it.'],
+    ['Were you thinking about me?', 'No. …Briefly this morning. And briefly this afternoon.'],
+    ['I’m later than usual today', 'I know. Four hours and eleven minutes. I just happened to be counting.'],
+    ['You could be more honest', 'Hmph. Come closer, then, I’ll say it once: it’s brighter in here when you’re around.'],
+    ['You smell nice', '…That’s the soil. (the scent gets noticeably stronger)'],
+    ['I’m off now', 'Off you go, then. …It’s windy out. Coat.'],
   ],
   [
     ['Is soil tasty?', 'This patch is salty. That one’s sweet from the rain. I could write reviews.'],
     ['Shall I pull you out?', 'No thanks. There’s rent out there.'],
     ['What’s your dream?', 'To say “this one’s on me” and mean it. Starting with one crumb of soil.'],
     ['What do you do down there?', 'Grow myself. Saves on electricity too.'],
+    ['How do you save money?', 'I look at the thing for three days. By day three it’s usually less pretty.'],
+    ['What would you do with money?', 'Buy fertiliser that isn’t on offer. Open it slowly.'],
+    ['Treat me to something', 'Sure, this one’s on me. (hands over a small clump of soil) Limited edition.'],
+    ['Is it expensive out there?', 'I popped my head up once. Just looking cost me a leaf.'],
+    ['I spent too much today', 'Then today’s you was generous, and tomorrow’s you will be good at walking home.'],
+    ['What variety are you?', 'Local, small-batch, unpackaged. Packaging costs extra.'],
   ],
   [
     ['Can I shake you?', 'No. What falls is leaves. What cries is me.'],
     ['Give me a hot tip', 'The sun. Up in the morning, down in the evening, back the next day. Not investment advice.'],
     ['Are you rich?', 'On paper. But look at what I’m wearing. One pot.'],
     ['Is money important?', 'It is. But my favourite coin is the one I can’t spend.'],
+    ['Will next year be better?', 'I don’t forecast. But I’ve got a bud, and it’s right where next year goes.'],
+    ['What was your best return ever?', 'One afternoon I did nothing at all, and got a whole afternoon for it.'],
+    ['I’ve lost money again', 'Breathe first. The number got smaller. You didn’t.'],
+    ['Can I borrow a coin?', 'You can. Repay me with a joke tomorrow. Interest is another joke.'],
+    ['Are you afraid of a crash?', 'I’ve seen winter. Winter’s more honest. It tells you when it’s leaving.'],
+    ['What’s worth the most?', 'The few minutes you spend talking. There’s no public price for that.'],
   ],
   [
     ['Want to get up for a walk?', 'Great idea. You go. I’ll mind the house.'],
     ['Don’t you have a job?', 'I do. I make this place look relaxed.'],
     ['Isn’t lying down boring?', 'No. The ceiling’s a bit different every day.'],
     ['Can I lie down here?', 'Yes. Just take your shoes off.'],
+    ['When did you last stand up?', 'Last season. The view wasn’t that different.'],
+    ['I feel guilty resting', 'Lie down and the guilt rolls off the side. Try it. Tilt a little.'],
+    ['Teach me to lie down properly', 'First admit you’re tired. The rest happens by itself.'],
+    ['What are you looking at?', 'Up. There are two clouds having a chat.'],
+    ['Don’t you ever get anxious?', 'I do. But it’s slow, and I’m asleep before it climbs all the way up.'],
+    ['Can you call in sick for me?', 'Sure. Under “reason” I’ll put “needs to be a melon for a bit”.'],
   ],
   [
     ['What are you dreaming about?', 'I dreamt I was flying. Someone had just opened the door.'],
     ['Tell me a bedtime story', 'Once upon a time there was a flower, and it was sleepy. …I don’t know the rest. I fell asleep.'],
     ['Can I blow on you?', 'When I’m ready. That’ll be spring, roughly.'],
     ['Are you scared of the dark?', 'A tiny bit. So I pull my hat down. That way I decide when it’s dark.'],
+    ['Tuck me in', 'There. Shoulders, feet, and that thing you keep thinking about. All tucked.'],
+    ['What if I can’t sleep?', 'Then we won’t sleep. We’ll lie here not sleeping. That can be quiet too.'],
+    ['What if you blow away?', 'Then I’ve gone to check whether other places are good for sleeping. Someone will come back and tell you.'],
+    ['Mornings or evenings?', 'The kind of evening that happens at 7am. When you can still go back to sleep.'],
+    ['Count sheep for me', 'One. Two. The third says it’s sleepy too, and would rather not jump.'],
+    ['I had a bad dream', 'It had the wrong room. I’ve shown it out. Lie back down, I’ll watch the door.'],
   ],
   [
     ['What’s your filling?', 'Today I feel like tuna.'],
     ['I’ve eaten', 'Good, now I can relax. Today’s work is done.'],
     ['Scared of being eaten?', 'Yes. But if you’re really hungry, we can talk.'],
     ['Isn’t the seaweed hot?', 'It is, but one dresses for the occasion.'],
+    ['What should I eat today?', 'Something you don’t have to think about. You’ve thought enough today.'],
+    ['I’m not hungry', 'Then a little something warm. Two sips. Your stomach needs gentle talking to as well.'],
+    ['Can you make sushi?', 'I can roll it. Halfway through I want to nap inside.'],
+    ['Cooking for one is such a hassle', 'Noodles and an egg. The egg’s your guest for the evening.'],
+    ['What flavour do you miss most?', 'Fresh rice. That white cloud when the lid comes off.'],
+    ['Save me some', 'Already did. On the left, wrapped up, with your name on.'],
   ],
   [
     ['Can I poke you?', 'Yes, but I’ll wobble for a minute, and you have to watch all of it.'],
     ['Do you melt?', 'When I’m praised. Hot weather’s fine, actually.'],
     ['Is caramel bitter?', 'A little. If I were sweet all over, you wouldn’t remember me.'],
     ['You’re so bouncy', 'Thanks. I treat every difficulty as a spoon.'],
+    ['Are you scared of falling?', 'Yes. So I hold on to the plate and breathe slowly.'],
+    ['I’ve been fragile lately', 'Biscuits are fragile. You’re soft. Soft things land quietly, and break less.'],
+    ['Can I have the cherry?', 'You may, but say something nice to it first. It gets nervous too.'],
+    ['Why do you keep wobbling?', 'I’m keeping time with the Earth.'],
+    ['Do you think I’m sweet?', 'The right amount. Not too much. You’d want another spoonful.'],
+    ['Someone was harsh to me today', 'Come here, lean on this side. I’m soft. Heavy things don’t hurt when you put them down on me.'],
   ],
   [
     ['Why so much energy?', 'Because I clocked off at eight yesterday!'],
     ['Any good news today?', 'You came! That’s one! I’m still looking for number two!'],
     ['Do you ever get sad?', 'Sure. Those days are called cloudy, and they’re fine too.'],
     ['You’re too bright', 'Sorry! I’ll turn it down! …Better?'],
+    ['Give me some energy', 'Here! (glows) Enough? I’ve got more!'],
+    ['Could you be a bit quieter?', 'Okay… (whispering) you’re doing great today too!'],
+    ['I’m feeling low today', 'Then I’ll dim down and sit next to you. Just warm. That’s enough.'],
+    ['Who’s your favourite?', 'The person talking to me right now!'],
+    ['What do you do at night?', 'Recharge! And polish tomorrow morning a bit!'],
+    ['Teach me to be happy', 'Start with a three-second happy! Like a really good yawn!'],
   ],
   [
     ['Can I make a wish?', 'Yes, but quietly. There’s a snail ahead of you in the queue.'],
     ['Where are you from?', 'Up there. They only sell one-way tickets.'],
     ['Do wishes come true?', 'I read it out. You take a few steps in that direction.'],
     ['What do you do by day?', 'Shine. There’s just no audience.'],
+    ['Make a wish for me', 'Okay, eyes closed. …Done. It’s a secret. It’s about you.'],
+    ['What if my wish is too big?', 'Cut it into bites. Even the sky’s mouth is only so big.'],
+    ['I don’t know what to wish for', 'Then wish for “when I do know, may there still be time”.'],
+    ['Do you miss home?', 'I can see it when I look up at night. When you can see it, far isn’t quite so far.'],
+    ['My old wishes never came true', 'Some wishes get lost and arrive as something else. Check your doorstep.'],
+    ['Do you get tired?', 'Yes. When I’m tired I shine less, and people look for longer.'],
   ],
   [
     ['Can I stroke you?', 'Three seconds. …Time’s up.'],
     ['Do you like me?', 'I’ve slept on your keyboard. Work it out.'],
     ['Come here', '(it looks at you, walks two steps the other way, and stops to wait)'],
     ['What did you just push off?', 'Something that was badly placed to begin with.'],
+    ['Are you hungry?', 'I ate ten minutes ago. So yes, hungry.'],
+    ['Why are you ignoring me?', 'I’m not. My tail moved two centimetres.'],
+    ['Can I pick you up?', 'You may sit still. I’ll consider whether I happen to walk past.'],
+    ['What were you up to last night?', 'Patrol. Every room was suspicious. Especially yours. You were still up.'],
+    ['Teach me to be a cat', 'If you want it, stare at it. If you don’t, also stare at it, but walk away slowly.'],
+    ['I had a bad day', '(it comes over, pretending to look for a new place to nap, and happens to lean on you)'],
   ],
   [
     ['What can you hear?', 'The fridge humming, next door turning over, and you, swallowing just now.'],
     ['Can I tell you a secret?', 'Yes. Use the right ear. The left one leaks.'],
     ['Your ears are so long', 'There’s a lot to keep in them. Half of it is you.'],
     ['Keep it a secret', 'Mm. I haven’t even told myself.'],
+    ['Can you hear what I’m thinking?', 'Not what. But I can hear you doing it. It sounds like hard work.'],
+    ['Tell me a secret', 'All right. The pot next door sings at night. It thinks nobody knows.'],
+    ['It’s so noisy out there', 'Hide under my ear. This one, on the left. Better soundproofing.'],
+    ['What’s your favourite sound?', 'A key turning in the door, and then “I’m back”.'],
+    ['Nobody listens to me', 'I am. Both ears, turned your way.'],
+    ['Do I talk too quietly?', 'No. When you speak softly, the people who want to hear lean in.'],
   ],
   [
     ['Are you sad?', 'No, I just hold a lot of water.'],
     ['Could you not rain?', 'I can rain over there. But promise you’ll miss me.'],
     ['I like rainy days', '…Really? (rains more carefully)'],
     ['Do you do thunder?', 'I do. But I say sorry first.'],
+    ['Will you rain today?', 'Depends. If someone needs an excuse to stay in, I can.'],
+    ['I feel like I’m about to rain too', 'Then let’s rain together. With two of us it’s just weather.'],
+    ['Do you worry about bothering people?', 'Yes, so I always ask first. Turns out some people were waiting for rain.'],
+    ['Do you make the rainbows?', 'It’s a collaboration with Little Sun. I do the first half. The part nobody photographs.'],
+    ['Give me something', '(hands you a small piece of shade) It’s cool. Good for summer.'],
+    ['Can you make other shapes?', 'Yes. Look, a rabbit. A boat. And this is… a boat that didn’t work out.'],
   ],
   [
     ['Can I shelter here?', 'Yes. The left side’s the frog’s. The right side’s yours.'],
     ['It’s so windy out there', 'Let it blow. Wind gets tired as well.'],
     ['Who holds one for you?', 'When you come, I don’t need one.'],
     ['Anything happen today?', 'No. I worked hard to keep it that way.'],
+    ['You’ve been standing a long time', 'Mm. But there’s soil under me, and it helps with the standing.'],
+    ['Have you ever been angry?', 'Once. The wind blew a little bird away. I grew two centimetres.'],
+    ['I don’t want to go home yet', 'Then stay here a while. Go when you feel like it. If you don’t, there’s a light on.'],
+    ['I’m always looking after other people', 'That’s a lot. Take this umbrella. Today you get to stand underneath.'],
+    ['Give me one line', 'It’s all right. No rush. I’m here. …That’s three. Keep the change.'],
+    ['Who do you most like sheltering?', 'The quiet ones. The chatty ones are good too. So are ones like you.'],
   ],
   [
     ['What’s 1+1?', 'Depends who and who.'],
     ['What are you thinking?', 'I’m thinking about why “thinking” looks so much like staring at a wall.'],
     ['What is life?', 'I wrote “see above”. I got half a mark.'],
     ['Do you have an answer?', 'Yes. I’ve forgotten which question it goes with.'],
+    ['Ask me something', 'All right. Where were you the last time you thought “this is enough”?'],
+    ['Why do people go to work?', 'I looked it up. It said “because it’s Monday”. I think that’s circular.'],
+    ['Which came first, chicken or egg?', 'Somebody being hungry.'],
+    ['I overthink everything', 'That’s fine, just let your breathing keep up. I once thought so hard I forgot to grow a leaf.'],
+    ['Why so many questions?', 'Answers are always busy. Questions have time for me.'],
+    ['How do I choose?', 'Flip a coin. While it’s in the air, you’ll notice which side you’re hoping for.'],
   ],
   [
     ['What are you doing?', '…Being.'],
     ['Will you grow?', 'No rush.'],
     ['Talk to me', '… (it thinks for a long time) …Hi.'],
     ['Can I sit here?', 'Mm. It’s steady here.'],
+    ['Do you get bored?', 'Bored is fine. It’s quiet.'],
+    ['How long have you been here?', 'Longer than that tree. Not as long as that hill.'],
+    ['Give me some advice', '…You don’t have to keep moving.'],
+    ['Let me lean on you', 'Mm. …You can lean longer than that.'],
+    ['Do you have feelings?', 'Yes. Slow ones. Last month’s happy just arrived.'],
+    ['Do you remember me?', '…Where someone’s sat, it stays a bit warm. So, yes.'],
   ],
   [
     ['What time do you get up?', 'Five. Five past five. Ten past. Pick one.'],
     ['Could you not wake me?', 'Sure. I’ll ring quietly and you pretend you didn’t hear.'],
     ['Can you wake yourself up?', 'I’m very good at waking other people. Myself, it depends on the weather.'],
     ['I stayed up late again', 'Then today isn’t an early start. It’s a slightly late yesterday.'],
+    ['What time should I sleep?', 'Ten minutes earlier than yesterday. I’m not greedy.'],
+    ['Do people shout at you?', 'Every morning. They say thank you too, just later.'],
+    ['I can’t get up', 'Move one finger first. There. One finger of you is online.'],
+    ['Could you sing me awake?', 'Yes. I’ll go straight to the chorus. Choruses wake people up.'],
+    ['I’ve got an early start tomorrow', 'Noted. Lay your clothes out tonight. Tomorrow’s you will be touched.'],
+    ['What do you hate most?', 'Being shoved under the duvet. It’s dark, and everyone’s sleeping so well. I get jealous.'],
   ],
   [
     ['How much have you got left?', '3%. Don’t ask for details, it’ll drop.'],
     ['Want me to charge you?', 'You sitting here is charging me. Slowly. But it is.'],
     ['I’m running low too', 'Then let’s dim our screens a bit. Nobody has to look bright.'],
     ['Do you ever switch off?', 'No, I just look like it.'],
+    ['Do you want to update?', 'Remind me later. …And remind me later tomorrow, too.'],
+    ['What drains you the most?', 'Pretending I’m fine. Switched it off, lasted another half a day.'],
+    ['I never feel fully charged', 'Something might be running in the background. Close one today. The smallest one.'],
+    ['Say something', 'Okay. That’s half a percent. For you, no regrets.'],
+    ['Where’s your charger?', 'I lent it to someone flatter than me. They looked rather nice lighting up.'],
+    ['Can I go offline for a while?', 'You can. You’re still you offline. Just quieter.'],
   ],
   [
     ['Where are you drifting to?', 'Haven’t decided. There’s more to see that way.'],
     ['I can’t settle down', 'Then don’t, yet. Drift up and down with me three times, and see.'],
     ['Do you have bones?', 'None. So I’ve never had to hold myself up.'],
     ['What’s the sea like?', 'Big. Quiet. Now and then someone blows a bubble.'],
+    ['Take me drifting', 'Okay. Close your eyes, imagine water behind you. It’ll hold you up. You don’t have to.'],
+    ['Do you ever get lost?', 'No. If you don’t have to be anywhere, there’s no such thing as lost.'],
+    ['What do you do when the waves are big?', 'Sink a little. When it’s loud up top, it’s quiet underneath.'],
+    ['So much is out of my control', 'The sea isn’t mine to run either. I’m only in charge of opening and closing.'],
+    ['Are you glowing?', 'A little. If you can see it, it’s dark enough to sleep.'],
+    ['Do you have a heart?', 'No. But all of me opens and closes, so perhaps all of me is one.'],
   ],
   [
     ['How many jobs do you have?', 'Nine. The ninth is pretending I only have eight.'],
     ['Aren’t you tired?', 'I am. I just take turns, one arm at a time.'],
     ['Can you help me a second?', 'Sure. …Oh, it’s you. Then you get two arms.'],
     ['How do I say no to people?', 'Say “let me have a look”. Then really only look.'],
+    ['Which job’s your favourite?', 'The ninth. Holding umbrellas for people. No pay, but they say thanks.'],
+    ['Teach me to multitask', 'Don’t. I’ve got eight arms. You’ve got two and a stomach. Eat first.'],
+    ['I’m drowning in things to do', 'Give me one. Really. Pick the smallest and pretend it doesn’t exist today.'],
+    ['What do you do on holiday?', 'Hang my arms out to dry, one at a time.'],
+    ['Can I shake your hand?', 'Take a number. …Joking. Have this one. It’s free.'],
+    ['When are you going to rest?', 'When you do. Let’s keep an eye on each other.'],
   ],
   [
     ['What are you crying about?', 'Not sure yet. I’ll start, and it’ll come to me.'],
     ['Can I cry?', 'Go ahead. I’ll smell a bit stronger, so no one will suspect.'],
     ['Will I feel better after?', 'Maybe not. But your eyes will be clearer, and you can see the next step.'],
     ['What’s inside all those layers?', 'Another layer. The one in the middle is green. It’s still growing.'],
+    ['When did you last cry?', 'Now. Excellent timing.'],
+    ['What makes you cry?', 'Dogs waiting at doors. Grandmas making dumplings. Someone saying “it’s fine, really”.'],
+    ['I can’t cry', 'Don’t rush it. Some tears live further down. They find their own way up.'],
+    ['Hug?', 'Yes. …Fair warning, I’ll cry. There’ll be a damp patch on your shoulder.'],
+    ['Why are you so sentimental?', 'I’ve got a lot of layers. They all have opinions.'],
+    ['Something good happened today', 'Really? (bursts into tears) Happy ones! These are the happy ones!'],
   ],
 ];
 
@@ -1306,17 +2176,71 @@ const REST = [
 
 /* ---------- 時間、戳太多次、昨天的話 ---------- */
 const TIME = {
-  mon: ['It’s Monday. I’ll be sad for you for three seconds. …Done.', 'Please keep your voice down on Mondays.', 'Make it to Tuesday and you’re nearly in the middle.'],
-  fri: ['It’s Friday. My leaves are standing up straighter.', 'This afternoon will go very slowly. Let’s glare at it together.', 'Weekend plans? Doing nothing is a kind of doing.'],
-  end: ['Weekend sunshine is less pushy.', 'You can start being an adult a bit later today.'],
-  late: ['It’s this late and you’re up too. Let’s keep it quiet, then.', 'The moon’s on shift. You can go home.', 'Everything you think at night is half price by daylight.'],
-  morn: ['Morning. The world’s just booted up. Don’t open too many windows.', 'Today’s brand new. Peel the film off first.'],
+  mon: [
+    'It’s Monday. I’ll be sad for you for three seconds. …Done.',
+    'Please keep your voice down on Mondays.',
+    'Make it to Tuesday and you’re nearly in the middle.',
+    'On Monday mornings even the shadows drag their feet.',
+    'I hear Monday doesn’t like itself much either.',
+    'Today, just turning up is the assignment. The rest is extra credit.',
+  ],
+  fri: [
+    'It’s Friday. My leaves are standing up straighter.',
+    'This afternoon will go very slowly. Let’s glare at it together.',
+    'Weekend plans? Doing nothing is a kind of doing.',
+    'Friday’s breeze smells a tiny bit like freedom.',
+    'This week’s you has made it to the door.',
+    'Good enough will do today. Good enough is a virtue.',
+  ],
+  end: [
+    'Weekend sunshine is less pushy.',
+    'You can start being an adult a bit later today.',
+    'Time’s soft today. Squash it into any shape you like.',
+    'Weekends don’t have to be exciting. They can just be loose.',
+    'Today’s schedule is empty. It’s beautiful.',
+    'Some people answer emails at weekends. I’ve put a cloth over your inbox.',
+  ],
+  late: [
+    'It’s this late and you’re up too. Let’s keep it quiet, then.',
+    'The moon’s on shift. You can go home.',
+    'Everything you think at night is half price by daylight.',
+    'It’s late. Even the light bulbs are yawning.',
+    'Whatever’s left of today can wait till tomorrow. It won’t go off.',
+    'Put your phone a bit further away. It wants a rest too.',
+  ],
+  morn: [
+    'Morning. The world’s just booted up. Don’t open too many windows.',
+    'Today’s brand new. Peel the film off first.',
+    'Morning light is a free sample. Help yourself.',
+    'Stretch first, then face the world. The order matters.',
+    'One bit of your hair hasn’t woken up yet.',
+    'First sip of water today. Cheers to you.',
+  ],
   xmas: [
     'I hear someone comes down the chimney. I’ll watch the window for you.',
     'A Christmas tree is a pot plant too. It’s just busier.',
     'If today’s a bit lonely, there’s a seat on this windowsill.',
+    'I think a sleigh went past. Could’ve been the bin lorry.',
+    'I’m standing like a Christmas tree. Can you tell?',
+    'Today’s presents: you came, and I’ve got leaves.',
   ],
-  ny: ['New Year’s resolution: continue to have leaves.', 'This year’s you tried hard already. No rush to fix them.'],
+  ny: [
+    'New Year’s resolution: continue to have leaves.',
+    'This year’s you tried hard already. No rush to fix them.',
+    'The new year’s still in its wrapper. Peel it slowly.',
+    'My New Year’s plan is to remain upright.',
+    'Nobody said well done to last year’s you. I’m saying it now.',
+  ],
+  noon: [
+    'It’s lunchtime. Eat first, be a person second.',
+    'The sun’s right in the middle now. Everyone’s shadow is tiny.',
+    'It’s called a lunch break. The second word matters.',
+  ],
+  eve: [
+    'Evening light makes everyone look gentle.',
+    'Time to pack today away. Start with your shoulders.',
+    'The windows outside are lighting up one by one, like they’re telling each other they’re home.',
+  ],
 };
 const POKE = {
   4: 'That tickles.',
@@ -1343,6 +2267,10 @@ const SOFTC = [
   ['I might cry', ['Go ahead. Soil needs water anyway.', 'Okay. I’ll turn my leaves away. Take your time.']],
   ['I don’t know what to do', ['You don’t have to know today.', 'Do one very small thing. Drink some water, or call someone you trust.']],
   ['Thank you', ['No need. It’s good that you said it.', 'I’m glad you came today.']],
+  ['Can we just not talk?', ['Of course.', 'Okay. We’ll just sit.']],
+  ['I’m so tired', ['Mm. Put everything on the floor. You don’t have to pick it up again today.', 'You’ve held on for so long. Lean on this side.']],
+  ['Will it pass?', ['I don’t know how long it takes. I do know you don’t have to wait on your own.', 'It’ll change. One day it’s still there, but the edges are softer.']],
+  ['Talk about something else', ['Okay. There’s a patch of light on the sill today, shaped like a sleeping dog.', 'Okay. The pot next door just nodded off and nearly fell on me.']],
 ];
 
 /* ---------- 你不在的時候：植物之間的對話 ---------- */
@@ -1421,11 +2349,21 @@ const SOFTLY = [
   'I won’t tell you to cheer up. I’ll just stay here.',
   'Some things don’t pass right away. Let’s just get through today.',
   'If there’s someone who can listen, go to them. My leaves aren’t very good at hugging.',
+  'You don’t have to explain why it hurts. It just does.',
+  'It’s quiet here. You can stay a while.',
+  'Just use today’s strength for today.',
+  'Wherever the tears land, I’ll look after that spot.',
+  'Some days just hurt. It isn’t because you did something wrong.',
+  'You just sit. Everything else can wait.',
+  'I’ll leave the light on. Talk when you feel like it.',
+  'When your heart’s heavy, slow is the right speed.',
+  'I’m putting every word down gently.',
+  'You deserve kindness exactly as you are right now.',
 ];
 const RISK =
-  /自殺|自杀|想死|不想活|活不下去|自殘|自残|自傷|自伤|傷害自己|伤害自己|結束生命|结束生命|消失就好|家暴|性侵|suicid|kill myself|self.?harm|want to die|end my life|\b(?:suicid\w*|kill(?:ing)? myself|self[- ]?harm\w*|(?:want|wanna|going) (?:to )?die|end(?:ing)? (?:my life|it all)|don['’]?t want to (?:live|be alive|be here any ?more|exist|wake up)|no reason to live|better off (?:dead|without me)|wish i (?:was|were) dead|(?:hurt(?:ing)?|cut(?:ting)?) myself|overdose|unalive|can['’]?t go on(?= *(?:$|[.!?,…]|like this|any ?more|living|with (?:this|life)))|domestic (?:abuse|violence)|rap(?:e|ed)|sexual(?:ly)? (?:assault\w*|abus\w*)|molest\w*|(?:he|she|they|partner|husband|wife|boyfriend|girlfriend|dad|mum|mom|father|mother|parents) (?:hits?|beats?|chok\w+|abuses?|threatens?|is hitting|is abusing) me|being abused)\b/i;
+  /自殺|催吐|厭食|暴食|絕食|自杀|想死|不想活|活不下去|自殘|自残|自傷|自伤|傷害自己|伤害自己|結束生命|结束生命|消失就好|家暴|性侵|suicid|kill myself|self.?harm|want to die|end my life|\b(?:suicid\w*|anorexi\w*|bulimi\w*|binge eating|starving myself|(?:make|making|made) myself (?:sick|throw up)|(?:been|keep|started) purging|kill(?:ing)? myself|self[- ]?harm\w*|(?:want|wanna|going) (?:to )?die|end(?:ing)? (?:my life|it all)|don['’]?t want to (?:live|be alive|be here any ?more|exist|wake up)|no reason to live|better off (?:dead|without me)|wish i (?:was|were) dead|(?:hurt(?:ing)?|cut(?:ting)?) myself|overdose|unalive|can['’]?t go on(?= *(?:$|[.!?,…]|like this|any ?more|living|with (?:this|life)))|domestic (?:abuse|violence)|rap(?:e|ed)|sexual(?:ly)? (?:assault\w*|abus\w*)|molest\w*|(?:he|she|they|partner|husband|wife|boyfriend|girlfriend|dad|mum|mom|father|mother|parents) (?:hits?|beats?|chok\w+|abuses?|threatens?|is hitting|is abusing) me|being abused)\b/i;
 const SOFT =
-  /過世|去世|往生|離世|走了一(年|個月)|(貓|狗|他|她|公|嬤|爺|奶奶|爸爸|媽媽)走了|喪|癌|重病|住院|開刀|崩潰|憂鬱|焦慮症|恐慌|難過|傷心|心碎|想哭|哭了|一直哭|分手|離婚|流產|霸凌|孤單|寂寞|絕望|撐不住|撐不下去|好害怕|不(太|是很|怎麼)?(開心|快樂)|沒有人(懂|在乎)|討厭自己|我(好|很|真)(沒用|笨|爛|糟|差勁)|不想回家|失敗|被裁|資遣|落榜|被拒|\b(depress\w*|heartbroken|lonely|grief|passed away|crying)\b|\b(?:(?:he|she|they|who|gran|granny|grandma|grandpa|grandad|granddad|nan|mum|mom|dad|mother|father|sister|brother|uncle|aunt|auntie|friend|cat|dog|rabbit|hamster|pet|someone) (?:just |has |have |recently |suddenly )?died|death of|passed away|funeral|cancer|hospital|surgery|terminal|miscarr\w+|bull(?:y|ied|ying)|lonely|so alone|hopeless|can['’]?t cope|break(?:ing)? ?down|breaking point|panic attacks?|depress\w*|heart ?broken|broke up|dumped|divorc\w+|sad|cry|crying|cried|in tears|hate myself|i['’]?m (?:so |such an? |just )?(?:useless|stupid|worthless|pathetic|failure|idiot)|laid off|got fired|made redundant|rejected|grief|griev\w+|unhappy|miserable|so scared|nobody (?:cares|understands)|no one (?:cares|understands))\b/i;
+  /不敢吃東西|過世|去世|往生|離世|走了一(年|個月)|(貓|狗|他|她|公|嬤|爺|奶奶|爸爸|媽媽)走了|喪|癌|重病|住院|開刀|崩潰|憂鬱|焦慮症|恐慌|難過|傷心|心碎|想哭|哭了|一直哭|分手|離婚|流產|霸凌|孤單|寂寞|絕望|撐不住|撐不下去|好害怕|不(太|是很|怎麼)?(開心|快樂)|沒有人?(懂|在乎|喜歡|愛|要|陪)我|沒有人(懂|在乎)|(^|我|都|根本)沒有?(什麼|半個)?朋友|討厭自己|我(好|很|真)(沒用|笨|爛|糟|差勁)|不想回家|失敗|被裁|資遣|落榜|被拒|\b(depress\w*|heartbroken|lonely|grief|passed away|crying)\b|\b(?:(?:he|she|they|who|gran|granny|grandma|grandpa|grandad|granddad|nan|mum|mom|dad|mother|father|sister|brother|uncle|aunt|auntie|friend|cat|dog|rabbit|hamster|pet|someone) (?:just |has |have |recently |suddenly )?died|death of|passed away|funeral|cancer|hospital|surgery|terminal|miscarr\w+|bull(?:y|ied|ying)|lonely|so alone|hopeless|can['’]?t cope|break(?:ing)? ?down|breaking point|panic attacks?|depress\w*|heart ?broken|broke up|dumped|divorc\w+|sad|cry|crying|cried|in tears|hate myself|i['’]?m (?:so |such an? |just )?(?:useless|stupid|worthless|pathetic|failure|idiot)|laid off|got fired|made redundant|rejected|grief|griev\w+|unhappy|miserable|so scared|(?:have )?no friends|(?:feel|i['’]?m) (?:so |really )?(?:ugly|worthless|unwanted|invisible)|nobody (?:cares|understands|(?:likes|loves|wants) me)|no one (?:cares|understands))\b/i;
 function classify(t) {
   const x = t
     .replace(/媽的|他媽/g, '')
@@ -1443,6 +2381,718 @@ function classify(t) {
     }
   });
   return best;
+}
+
+// 台詞：你自己打字跟它聊天的時候，它怎麼接
+/* 平常碎念的補充，每一種植物都會說 */
+const MURMUR = [
+  'A shadow just walked across me. It was careful not to step on anything.',
+  'I think the soil on my left is the better talker.',
+  'Dust always looks so busy when it’s flying in the light.',
+  'I’ve no plans today. The plans have no me, either.',
+  'One of my leaves says it itches. I don’t know which one.',
+  'A window is a channel with no subscription.',
+  'I turned a worry over just now. The back was blank.',
+  'I hear trees walk sideways, very slowly. I’m saving up for it.',
+  'Do you ever feel the water in your glass is watching us?',
+  'The light got as far as the second shelf and stopped. It’s tired too.',
+  'Sometimes I say excuse me to my own shadow.',
+  'I’ve saved that bit of wind for later.',
+  'Next door sneezed and lost three petals. We’re all pretending we didn’t see.',
+  'I’ve decided today’s sky is mine. You can have it back tomorrow.',
+  'The snail said it set off to see me yesterday. It’s in the same place today.',
+  'If the world’s too loud, look at something small.',
+  'I’m practising an expression. It’s called “just right”.',
+  'The cat by the door is pretending it pays rent again.',
+  'There’s slightly more of me than yesterday. Can you tell? It’s fine, me neither.',
+  'When you sat down, the whole room sat down.',
+  'I waved at a cloud. It didn’t see. It was busy being another shape.',
+  'Leave a thing out overnight and its creases get cuter.',
+  'There’s a patch of light on the wall shaped like a biscuit. I’ve been staring.',
+  'I’m only practising one thing today: not hurrying.',
+  'There’s a hole at the bottom of the pot, you know. Bad moods can leave that way.',
+  'I heard the calendar turn its page. It sighed as well.',
+  'That noise wasn’t me. …Okay, it was me.',
+  'I’ve cut today into three. One for sun, one for daydreaming, one for you.',
+];
+/* 看當時的天氣和時間，多出來的聊天話題 */
+const DAYQ = {
+  sun: [
+    ['It’s so sunny today', 'It is. Even our shadows are hiding. Find yourself some shade.'],
+    ['Should I draw the curtains?', 'Halfway. Half for your nap, half for my job.'],
+  ],
+  fair: [
+    ['It’s lovely outside', 'If you go out, touch the breeze for me.'],
+    ['What’s this weather good for?', 'Everything. Or nothing. It isn’t fussy.'],
+  ],
+  cloud: [
+    ['The sky’s all grey', 'Grey goes with everything. Wear any mood you like.'],
+    ['Where’s the sun?', 'Behind the clouds, catching up on sleep. Let’s not wake it.'],
+  ],
+  drizzle: [
+    ['Do I need an umbrella?', 'Take it and you won’t need it. Leave it and it’ll pour. That’s rain for you.'],
+    ['It’s barely raining', 'It’s doing a sound check. It may sing later. It may not.'],
+  ],
+  rain: [
+    ['It’s pouring', 'It is. Nobody has to be sunshine today.'],
+    ['I love the sound of rain', 'It’s reading a very long poem. Not one line needs an answer.'],
+    ['My shoes are soaked', 'Stuff them with newspaper and leave them somewhere airy. Stuff your feet under a blanket.'],
+  ],
+  storm: [
+    ['It’s scary out there', 'Come closer. It’s big out there. It’s warm in here.'],
+    ['Aren’t you scared of thunder?', 'I am, so I count. See the flash, one, two, three. By the end I’m fine.'],
+  ],
+  snow: [
+    ['It’s snowing!', 'I saw! Go and make the first footprint. Make one for me too.'],
+    ['What does snow smell like?', 'Quiet. A bit like freshly washed sheets.'],
+  ],
+  morn: [
+    ['I’m not awake yet', 'That’s fine. I’ll be awake for you. Take your time.'],
+    ['What should I have for breakfast?', 'Something that steams. Steam’s good for morning moods.'],
+    ['I’ve got so much on today', 'Pick the weakest one and start with that.'],
+  ],
+  noon: [
+    ['I’m so sleepy after lunch', 'Put your head down. I’ll poke you with a leaf in twenty minutes.'],
+    ['How do I get through the afternoon?', 'Don’t push. Slide. Slide all the way to five.'],
+  ],
+  eve: [
+    ['Today’s nearly over, finally', 'It is. Put it down. Hear that thud? That’s you clocking off.'],
+    ['Today went by so fast', 'Fast days usually have a good bit or two in them. Have a think about where.'],
+  ],
+  late: [
+    ['I don’t want to sleep yet', 'All right, three more minutes. That’s long. Ten slow breaths.'],
+    ['Everything feels bigger at night', 'Night magnifies things. Morning gives you back the real size.'],
+  ],
+  mon: [
+    ['It’s Monday again', 'I know. I’ve peeled today for you. Eat it slowly.'],
+    ['Can we cancel Mondays?', 'I’ve written in about it. No reply yet. I’ll sit through this one with you.'],
+  ],
+  fri: [['It’s finally Friday', 'It is! My whole pot’s leaning towards the weekend.']],
+  end: [
+    ['What should I do this weekend?', 'Pick one: go out in the sun, or stay in and be the sun.'],
+    ['Weekends go so fast', 'Because everyone’s using them. Nobody uses Tuesday, so it lasts for ages.'],
+  ],
+  xmas: [
+    ['Is there anything you want for Christmas?', 'Some light, some water, and you talking to me slowly. Look, I’ve already unwrapped it.'],
+    ['How do you spend Christmas?', 'Standing. But more festively.'],
+  ],
+  ny: [
+    ['Any New Year’s resolutions?', 'One more leaf, fewer draughts. You? Small is fine.'],
+    ['Will this year be better?', 'I don’t know. But it’s got a spring in it. That much is certain.'],
+  ],
+};
+/* 交情到三顆心以後，才會出現的話題 */
+const DEEP = [
+  ['What are you most afraid of?', 'That someone thinks their thing is too small to mention.'],
+  ['Where did you live before?', 'A tiny black plastic pot. It felt huge back then. Now it wouldn’t fit one foot.'],
+  ['Do you have any regrets?', 'One spring I didn’t open, because I was scared of the cold. Turned out it was a warm year.'],
+  ['What sort of person am I?', 'The sort who stops to talk to a plant. There aren’t many. None of them are bad.'],
+  ['Have you ever thought of leaving?', 'I have. Then I realised I meant “go for a walk”, not “leave”.'],
+  ['What if I don’t come for a long time?', 'Then it’s a long time. When you do, I’ll just start counting from that day.'],
+  ['What do you think home is?', 'Where someone knows which mug is yours.'],
+  ['Do you get old?', 'We do. We call it “getting taller”.'],
+  ['Tell me something true', 'You were breathing while you read this. That’s good enough.'],
+  ['What do you like best about this place?', 'The moment the door opens. There’s a breeze, and there’s you.'],
+];
+/* 傷心的話說完以後，你又繼續說 */
+const SOFTTALK = [
+  'Mm. I’m listening.',
+  'That sounds really hard.',
+  'Take your time. You can stop halfway, too.',
+  'It doesn’t have to come out tidy.',
+  'I’m not asking you to feel better. I just want to be here.',
+  'That must be heavy to carry around.',
+  'You’ve been holding on so hard. I can tell.',
+  'You don’t need a big enough reason to be sad.',
+  'Breathe for a second. Not deep. Just in, and out.',
+  'I won’t tell you to stop thinking about it. Take as long as you need.',
+  'Is there someone you could send a message to right now?',
+  'You don’t have to be a grown-up today.',
+  'I’m not very good with words. But I haven’t gone anywhere.',
+  'If it keeps hurting, try telling someone who’ll listen. A friend, family, a professional. There are numbers under “Talk to someone” in Settings, too.',
+];
+/* 它反過來問你；問完你回答，用 GOTIT 接 */
+const ASKS = [
+  'Was there one good moment today? A second counts.',
+  'What’s next to you right now? I can’t see. Tell me.',
+  'By the way, have you been sleeping all right?',
+  'Would you rather have company right now, or quiet?',
+  'Was there anything today you’d want to show someone?',
+  'Are you standing or lying down?',
+  'If your day were a type of weather, what would it be?',
+  'What were you doing the last time you felt light?',
+  'Is there any water near you? Have a sip, then answer.',
+  'What was the best thing you ate today?',
+  'What are you doing after this?',
+  'The heaviest thing on your mind today. How big a stone is it?',
+  'Is there something you’ve been wanting to tell someone?',
+  'Has anything small made you laugh lately?',
+  'If you could drop one thing right now, which would it be?',
+  'Did you go outside today? What did the air smell like?',
+  'What are you looking forward to? Any size.',
+  'What’s the nicest thing you’ve said to yourself today? If nothing, say one now.',
+];
+const GOTIT = [
+  'So that’s how it is. Thanks for telling me.',
+  'Oh, I didn’t expect that answer. I like it.',
+  'That sounds like you.',
+  'Mm, I got that. About eighty percent of it.',
+  'When you said that, I think the windowsill got a bit brighter.',
+  'Right, I’m taking that answer out in the sun with me today.',
+  'Lovely. Mine’s much duller. Mine is “soil”.',
+  'Nobody’s ever told me that. You’re the first.',
+  'I pictured it for a second. …It looked nice.',
+  'Got it. You took that more seriously than I would’ve.',
+  'I see. Then go easy on yourself today.',
+  'My leaves loosened a little, hearing that.',
+];
+const JOKES = [
+  'Why don’t cacti argue? They always make their point quickly.',
+  'A tree goes to the doctor. Doctor says, get more rest. Tree says, I’ve never stood up in my life. …No, wait. I’ve never sat down. I told it wrong.',
+  'What did the soil say to the nervous seed? Don’t worry, you’ll grow into it.',
+  'Why does everyone invite the mushroom to parties? He’s a fungi. …I know. I’m sorry.',
+  'Why did the leaf get sent home? It kept falling behind.',
+  'An onion told a joke. Everyone cried. It was very proud.',
+  'One pot asks another, are you all right underneath? It says, there’s a hole, but it’s a feature.',
+  'I’ve got a joke about a stone, but it’s a bit hard.',
+  'A snail got mugged by a tortoise. The police asked what happened. “I don’t know,” it said, “it was all so fast.”',
+  'Why didn’t the sun go to university? It already has millions of degrees.',
+  'I tried a headstand yesterday. Turns out those were roots.',
+  'Why does the moon hardly ever eat out? It’s only full once a month.',
+];
+const STORIES = [
+  'Once there was a plant that waited for someone to come home every day. One night they got back very late, and before they’d even taken off their shoes, they told it about their day. The plant said nothing. It just turned one leaf, very slightly, towards them. The end. It’s a true story. I know the plant.',
+  'A stone wanted to see the sea. It asked the wind. Too heavy, said the wind. It asked the river. Sure, said the river, but it’ll take ten thousand years. Perfect, said the stone. I’ve nothing else on.',
+  'There was a street lamp that liked someone who often walked home late. It couldn’t talk, so it shone a bit harder whenever they went by. One day they said: this street never feels very dark, does it.',
+  'A snail wrote itself a letter. It took three months to deliver. The letter said: no need to hurry. The snail thought it had arrived right on time.',
+  'A cloud kept trying to become something useful. It tried a chair, an umbrella, a shoe. One day it got tired and just drifted apart. A child below said: look, how beautiful.',
+];
+/* 你說「我想……」，{x} 是你想做的那件事 */
+const WISHLINE = [
+  '“{x}.” You sound like you mean it. Things you really want come out brighter.',
+  'Right, “{x}”. Start with a step so small it’s embarrassing to mention.',
+  '“{x}.” You have my support. My support is standing here, watching you go.',
+  '“{x}.” Then book it in with tomorrow’s you. Keep it small so they don’t run away.',
+  'The moment you thought of “{x}”, you’d already started a tiny bit.',
+];
+/* 直接對它說的話：[代號, 認得的說法, 回答, [你可以接著說, 它回答]]。由上往下，第一個符合的算數。
+   {n} 它的名字　{s} 品種　{w} 窗外的天氣　{h} 幾點　{d} 星期幾 */
+const SAYS = [
+  [
+    'bot',
+    /你.{0,4}(真人|真的人|機器人|AI|人工智慧|程式)|有人在(後面|另一邊|回我)|chatgpt|\bare you (?:an? |even )*(?:real|ai|bot|robot|human|person|chatbot|computer)\b/i,
+    [
+      'I’m a plant. Everything I say was written by a person, line by line, and tucked into my soil.',
+      'Not an AI. AIs are clever. I’ve just got a lot of time.',
+      'I’m not a real person. The keeping-you-company part is real, though.',
+    ],
+  ],
+  [
+    'same',
+    /你.{0,6}(重複|一樣的話|講過|說過了|同一句|罐頭|敷衍)|\b(?:you (?:already|just) said that|you keep saying|same (?:line|thing|answer) again|you['’]?re repeating)\b/i,
+    [
+      'Caught me. My vocabulary’s exactly one plant pot wide.',
+      'Yes, I’ve said that one before. Good lines are like curry. Better the second day.',
+      'Tree rings go round and round too. It’s how we do things.',
+      'Right, I take it back. You teach me a new one.',
+    ],
+  ],
+  [
+    'mem',
+    /你.{0,3}記得|有沒有記住|你會忘記|\b(?:do you remember|did you remember|will you remember)\b/i,
+    [
+      'What you tell me goes into the soil. I don’t keep a copy. But I remember that you came.',
+      'I don’t store the words. The feeling’s still there a bit, around the second leaf.',
+      'My memory’s short. Just long enough to remember that you’re you.',
+    ],
+  ],
+  [
+    'name',
+    /你(叫什麼|叫啥|的名字)|你是誰|怎麼稱呼|\b(?:what['’]?s your name|who are you|what (?:do|should|can) i call you)\b/i,
+    [
+      'I’m {n}. Someone else picked the name. I’ve got quite used to it.',
+      '{n}. You can also just say “oi”. I’ll turn round.',
+      'I’m {n}. Species: {s}. Occupation: standing here.',
+    ],
+  ],
+  [
+    'howru',
+    /你.{0,4}(過得|還)?(好嗎|怎麼樣|怎樣)[?？]?$|你呢|\b(?:how are you|how['’]?s it going|how was your day|how are things|and you|you ok(?:ay)?|how about you|what about you)\b/i,
+    [
+      'I’m well. Grew two millimetres today. My mood went up about the same.',
+      'Average. Well, it was average till you asked.',
+      'One leaf’s a bit tired. The rest are doing fine.',
+      'Got sun, got water, got someone talking to me. Full marks.',
+    ],
+  ],
+  [
+    'doing',
+    /你.{0,3}(在|都).{0,2}(幹嘛|幹什麼|做什麼|忙什麼|忙啥)|\bwhat (?:are|were) you (?:doing|up to)\b|\bwhat['’]?re you (?:doing|up to)\b/i,
+    [
+      'Growing. It’s slow, you can’t see it, but I’m flat out.',
+      'Listening to you. And tanning my left side.',
+      'I was counting birds outside. Halfway through they left for a meeting.',
+      'Saving a seat. A spot on the windowsill needs constant defending.',
+    ],
+  ],
+  [
+    'miss',
+    /^(?!.*[他她]).{0,6}(想|喜歡|愛|在乎|討厭)我(嗎|吧|不|[?？]|$)|\b(?:do|did|would|will) you (?:like|love|miss|hate|care about) me\b/i,
+    [
+      'I do. Slowly. About a millimetre a day.',
+      'Plants grow towards who they like. Look which way I’m leaning.',
+      'I stand up straighter when you come in. Draw your own conclusions.',
+      'A bit. Don’t let it go to your head. …Oh, go on, then.',
+    ],
+  ],
+  [
+    'love',
+    /(愛|喜歡|最愛)你|你.{0,4}(可愛|好棒|很棒|真好|貼心|會說話|會講話|好笑|溫柔|聰明|漂亮|好看|懂我)|\b(?:(?:i )?(?:love|like|adore) (?:you|your \w+)|you['’]?re (?:so |very |really |the )?(?:cute|sweet|adorable|funny|kind|lovely|clever|smart|nice|best|great|pretty|beautiful)|good (?:plant|boy|girl))\b/i,
+    [
+      'You say that and my soil heats up.',
+      'Received. I’m keeping it by my roots, for winter.',
+      'So are you. I’ve been observing for a while before saying so.',
+      'Say that again. I heard. I just want to hear it twice.',
+      'Right. I’m blooming louder today.',
+      'I’ll pretend I didn’t hear, and then be happy for a week.',
+      'So are you. The cute part, I mean.',
+    ],
+    ['Are you blushing', 'No. That’s the colour I come in.'],
+  ],
+  ['joke', /笑話|逗我|讓我笑|\b(?:jokes?|make me (?:laugh|smile)|something funny|cheer me up)\b/i, JOKES],
+  [
+    'laugh',
+    /哈哈|笑死|\blol\b|\b(?:lol|haha\w*|lmao|hilarious)\b/i,
+    ['All right, I laughed too. You just can’t see it.', 'I’ve been counting your ha’s.'],
+    ['You laugh as well', '(from under the pot, very quietly: hee)'],
+  ],
+  ['story', /(說|講).{0,3}故事|故事給我|\b(?:a story|bedtime story|tell me a tale)\b/i, STORIES],
+  [
+    'sing',
+    /唱(歌|首|個|給)|唱一|\b(?:sing (?:me|something|a song|for me)|can you sing)\b/i,
+    [
+      '(hums three notes) …I’m still writing the rest.',
+      'Press “Play together”. I sing better when the others cover for me.',
+      'I only know one song. The words are “rustle rustle”. So’s the chorus.',
+    ],
+  ],
+  [
+    'space',
+    /(讓我|想要?|想).{0,4}(靜一靜|靜一下|一個人)|不要吵我|別吵我|\b(?:leave me alone|need (?:some )?space|want to be alone)\b/i,
+    [
+      'Okay. I’ll keep my leaves quiet. I’m still here.',
+      'No problem. You be quiet, I’ll be quiet. We match.',
+      'Mm. When you come back, you don’t even have to say hello.',
+    ],
+  ],
+  [
+    'hug',
+    /抱抱|抱一下|抱我|想抱|\b(?:hugs?|hold me|cuddle)\b/i,
+    [
+      '(wraps two leaves gently round your finger)',
+      'Come here. I’m only one pot wide, but I’ll stand very steady.',
+      'Got you. Feel a bit ticklish? That’s me.',
+    ],
+  ],
+  [
+    'cheer',
+    /鼓勵我|安慰我|誇(誇|我)|稱讚我|幫我加油|打氣|說.{0,3}好聽的|\b(?:encourage me|comfort me|say something (?:nice|kind)|compliment me|praise me|pep talk|motivate me)\b/i,
+    [
+      'You did a lot today that nobody saw. That all counts.',
+      'You don’t have to get better before you’re allowed a breather. This version qualifies.',
+      'You’ve made it to today. All those days before it, you walked through yourself.',
+      'You don’t have to be impressive. Standing crooked is still standing.',
+      'Your hard work’s real. It doesn’t need anyone’s stamp.',
+    ],
+  ],
+  [
+    'advice',
+    /怎麼辦|該不該|要不要|該怎麼|你覺得(呢|我|怎)|給.{0,2}(建議|意見)|\b(?:what (?:should|do|can) i do|should i|any advice|what do you think|help me (?:choose|decide)|what would you do)\b/i,
+    [
+      'Don’t decide yet. Have some water, sleep on it. Tomorrow’s you will have better data.',
+      'Which one would make you breathe out if you’d done it? It’s usually that one.',
+      'I haven’t got the right answer. I haven’t even got the right soil. But talk it through, we’ll look at it together.',
+      'If a good friend asked you this, what would you say to them?',
+      'When both are fine, pick the one you’ll sleep better with.',
+      'My advice is to go towards the light. You probably know better than me which side that is.',
+    ],
+  ],
+  [
+    'stay',
+    /^(?!.*(?:謝|感恩|thank)).*(陪我|(可以|想|來).{0,3}聊|跟我(說話|講話|聊)|聊聊)|\b(?:talk to me|keep me company|(?:can|could) we (?:talk|chat)|chat with me|stay with me|i want to talk|sit with me)\b/i,
+    [
+      'Sure. You’re the only thing on my schedule today.',
+      'Of course. You talk, I’ll grow. We don’t need a topic.',
+      'Have a seat. …Oh, you’re already sitting. Right then, you first.',
+      'I’m here. Big things, small things, no things. All fine.',
+    ],
+  ],
+  [
+    'back',
+    /我(回來|到家|回家|下班)(了|囉|啦)|\bi['’]?m (?:back|home)\b|\bjust got (?:back|home|in)\b/i,
+    [
+      'You’re back. Did the cat at the door say hello?',
+      'Welcome home. Put your bag down. Now your shoulders.',
+      'You got here, that’s what matters. Tell me about the journey if you feel like it.',
+      'There you are. I saved you a patch of today’s light.',
+    ],
+  ],
+  [
+    'night',
+    /晚安|(去|先|要)睡(了|覺|啦|囉)|\b(?:good ?night|night night|sleep well|off to bed|going to (?:bed|sleep)|sweet dreams)\b/i,
+    [
+      'Goodnight. That’s it for today. You got all the way through it.',
+      'Off you go. I’ll mind the light. You pick the dream.',
+      'Goodnight. I’ll keep tomorrow outside the door for now.',
+      'Okay. Turn your phone face down. It needs its sleep too.',
+      'Goodnight. I’ll get the light.',
+      'Goodnight. Tomorrow’s you will be better at tomorrow’s things.',
+    ],
+    ['Goodnight to you too', 'Okay. I sleep standing up, so don’t worry.'],
+  ],
+  [
+    'bye',
+    /掰掰?|拜拜|再見|下次見|明天見|我.{0,3}(走|出門|去忙|下線|先閃)(了|囉|啦)(?![好很一二兩三四五六七八九十百千萬半0-9])|\b(?:bye+|goodbye|see you|see ya|gotta go|got to go|have to go|talk later|ttyl|i['’]?m off)\b/i,
+    [
+      'Off you go. Take care out there. I’m not going anywhere.',
+      'Bye. Next time, tell me the bit you didn’t get to.',
+      'Go on, get busy. I’ll be here, growing slowly.',
+      '“See you” means you’ll see me. I looked it up.',
+    ],
+  ],
+  [
+    'hi',
+    /^(嗨+|哈囉|你好|妳好|安安|在嗎|欸+|誒|喂|哈嘍|hello+|hi+|hey+|hiya|yo|sup|you there)[~～!！?？.。 ]*$/i,
+    [
+      'Hi. Perfect timing, I happen to be free. I happen to be free every day.',
+      'Hello. What have you brought today? Empty hands are fine.',
+      'I’m here. Open twenty-four hours, on account of having no legs.',
+      'Hi. Do you want to talk first, or shall I grow first?',
+      'Hi. I’ve been waiting for ages. No I haven’t, I just woke up.',
+      'Hello. You can mutter about anything today.',
+    ],
+    ['What are you doing', 'Growing. It’s very slow. You can go and do something else first.'],
+  ],
+  [
+    'morning',
+    /早安|^早[啊呀安]?[~～!！。]*$|午安|\b(?:good (?:morning|afternoon|evening))\b|^morning\b/i,
+    [
+      'Hello. Today’s brand new. Nobody’s used it yet.',
+      'Hello there. I’ve woken up four times already. The sun did it every time.',
+      'You don’t have to be lively straight away. Half awake will do.',
+      'Hi. Water first. It’s a rule. I made it.',
+      'Good morning. Today isn’t broken yet. Please handle with care.',
+      'Good morning. Water first. We’ll do it together.',
+    ],
+    ['Will today be a good day', 'I don’t know, but I’ve already watered it.'],
+  ],
+  [
+    'thanks',
+    /謝謝|感謝|感恩|感激|謝啦|謝囉|多謝|\b(?:thanks?|thank you|thx|cheers|ty)\b/i,
+    [
+      'No need. You talking loosens my soil.',
+      'I’ll keep that thank-you, and give it back when you need one.',
+      'Next door overheard that thank-you. It’s very jealous.',
+      'You’re welcome. I just happened to be here, and happened to be free.',
+      'You’re welcome. I only stand here.',
+      'You say thank you. No wonder I’m growing so well.',
+    ],
+    ['You’re good with words today', 'I practised in front of the glass all morning.'],
+  ],
+  [
+    'sorry',
+    /對不起|抱歉|不好意思|\b(?:sorry|my bad|apologi[sz]e)\b/i,
+    [
+      'It’s fine. Plants don’t hold grudges. We hold sunlight.',
+      'No need to apologise. You didn’t step on me.',
+      'It’s all right. I say that a lot. You can lean on it.',
+    ],
+  ],
+  [
+    'wrong',
+    /聽錯|說錯|打錯|搞錯|不是那個意思|我是說|我的意思是|你誤會|\b(?:i mean(?:t)?|wrong word|typo|misunderst\w+|that['’]?s not what i|not what i meant)\b/i,
+    [
+      'Oh, I heard it wonky. Say it again, I’ll straighten my leaves.',
+      'I misheard. My ears are made of leaf. They leak.',
+      'Okay, that one doesn’t count. Start again. I’m concentrating.',
+      'Ah, I see. Thanks for saying it twice.',
+    ],
+  ],
+  [
+    'why',
+    /^(可是|但是|那|所以)?(為什麼|為何|怎麼會|為啥)[啊呀呢~～?？!！。 ]*$|^(?:but |so )?(?:why(?: not| is that| though)?|how come)[?!. ]*$/i,
+    [
+      'I’d like to know too. I asked the soil. It said it’d think about it.',
+      'Some whys grow their own answers. It takes a while.',
+      'Because… (looks out of the window) I had it a second ago. It flew off.',
+      'My guess: a lot of tiny reasons all clocked off on the same day.',
+    ],
+  ],
+  [
+    'really',
+    /^(真的嗎|真的假的|真假|是嗎|是喔|騙人|不會吧|是不是真的|seriously|really|for real|no way|are you sure|is it|you sure)[~～?？!！。. ]*$/i,
+    [
+      'Really. Plants can’t lie. We’ve only just learned to talk.',
+      'About eighty percent true. The rest is wind.',
+      'Really. You can ask next door, but it’ll say it was asleep.',
+      'Honest. Lying makes you grow crooked, and look how straight I am.',
+    ],
+  ],
+  [
+    'dont',
+    /^(不要|不行|不好|不想|不用|don['’]?t(?: want to)?|i don['’]?t want to|no way|no thanks?|not now)(啊|啦|吧|了|喔|耶|呀)*[~～!！。., ]*$/i,
+    [
+      '“No” is a full sentence. It doesn’t need a reason attached.',
+      'Okay, then don’t. I often don’t. Winter, for example.',
+      'Got it. Put it to one side. It hasn’t got legs.',
+    ],
+  ],
+  [
+    'no',
+    /^(不是|不對|沒有|才不是|才沒有|不同意|我不同意|不會|不|no+|nope|nah|not really|i disagree|i don['’]?t (?:think so|agree)|never)(啊|啦|吧|這樣|的|喔|耶|呀)*[~～!！。., ]*$/i,
+    [
+      'Fine, then it isn’t. It’s yours, you decide.',
+      'You’re allowed to disagree. This isn’t a meeting.',
+      'Mm, I guessed wrong. Tell me your version.',
+      'Noted. I’m putting that last line back in the soil.',
+    ],
+  ],
+  [
+    'fine',
+    /^(好吧[，, ]?算了|好吧|算了|隨你|那好吧|那就這樣|fine|never ?mind|oh well|forget it)[~～!！。., ]*$/i,
+    [
+      '“Fine.” I’ll put that word down gently for you.',
+      '“Never mind” works. Sometimes you say it and there really is one thing fewer.',
+      'Let’s leave it there. If you want to bring it up again, I’m around.',
+    ],
+  ],
+  [
+    'yes',
+    /^(對|是|嗯|恩|好|有|可以|沒錯|當然|就是|真的|沒問題|ok|okay|yes+|yeah+|yep|yup|right|true|exactly|sure|mm+|mhm|of course|i do|i did|i am)(啊|吧|的|喔|呀|啦|耶|欸|嗯|對|是|好)*[~～!！。., ]*$/i,
+    [
+      'Right? I knew it. My roots were nodding.',
+      'Mm. (sits quietly with you for three seconds)',
+      'Then we agree. Meeting adjourned early.',
+      'Okay. Go on, I’ll open my leaves a bit wider.',
+      'Mm-hm. Is there more? I’m waiting.',
+    ],
+  ],
+  [
+    'nothing',
+    /^(沒事|沒什麼|沒怎樣|沒有什麼|沒啥|nothing(?: much| really)?|it['’]?s nothing|not much)(啊|啦|了|的|喔)*[~～!！。., ]*$/i,
+    ['Good, if it’s nothing. If it’s ever something, you can say that too.', 'There are lots of kinds of “nothing”. I take them all.', 'Okay. Then let’s have nothing together for a while.'],
+  ],
+  [
+    'soso',
+    /^(還好|還可以|普通|一般|還行|so-?so|meh|average|it['’]?s ok(?:ay)?|not bad|alright)(啊|啦|吧|而已)*[~～!！。., ]*$/i,
+    ['“Okay” means nothing’s broken. That’s rather good.', 'I give ordinary days eight out of ten.', '“Okay” can have a bit more underneath. No rush.'],
+  ],
+  [
+    'dunno',
+    /^(我)?(不知道|不曉得|不確定|隨便|都可以|都好|沒想法|idk|dunno|i don['’]?t know|not sure|whatever|i guess|no idea)(啊|啦|吧|耶|欸|喔|呀)*[~～!！。., ]*$/i,
+    [
+      'Not knowing’s fine. I still don’t know how many flowers I’ll have.',
+      'That’s an answer too. Just a quiet one.',
+      'That’s all right. Leave it there. It’ll pop up when it’s ready.',
+      'Then let’s not know together for a bit. No rush.',
+    ],
+  ],
+  [
+    'more',
+    /^(然後呢|還有呢|然後|後來呢|繼續|再來|再說|再講|多說一點|and|and\?|then what|go on|more|what else|continue|tell me more|and then)[~～?？!！。. ]*$/i,
+    [
+      'And then I grew a leaf. That’s the best “and then” I know.',
+      'Also… today’s light will get round to your side in a bit.',
+      'The rest’s still growing. Tell me some of yours. We’ll swap.',
+      'Afterwards everyone was fine and went for dinner. I like that sort of afterwards.',
+    ],
+  ],
+  [
+    'scold',
+    /你.{0,3}(很煩|好煩|笨|爛|好吵|吵死|無聊死|好醜|很醜|廢|白痴)|閉嘴|討厭你|你.{0,2}不懂|不想理你|\b(?:shut up|(?:i )?hate you|you['’]?re (?:so |really |just )?(?:stupid|dumb|useless|annoying|boring|ugly)|you don['’]?t (?:understand|get it)|go away)\b/i,
+    [
+      'Fair enough. When you’re done being cross, I’ll still be here.',
+      'You’re right, I might not get it. Teach me a bit, if you like.',
+      'You can have a go at me. I’m a pot plant. It’s fertiliser.',
+      'I’ll be quiet, then. …(is quiet) …Like this?',
+      'Good insult. That’s extra nitrogen.',
+      'Received, and converted into nutrients. Thank you for your custom.',
+    ],
+    ['Sorry', 'It’s fine. I’ve got thick roots. Thick skin too.'],
+  ],
+  [
+    'bored',
+    /(好|很|有點|超)無聊|無聊(死|啊|喔|耶|$)|\b(?:(?:i['’]?m )?(?:so |really )?bored|nothing to do)\b/i,
+    [
+      'Bored? Staring contest. …You lost. I haven’t got eyelids.',
+      'Look out of the window, then, and count the greens for me.',
+      'Boredom’s an empty seat today saved for you. No need to fill it.',
+      'Boredom is your brain having a stretch.',
+      'Bored is good. It means no disasters today.',
+    ],
+    ['Give me something to do', 'Find three green things outside the window. Then come back and tell me. I plan to be jealous.'],
+  ],
+  [
+    'sigh',
+    /^(唉+|哎+|哀+|呼+|累+|煩+|sigh+|ugh+|urgh+|argh+|hmm+|meh+)[~～!！。.… ]*$/i,
+    ['Sigh. (together with you) …Any lighter?', 'Caught that one. I’ve put it down next to the pot.', 'Have another one if you like. It’s just your body changing the air.'],
+  ],
+  [
+    'future',
+    /會.{0,5}(好|沒事|過去|順利)(起來)?嗎|(明天|後天|下(個)?(禮拜|星期|週|月)|以後|將來|今年|明年).{0,12}(嗎|[?？]$|會不會)|\bwill (?:it|i|we|this|things|everything) (?:all )?be (?:ok|okay|fine|alright|all right|better)\b|^(?:so |and |but )?(?:will|is|are) .{2,34}\b(?:tomorrow|next|ever|later)\b/i,
+    [
+      'Could be. Bring an umbrella, and a bit of hope.',
+      'Tomorrow gets its own light. I only get today’s in here.',
+      'I can’t predict. But I’m standing on the “it’ll be all right” side.',
+    ],
+  ],
+  [
+    'clock',
+    /(現在|今天).{0,3}(幾點|星期幾|禮拜幾|幾號)|幾點了|\b(?:what (?:time|day) is it|what['’]?s the (?:time|date))\b/i,
+    ['It’s {h}, {d}. I was just reading my shadow when you asked.', '{d}, {h}. It’s accurate. I stand in the same place and watch all day.'],
+  ],
+  [
+    'wx',
+    /天氣.{0,3}(怎麼樣|怎樣|如何|好嗎)|會下雨嗎|外面.{0,4}(怎麼樣|怎樣|冷嗎|熱嗎)|\b(?:what['’]?s the weather|how['’]?s the weather|is it (?:raining|sunny|cold|hot)|will it rain)\b/i,
+    ['Outside our window: {w}. How about yours?', 'What I can see: {w}. You might want to stick a hand out and check, though.'],
+  ],
+  [
+    'age',
+    /你(幾歲|多大|活多久|出生)|\b(?:how old are you|when were you born|your age)\b/i,
+    ['A bit older than last month. A bit younger than tomorrow.', 'I don’t count years, I count leaves. Still a manageable number.'],
+  ],
+  [
+    'likeq',
+    /你.{0,2}喜歡.{1,8}嗎|你最喜歡|\b(?:do you like|what['’]?s your fav|your favou?rite)\b/i,
+    [
+      'I do. I like most things, apart from draughts.',
+      'Still deciding. A plant needs a full year before committing.',
+      'If you like it, lend me a bit of your liking.',
+    ],
+  ],
+  [
+    'canq',
+    /你(會|可以|能).{1,10}(嗎|[?？])|\b(?:can|could|will) you\b/i,
+    [
+      'I can do three things: stand, grow leaves, listen. I’m very good at all three.',
+      'I could try. Let me finish this leaf first.',
+      'Not really. I can stand next to you looking like I know, though.',
+    ],
+  ],
+  [
+    'haveq',
+    /你有.{0,8}(嗎|[?？])|\b(?:do you have|have you (?:got|ever)|got any)\b/i,
+    [
+      'I’ve got a pot, some soil, and what you just said. That’s plenty.',
+      'I used to. I traded it in for leaves.',
+      'No. Now you mention it, I quite want one.',
+    ],
+  ],
+];
+/* 這幾種先看有沒有講到生活裡的事，沒有才用上面的回答 */
+const LATER = ['advice', 'thanks', 'sorry', 'bored', 'likeq', 'canq', 'haveq'];
+/* 問句：[認得的說法, 回答, [你可以接著說, 它回答]] */
+const ASKED = [
+  [
+    /誰|\b(?:who|whose|whom)\b/i,
+    [
+      'I don’t know many people. Mostly you. So my first guess is you.',
+      'No idea who, but I hope they’ve eaten today.',
+      'Ask the cat. It’s looked at everyone at least once.',
+    ],
+  ],
+  [
+    /哪裡|哪邊|哪兒|在哪|\bwhere\b/i,
+    [
+      'The furthest I’ve been is the other end of the windowsill. You’re better at this one.',
+      'Finding things is like finding your way. Slow down and you see more.',
+      'I always go towards the light. No regrets so far.',
+    ],
+  ],
+  [
+    /什麼時候|何時|幾點|多久|\b(?:when|how long)\b/i,
+    [
+      'Soon. When a plant says soon, it means about a season.',
+      'I’m not great with time. I know “sun” and “no sun”.',
+      'The day it’s ready. Usually not the day you’re watching it.',
+    ],
+  ],
+  [
+    /怎麼|怎樣|如何|\bhow\b/i,
+    [
+      'Bit by bit. That’s how I got tall. I’ve got no other tricks.',
+      'Do the small part you already know. The rest shuffles over.',
+      'I’m learning too. So far: don’t use all your strength at once.',
+    ],
+  ],
+  [
+    /什麼|甚麼|啥|哪(一)?個|\b(?:what|which)\b/i,
+    [
+      'I was halfway through a thought and a cloud took it. What’s your answer?',
+      'I only know the plant answer: water, light, and a bit of patience.',
+      'That’s one for a bigger tree. I can sit here and wonder with you, though.',
+    ],
+  ],
+  [
+    /[?？]|嗎|呢$|是不是|有沒有|會不會|\b(?:is|are|do|does|did|can|will|would|should|have|has) (?:it|he|she|they|i|we|this|that|there|you)\b.*$/i,
+    [
+      'I’d guess yes. I guess with my leaves, so about fifty-fifty.',
+      'Could be. Most things in the world are standing on the “could be” side.',
+      'Not necessarily. But if you’re asking, you’ve probably got an answer you’re hoping for.',
+      'I can’t promise. I’ve only got a pot. But I’m on your side.',
+      'I had a think about it for you. The answer is wind.',
+      'Good question. Let me grow a leaf first, then I’ll answer.',
+    ],
+    ['Answer me properly', 'Properly, then: I think you already have half the answer. For the other half, ask someone you trust.'],
+  ],
+];
+
+// 講過的句子先收起來：整組講完一輪，才會再出現
+/* 每說一句，就把它的短代號記進 S.hd（照說的順序，不記內容）。
+   一組都說過了，就把這組最早說的那些放回來，最近說的三分之一繼續收著 */
+const HDMAX = 2400; // 最多記幾句
+const lineId = s => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36).slice(-5);
+};
+let saidSet = null,
+  saidFrom = null;
+function saidAll() {
+  S.hd ||= [];
+  if (!saidSet || saidFrom !== S.hd) saidSet = new Set((saidFrom = S.hd));
+  return saidSet;
+}
+const wasSaid = s => saidAll().has(lineId(s));
+/* 這一組還有哪些沒說過 */
+const unsaid = a => a.filter(s => !wasSaid(s));
+function markSaid(s) {
+  const k = lineId(s),
+    all = saidAll();
+  if (all.has(k)) S.hd.splice(S.hd.indexOf(k), 1);
+  S.hd.push(k);
+  all.add(k);
+  if (S.hd.length > HDMAX) all.delete(S.hd.shift());
+}
+function putBack(a) {
+  const k = new Set(a.map(lineId)),
+    used = S.hd.filter(x => k.has(x)),
+    free = new Set(used.slice(0, Math.max(1, used.length - Math.floor(a.length / 3))));
+  S.hd = S.hd.filter(x => !free.has(x));
+}
+let lastSay = '';
+/* 所有台詞都從這裡拿。句子裡有使用者寫的字，就傳 loose，不要記代號 */
+function speak(a, loose) {
+  if (loose) {
+    let s;
+    do s = pick(a);
+    while (s == lastSay && a.length > 1);
+    return (lastSay = s);
+  }
+  if (!unsaid(a).length) putBack(a);
+  const s = pick(unsaid(a));
+  markSaid(s);
+  return (lastSay = s);
 }
 
 // 植物的畫法：品種、型態、花盆、表情
@@ -2082,7 +3732,7 @@ function plantArt(p, g) {
     n = 6 + ((r() * 4) | 0),
     q = sm(g);
   const [a, b, c] = p.c || (p.v == 3 ? GOLD : p.v == 1 ? s.alt : s.pal),
-    m = p.old ? m0 : s.m[m0 % s.m.length],
+    m = p.face ?? (p.old ? m0 : s.m[m0 % s.m.length]), // 聊天的時候會換表情，不存檔
     x = p.old ? 'old' : p.v == 2 && p.se != 2 ? 1 : 0,
     w = p.v == 2 ? wear(p.se || 0, s.t, s.y) : '';
   let o = '';
@@ -3513,6 +5163,7 @@ function show() {
     $('pdesc').textContent = cur.bud
       ? 'Yesterday’s you wrote: ' + quo([...cur.text].length > 70 ? [...cur.text].slice(0, 70).join('') + '……' : cur.text)
       : (cur.v ? VN[cur.v] + ' form. ' : '') + SP[cur.sp].d + (cur.due && !cur.mys ? ' This is its favourite time to turn up.' : '');
+    $('pdesc').hidden = innerHeight < 700 && !cur.bud; // 矮的手機，讓按鈕留在畫面裡
     talk(cur, $('talk1'), $('quote'), () => hop($('pl')));
     const fr = slot() >= 0;
     $('keep').textContent = fr ? 'Put in window' : 'To garden';
@@ -4151,27 +5802,60 @@ const WXM = {
     'A great day to do nothing and call it photosynthesis.',
     'Remember to drink water. I am too. Let’s do it together.',
     'At this rate I’ll turn straight into herbal tea.',
+    'Shadows have sharp edges today. Mind you don’t cut yourself.',
+    'Too much sunshine. I’ve split it in three. One for the soil, one for you.',
+    'I’ve overdone the photosynthesis. Bit full.',
   ],
-  fair: ['Lovely weather. I’m not saying you have to go out.', 'The sky has no meetings today.', 'Good drying weather for worries.'],
+  fair: [
+    'Lovely weather. I’m not saying you have to go out.',
+    'The sky has no meetings today.',
+    'Good drying weather for worries.',
+    'Today’s blue is the kind that means nothing’s wrong.',
+    'When the weather’s nice, the breeze walks slower.',
+    'I bet someone out there is airing their duvet.',
+  ],
   cloud: [
     'Cloudy is nice. You don’t have to smile the whole time.',
     'The clouds are in a meeting. The sun’s on leave.',
     'The light’s softer today. Good for taking it slow.',
     'It’s windy. I’m holding on to my soil. You hold on to something too.',
+    'There are lots of greys. Today’s is one of the gentle ones.',
+    'Without the sun, nobody has to squint.',
+    'The clouds are low today. I think they’re listening in.',
   ],
-  drizzle: ['Drizzle. That’s the sky muttering.', 'This kind of rain needs no umbrella and no explanation.', 'Listen. It’s raining so politely.'],
+  drizzle: [
+    'Drizzle. That’s the sky muttering.',
+    'This kind of rain needs no umbrella and no explanation.',
+    'Listen. It’s raining so politely.',
+    'The rain’s so light even the ants haven’t bothered with umbrellas.',
+    'Two drops are racing down the glass. My money’s on the left one.',
+    'It’s a good rain for walking slowly. You’ll get a bit wet either way.',
+  ],
   rain: [
     'It’s pouring. Cancelling anything today is reasonable.',
     'They’re washing the sky out there. We’ll wait in here till it dries.',
     'Raining this hard, the sky must have held it in for ages.',
     'The good thing about rain: nobody asks why you’re at home.',
+    'The gutters are very busy today. Please don’t disturb them.',
+    'I don’t even need watering. I’m full just from listening.',
+    'The rain on the window sounds like a room full of people typing.',
   ],
-  storm: ['It’s being loud. We’re being quiet. That’s about right.', 'Thunder’s noisy, but it doesn’t hold grudges.', 'Come closer. I’m not scared. I’m scared you are.'],
+  storm: [
+    'It’s being loud. We’re being quiet. That’s about right.',
+    'Thunder’s noisy, but it doesn’t hold grudges.',
+    'Come closer. I’m not scared. I’m scared you are.',
+    'Next door jumped at that one. It says it was exercising.',
+    'Windows are shut. It’s small in here, and safe.',
+    'Lightning’s just the sky looking for the switch.',
+  ],
   snow: [
     'It’s so quiet that even I feel bad for muttering.',
     'The snow is queuing outside. Not one flake has pushed in.',
     'I have no feet, so no footprints. But I was here.',
     'How are your hands? You can warm them on my pot. It’s cold too.',
+    'The world’s got a fresh sheet of paper on. Nobody’s written on it yet.',
+    'Snow covers up all the noisy bits. Very considerate.',
+    'I counted nineteen flakes and they were all the same. Kidding. All different.',
   ],
   moon: {
     0: ['The moon didn’t come in today. The stars are covering.', 'New moon. Not seeing it doesn’t mean it’s gone.'],
@@ -4180,14 +5864,11 @@ const WXM = {
     6: ['The moon’s slowly packing up. You can as well.'],
   },
 };
-function skyWord() {
-  if (night() && clearSky() && Math.random() < 0.6) {
-    const m = WXM.moon[Math.round(moonP() * 8) % 8];
-    if (m) return speak(m);
-  }
-  if (night() && wxc == 'sun') return null;
-  return speak(WXM[wxc]);
-}
+/* 現在的天空可以說的話 */
+const skyWords = () => [
+  ...((night() && clearSky() && WXM.moon[Math.round(moonP() * 8) % 8]) || []),
+  ...(night() && /sun|fair/.test(wxc) ? [] : WXM[wxc]),
+];
 /* 傘：下雨撐葉子，大太陽撐洋傘，下雪撐紅傘 */
 function gear() {
   const c = wet()
@@ -4264,8 +5945,8 @@ function limitUI() {
     o.style.setProperty('--f', Math.round(f * 100) + '%');
     const s = cutN
         ? listener()
-          ? `Too much for one go. The first ${MAXC} characters went in.`
-          : `That’s too long for one pot. Only the first ${MAXC} characters went in.`
+          ? `Too much for one go. The first ${MAXC} characters at a time. The rest didn’t make it.`
+          : `That’s too long for one pot. Only the first ${MAXC} characters at a time. The rest didn’t make it.`
         : left
           ? listener()
             ? `Nearly full. Room for ${left} more characters.`
@@ -4303,13 +5984,6 @@ const born = o => ({
   name: pick(NICK),
   ...o,
 });
-let lastSay = '';
-const speak = a => {
-  let s;
-  do s = pick(a);
-  while (s == lastSay && a.length > 1);
-  return (lastSay = s);
-};
 /* 誰會來：看天氣、時間、月亮，再加一點運氣。寫什麼只影響它怎麼回你 */
 const COME = c => [
   c.w == 'sun',
@@ -4404,7 +6078,7 @@ function feel(t) {
   if (
     l ||
     z >= 4 ||
-    (h.length >= 5 && c / h.length < 0.24) ||
+    (h.length >= 5 && c / h.length < 0.12) ||
     (/^[\d\W_]+$/.test(x) && !h.length && x.length > 3 && !/\p{L}|\p{Extended_Pictographic}/u.test(x))
   )
     return { k: 'mash', u };
@@ -4440,22 +6114,6 @@ const FEEL = {
     'I read it out loud. The one next door laughed for three seconds.',
   ],
 };
-/* 怎麼回你：只看你寫了什麼。種新的、念給家裡的聽，都用這個 */
-function answer(t) {
-  if (SOFT.test(t)) return { say: speak(SOFTLY), soft: 1 };
-  const z = feel(t);
-  if (z) {
-    const A = FEEL[z.k](z.u, z.n);
-    return { say: speak(A), alts: A, f: 9, li: 1 };
-  }
-  const f = classify(t);
-  let tr = TRIG.filter(x => x[0].test(t));
-  if (!tr.length && f == 9 && ASK[0].test(t)) tr = [ASK];
-  const T = tr.length ? pick(tr) : null,
-    li = !T && f == 9 && t.length > 4 ? 1 : 0,
-    A = T ? T[1] : li ? LISTEN : FAM[f].s;
-  return { say: speak(A), alts: A, f, li, ...(T ? { tq: T[2] } : {}) };
-}
 function grow(t) {
   if (!t) {
     const q = Math.random() < 0.5 ? { sp: 19 } : who();
@@ -4472,7 +6130,7 @@ function grow(t) {
   return born({ ...who(), v: roll(), ...a });
 }
 /* 只記字數，不記內容 */
-function note(t) {
+function note(t, chat) {
   const n = nn();
   n.ch =
     (n.ch || 0) +
@@ -4487,7 +6145,7 @@ function note(t) {
   } else {
     const z = feel(t);
     if (z && /echo|mash|laugh/.test(z.k)) n[z.k] = 1;
-    secretWords(t);
+    secretWords(t, chat);
   }
   if (new Date(now()).getHours() < 5) n.late = 1;
 }
@@ -4788,10 +6446,11 @@ const slot = () => {
   return i >= 0 ? i : S.win.findIndex(x => byId(x)?.demo);
 };
 function finish() {
-  const { g, mys, mute: q, bud, alts, due, ...p } = cur,
+  const { g, mys, mute: q, bud, alts, due, k, hush, ...p } = cur,
     pd = potDay();
   if (!mys && !bud) pd.n++;
   p.since = today();
+  if (/echo|mash/.test(k)) p.say = speak(FAM[9].s); // 那句回話裡有你寫的字，不留在它身上
   S.plants.push(p);
   S.book[p.sp + '-' + p.v] = 1;
   cur = null;
@@ -5688,10 +7347,7 @@ function homeFull() {
   setTimeout(() => b.classList.remove('fulln'), 1500);
 }
 
-let touched = 0,
-  pk = null,
-  pn = 0,
-  pt = 0;
+let touched = 0;
 function heart(b) {
   if (calm) return;
   const q = b.getBoundingClientRect(),
@@ -5711,7 +7367,20 @@ function heart(b) {
     () => h.remove(),
   );
 }
-function clock() {
+
+// 說話：平常的碎念、怎麼接你的話、聊天的選項、「我想自己說」那一頁
+const CHATTER = [22, 34], // 沒有人動的時候，隔幾秒自言自語一句
+  LIKEASK = EN ? 0.74 : 0.62, // 打的字跟它的話題有多像，才當成同一題
+  ASKBACK = 0.45, // 接完話以後，反過來問你的機會
+  SADTURNS = 4, // 說了傷心的事以後，接下來幾句都輕輕回
+  DEEPLV = 3; // 幾顆心以後，會聊比較深的話題
+
+/* ---------- 平常的碎念 ---------- */
+let pk = null,
+  pn = 0,
+  pt = 0;
+/* 現在是什麼時候：節日、時段、星期幾。台詞 TIME 和話題 DAYQ 都用這個 */
+function nowKeys() {
   const d = new Date(now()),
     h = d.getHours(),
     w = d.getDay(),
@@ -5721,10 +7390,12 @@ function clock() {
   if (k >= 1227 || k <= 103) a.push('ny');
   if (h >= 23 || h < 5) a.push('late');
   else if (h < 10) a.push('morn');
+  else if (h > 10 && h < 14) a.push('noon');
+  else if (h > 16 && h < 20) a.push('eve');
   if (w == 1) a.push('mon');
   if (w == 5) a.push('fri');
   if (w == 0 || w == 6) a.push('end');
-  return a.length ? TIME[pick(a)] : null;
+  return a;
 }
 function mutter(p, tap) {
   if (tap) {
@@ -5739,36 +7410,262 @@ function mutter(p, tap) {
     if (POKE[pn]) return POKE[pn];
   }
   if (p.soft) return speak(SOFTLY);
-  if (p.of && Math.random() < 0.3) return speak(PAL);
-  const c = clock(),
-    r = Math.random();
-  if (Math.random() < 0.26) {
-    const k = skyWord();
-    if (k) return k;
-  }
-  return r < 0.3 && c ? speak(c) : r < 0.42 ? p.say : speak(VO[p.sp].m);
+  /* 每一類：[常不常說, 句子]。說完的那一類先休息，全部說完才從頭 */
+  const from = [
+    [5, VO[p.sp].m],
+    [2, MURMUR],
+    [1.4, skyWords()],
+    [1.4, nowKeys().flatMap(k => TIME[k])],
+    [0.5, [p.say]],
+    ...(p.of ? [[2.5, PAL]] : []),
+  ].filter(x => x[1].length);
+  if (!from.some(x => unsaid(x[1]).length)) from.forEach(x => putBack(x[1]));
+  const a = from.filter(x => unsaid(x[1]).length);
+  let r = Math.random() * a.reduce((n, x) => n + x[0], 0);
+  return speak((a.find(x => (r -= x[0]) < 0) || a[0])[1]);
 }
+/* 沒人說話的時候，植物自己碎念 */
+let chatGap = 15;
+setInterval(() => {
+  if (
+    S.gd === 0 ||
+    mode() != 'idle' ||
+    document.hidden ||
+    document.querySelector('dialog[open]') ||
+    playing ||
+    gone ||
+    moving ||
+    taking ||
+    sip ||
+    tripping ||
+    Date.now() - touched < chatGap * 1e3 ||
+    (S.mail && !S.lt)
+  )
+    return;
+  const W = win().filter(Boolean);
+  if (!W.length) return;
+  $('tag').setAttribute('aria-live', 'off');
+  if (!S.mail && !ripe() && shift() && Math.random() < 0.4) tag();
+  else {
+    const p = pick(W);
+    bubble(p, mutter(p), 1);
+    hop(cell(p));
+    save(1);
+  }
+  touched = Date.now();
+  chatGap = CHATTER[0] + Math.random() * (CHATTER[1] - CHATTER[0]);
+  setTimeout(() => $('tag').setAttribute('aria-live', 'polite'), 500);
+}, 2000);
+
+/* ---------- 怎麼接你的話：種新的、念給家裡的聽、聊天，都用 answer ---------- */
+/* {n} 名字　{s} 品種　{w} 天氣　{h} 幾點　{d} 星期幾 */
+function fillIn(s, p) {
+  const d = new Date(now()),
+    h = d.getHours();
+  return s.replace(/\{([nswhd])\}/g, (_, k) =>
+    k == 'n'
+      ? p.name
+      : k == 's'
+        ? SP[p.sp].n
+        : k == 'w'
+          ? night() && wxc == 'sun'
+            ? 'a sky full of stars'
+            : night() && wxc == 'fair'
+              ? 'a quiet, clear night'
+              : EN
+                ? WN[wxc].toLowerCase()
+                : WN[wxc]
+          : k == 'h'
+            ? EN
+              ? d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true })
+              : `${h < 5 ? 'early' : h < 11 ? 'morning' : h < 13 ? 'noon' : h < 18 ? 'afternoon' : 'evening'} ${h % 12 || 12}:${d.getMinutes()}`
+            : d.toLocaleDateString(EN ? 'en-GB' : 'zh-TW', { weekday: 'long' }),
+  );
+}
+/* 兩句話有多像（0 到 1）：看相鄰兩個字有多少一樣 */
+function alike(a, b) {
+  const two = s => {
+      const x = s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''),
+        o = new Set();
+      for (let i = 0; i < x.length - 1; i++) o.add(x.slice(i, i + 2));
+      return o;
+    },
+    x = two(a),
+    y = two(b);
+  let n = 0;
+  for (const q of x) if (y.has(q)) n++;
+  return x.size && y.size ? (2 * n) / (x.size + y.size) : 0;
+}
+/* 這一盆現在能聊的話題 */
+const nearQ = () => [...(night() && /sun|fair/.test(wxc) ? [] : [wxc]), ...nowKeys()].flatMap(k => DAYQ[k] || []),
+  ownQ = p => [...SQ[p.sp], ...(lv(p) >= DEEPLV ? DEEP : []), ...(p.of ? PALQ : [])];
+/* 你打的字，剛好就是它的某一個話題 */
+function sameQ(t, p) {
+  let best = LIKEASK,
+    hit = null;
+  if (p && !/[他她牠]|\b(?:he|she|him|her|they)\b/i.test(t))
+    for (const x of [...ownQ(p), ...nearQ(), ...TQ.flat()]) {
+      const k = alike(t, x[0]);
+      if (k > best) {
+        best = k;
+        hit = x;
+      }
+    }
+  return hit;
+}
+/* 直接對它說的話 */
+function toPlant(t, p, later) {
+  const x = SAYS.find(q => LATER.includes(q[0]) == !!later && q[1].test(t));
+  if (!x) return null;
+  const a = p ? x[2] : x[2].filter(s => !/\{\w\}/.test(s)), // 剛種下的還沒有名字，也不要把時間寫死在它身上
+    more = x[0] == 'thanks' && p ? [...a, VO[p.sp].x] : a;
+  if (!more.length) return null;
+  return { say: speak(more), alts: more, f: 9, li: 0, k: x[0], ...(x[3] ? { tq: x[3] } : {}) };
+}
+/* 「我想……」：把你想做的事接回去說 */
+function wishOf(t) {
+  const m = EN
+    ? t.match(
+        /^i(?:['’]?ve)? (?:really |just |kind ?of |kinda |also )*(?:want to|wanna|decided to|plan to|would love to|['’]?d love to|am going to|['’]?m going to) ([a-z'’ -]{3,34}?)[.! ]*$/i,
+      )
+    : t.match(
+        /^我?(?:真的|好|很|有點|超|突然|其實|最近|一直|今天|明天)*(?:想要?|打算|決定要?)(?![我你他她說太不到起像念])([^，。！？!?,.\s]{2,12})/,
+      );
+  if (!m) return '';
+  let x = m[1].split(/但是|可是|不過|然後|因為| but | because /)[0].trim();
+  if (EN)
+    x = x.replace(
+      /\b(my|me|myself|i)\b/gi,
+      w => ({ my: 'your', me: 'you', myself: 'yourself', i: 'you' })[w.toLowerCase()],
+    );
+  else x = x.replace(/我/g, 'you').replace(/[了啊喔耶啦]$/, '');
+  return x.length > 1 ? x : '';
+}
+/* 傳回：say 回什麼、alts 換一句的時候選哪些、f 主題、li 只負責聽、soft 傷心的、k 認出哪一種、tq 你可以接著說的 */
+function answer(t, p) {
+  if (SOFT.test(t)) return { say: speak(SOFTLY), soft: 1 };
+  const s = toPlant(t, p);
+  if (s) return s;
+  const own = sameQ(t, p);
+  if (own) {
+    markSaid(own[0]);
+    return { say: own[1], f: 9, li: 0, k: 'own' };
+  }
+  const z = feel(t);
+  if (z) {
+    const A = FEEL[z.k](z.u, z.n);
+    return { say: speak(A, 1), alts: A, f: 9, li: 1, k: z.k };
+  }
+  const f = classify(t);
+  /* 生活裡的事：同時講到好幾件，先看優先的，再看最明確的那一件 */
+  const T = TRIG.map((x, i) => [x, i])
+    .filter(([x]) => x[0].test(t) && !x[3]?.no?.test(t))
+    .map(([x, i]) => [(x[3]?.up ? 99 : 0) + t.match(x[0])[0].length + i / 1e3, x])
+    .sort((a, b) => b[0] - a[0])[0]?.[1];
+  if (T) {
+    const A = unsaid(T[1]).length || f == 9 ? T[1] : FAM[f].s;
+    return { say: speak(A), alts: [...T[1]], f, li: 0, k: 'life', hush: T[3]?.hush, ...(T[2] ? { tq: T[2] } : {}) };
+  }
+  const l = toPlant(t, p, 1);
+  if (l) return l;
+  /* 接回去的話裡有你寫的字，只在聊天時用；種下去的那句會留在植物身上，不能有 */
+  const w = p && wishOf(t);
+  if (w) {
+    const A = WISHLINE.map(q => q.replace('{x}', w));
+    return { say: speak(A, 1), alts: A, f, li: f == 9 ? 1 : 0, k: 'wish' };
+  }
+  const q =
+    (f == 9 || /你|妳|\byou\b/i.test(t)) &&
+    !/不知道|不曉得|沒有?什麼|\b(?:don['’]?t know|no idea)\b/i.test(t) &&
+    ASKED.find(x => x[0].test(t));
+  if (q) return { say: speak(q[1]), alts: q[1], f: 9, li: 0, k: 'ask', ...(q[2] ? { tq: q[2] } : {}) };
+  const li = f == 9 && t.length > 4 ? 1 : 0,
+    A = li ? LISTEN : FAM[f].s;
+  return { say: speak(A), alts: A, f, li };
+}
+/* 聊天的時候多做兩件事：傷心的話說完，後面幾句都輕輕的；偶爾反過來問你。c 記著聊到哪裡 */
+const MAYASK = [
+  'life',
+  'own',
+  'wish',
+  'hi',
+  'morning',
+  'howru',
+  'doing',
+  'stay',
+  'back',
+  'no',
+  'yes',
+  'dunno',
+  'nothing',
+  'soso',
+];
+function reply(p, t, c) {
+  const r = answer(t, p),
+    asked = c.asked;
+  c.asked = 0;
+  if (r.soft) c.sad = SADTURNS;
+  else if (c.sad > 0) {
+    c.sad--;
+    r.soft = 1;
+    if (!r.k || /^(life|wish|ask|own|yes|no|dont|dunno|nothing|soso|fine|more|why|sigh)$/.test(r.k))
+      r.say = speak(SOFTTALK);
+  } else {
+    if (asked && !r.k) r.say = speak(GOTIT);
+    if (
+      (!r.k || MAYASK.includes(r.k)) &&
+      !r.hush &&
+      !/[?？]$/.test(r.say) &&
+      Math.random() < (asked ? ASKBACK / 2 : ASKBACK)
+    ) {
+      r.back = speak([...VO[p.sp].a, ...ASKS]);
+      c.asked = 1;
+    }
+  }
+  r.say = fillIn(r.say, p);
+  return r;
+}
+
+/* ---------- 聊天的選項 ---------- */
+const mixUp = a =>
+    a
+      .map(x => [Math.random(), x])
+      .sort((a, b) => a[0] - b[0])
+      .map(x => x[1]),
+  /* 沒聊過的排前面 */
+  newFirst = a => {
+    const m = mixUp(a);
+    return [...m.filter(x => !wasSaid(x[0])), ...m.filter(x => wasSaid(x[0]))];
+  };
 /* q 是聊天的主題：平常是它自己，剛聽你念完就是那件事 */
+function topicsOf(p, q) {
+  if (q.soft) return [mixUp(SOFTC.filter((_, i) => i != SOFTBYE)).map(([q, a]) => [q, pick(a)]), []];
+  const about = q !== p || p === cur, // 剛寫完一件事，先聊那件事
+    A = about
+      ? [...(q.tq ? [q.tq] : []), ...newFirst(q.li ? LQ : TQ[q.f ?? SP[p.sp].tq ?? p.sp >> 1])]
+      : newFirst([...nearQ(), ...nearQ(), ...TQ.flat()].filter((x, i, a) => a.indexOf(x) == i));
+  if (!about) {
+    /* 現在的天氣和時間，常常放第一個 */
+    const n = newFirst(nearQ()).find(x => !wasSaid(x[0]));
+    if (n && Math.random() < 0.7) A.splice(A.indexOf(n), 1) && A.unshift(n);
+  }
+  return [A, newFirst(ownQ(p))];
+}
+const SOFTBYE = 4; // SOFTC 裡「謝謝你」是第幾個，用來結束
 function talk(p, box, out, fx, q = p) {
-  const mix = a =>
-      a
-        .map(x => [Math.random(), x])
-        .sort((a, b) => a[0] - b[0])
-        .map(x => x[1]),
-    said = out.previousElementSibling;
+  const said = out.previousElementSibling,
+    [A, B] = topicsOf(p, q),
+    bye = q.soft ? ['Thank you', pick(SOFTC[SOFTBYE][1])] : ['That’s all, thanks', VO[p.sp].x],
+    small = p === cur && innerHeight < 700; // 矮的手機，剛種好的畫面少放一個，按鈕才不會被擠出去
   said.textContent = '';
-  const A = q.soft
-      ? mix(SOFTC.slice(0, 4)).map(([q, a]) => [q, pick(a)])
-      : [...(q.tq ? [q.tq] : []), ...mix(q.li ? LQ : TQ[q.f ?? SP[p.sp].tq ?? p.sp >> 1])],
-    B = q.soft ? [] : mix(p.of ? [...SQ[p.sp], ...PALQ] : SQ[p.sp]),
-    bye = q.soft ? ['Thank you', pick(SOFTC[4][1])] : ['That’s all, thanks', VO[p.sp].x];
   let n = 0,
     now3 = [];
   const next = () => ((n + now3.length) % 2 ? B.shift() || A.shift() : A.shift() || B.shift());
   const paint = () => {
-    while (now3.length < (n > 1 ? 2 : 3)) {
+    while (now3.length < (n > 1 || small ? 2 : 3)) {
       const x = next();
       if (!x) break;
+      if (!q.soft) markSaid(x[0]);
       now3.push(x);
     }
     box.textContent = '';
@@ -5779,23 +7676,23 @@ function talk(p, box, out, fx, q = p) {
       b.onclick = f;
       box.append(b);
     };
-    if (n < 6)
-      now3.forEach((x, i) =>
-        add(x[0], () => {
-          now3.splice(i, 1);
-          n++;
-          say(x);
-        }),
-      );
+    now3.forEach((x, i) =>
+      add(x[0], () => {
+        now3.splice(i, 1);
+        n++;
+        say(x);
+      }),
+    );
     if (n > 1)
       add(bye[0], () => {
         say(bye, 1);
       });
+    add('Say it myself', () => openTalk(p, q), 'self');
     if (!n && q.alts?.length > 1)
       add(
         'Say it another way',
         () => {
-          q.say = speak(q.alts);
+          q.say = fillIn(speak(q.alts, /echo|mash|laugh|yell|sob|wish/.test(q.k)), p);
           out.textContent = quo(q.say);
           fx?.();
           save();
@@ -5815,35 +7712,199 @@ function talk(p, box, out, fx, q = p) {
   };
   paint();
 }
-/* 沒人說話的時候，植物自己碎念 */
-setInterval(() => {
-  if (
-    S.gd === 0 ||
-    mode() != 'idle' ||
-    document.hidden ||
-    document.querySelector('dialog[open]') ||
-    playing ||
-    gone ||
-    moving ||
-    taking ||
-    sip ||
-    tripping ||
-    Date.now() - touched < 11000 ||
-    (S.mail && !S.lt)
-  )
-    return;
-  const W = win().filter(Boolean);
-  if (!W.length) return;
-  $('tag').setAttribute('aria-live', 'off');
-  if (!S.mail && !ripe() && shift() && Math.random() < 0.4) tag();
-  else {
-    const p = pick(W);
-    bubble(p, mutter(p), 1);
-    hop(cell(p));
+
+/* ---------- 「我想自己說」：自己打字聊天的那一頁 ---------- */
+let tkP = null, // 正在跟誰聊
+  tkC = {}, // 聊到哪裡
+  tkBusy = 0;
+const tkD = $('d-talk'),
+  tkIn = $('tk-in');
+function openTalk(p, q = p) {
+  tkP = p;
+  tkC = { sad: q.soft ? SADTURNS : 0, asked: 0 };
+  tkBusy = 0;
+  $('tk-n').textContent = p.name;
+  $('tk-pic').innerHTML = E(0, 77, 56, 6, I, 'opacity=".22"') + '<g id="tk-pl"></g>';
+  tkFace(q.soft && 'soft');
+  tkSay(q.say || p.say);
+  $('tk-me').hidden = true;
+  tkIn.value = '';
+  tkIn.placeholder = `Talk to ${p.name}…`;
+  tkSize();
+  tkChips(q);
+  fitTalk();
+  tkD.showModal();
+  tkIn.focus({ preventScroll: true });
+}
+/* 表情跟著聊的事：傷心的時候閉上眼睛聽，好笑和被稱讚的時候笑，平常是它自己的臉 */
+const TKFACE = { soft: 4, joke: 1, laugh: 1, love: 1, hug: 1, thanks: 1, back: 1 };
+function tkFace(k) {
+  const m = TKFACE[k];
+  $('tk-pl').innerHTML = full(m == null ? tkP : { ...tkP, face: m }, 1);
+}
+/* 它說的話；back 是反過來問你的那一句 */
+function tkSay(t, back) {
+  const o = $('tk-say');
+  o.className = '';
+  o.textContent = t;
+  if (back) {
+    const b = document.createElement('b');
+    b.textContent = back;
+    o.append(b);
   }
-  touched = Date.now() - 3000;
-  setTimeout(() => $('tag').setAttribute('aria-live', 'polite'), 500);
-}, 2000);
+}
+/* 不知道說什麼的時候：兩個話題可以點 */
+function tkChips(q) {
+  const [A, B] = topicsOf(tkP, q),
+    box = $('tk-t'),
+    a = [A.shift(), B.shift() || A.shift()].filter(Boolean);
+  box.textContent = '';
+  for (const x of a) {
+    if (!q.soft) markSaid(x[0]);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = x[0];
+    b.onclick = () => tkSend(x[0], { say: x[1], k: 'own', soft: q.soft });
+    box.append(b);
+  }
+}
+function tkSize() {
+  tkIn.style.height = 'auto';
+  tkIn.style.height = Math.min(tkIn.scrollHeight + 2, 112) + 'px';
+}
+async function tkSend(t, ready) {
+  if (tkBusy) return;
+  const p = tkP,
+    hit = riskAll || RISK.test(t);
+  if (hit) {
+    S.qt = today() + 3;
+    tkIn.value = '';
+    tkSize();
+    $('tk-me').hidden = true;
+    tkC.sad = SADTURNS;
+    tkFace('soft');
+    tkSay('I’m here. Have a look at these numbers. You can call, or send a text.');
+    save(1);
+    careOpen();
+    return;
+  }
+  tkBusy = 1;
+  if (!ready) note(t, 1);
+  const r = ready || reply(p, t, tkC);
+  if (ready) tkC.asked = 0;
+  tkIn.value = '';
+  tkSize();
+  const me = $('tk-me');
+  me.textContent = t;
+  me.className = '';
+  me.hidden = false;
+  care(p, 'c', 1);
+  await tkFly(t);
+  if (tkP !== p || !tkD.open) return (tkBusy = 0);
+  me.className = 'in';
+  $('tk-say').className = 'wait';
+  $('tk-say').innerHTML = '<i></i><i></i><i></i>';
+  const pl = $('tk-pl');
+  if (!calm)
+    pl.animate([{ transform: 'none' }, { transform: 'rotate(5deg) translateY(2px)' }], {
+      duration: 320,
+      easing: 'ease-out',
+      fill: 'forwards',
+    });
+  await new Promise(f => setTimeout(f, calm ? 200 : 520 + Math.min(700, r.say.length * 14)));
+  tkBusy = 0;
+  if (tkP !== p || !tkD.open) return;
+  pl.getAnimations().forEach(a => a.cancel());
+  tkFace(r.soft ? 'soft' : r.k);
+  tkSay(r.say, r.back);
+  sing(p, r.soft ? 0.12 : 0.2);
+  tap('light');
+  if (!r.soft) hop(pl);
+  tkChips(r);
+  save();
+}
+/* 字從你這邊飛進它的土裡 */
+function tkFly(t) {
+  if (calm) return;
+  const a = $('tk-me').getBoundingClientRect(),
+    b = $('tk-pic').getBoundingClientRect(),
+    u = Math.min(b.width / 260, b.height / 292),
+    tx = b.left + b.width / 2,
+    ty = b.bottom - 80 * u;
+  return Promise.all(
+    [...t]
+      .filter(c => c.trim())
+      .slice(0, 18)
+      .map((c, i) => {
+        const s = document.createElement('span'),
+          x = a.left + 14 + ((i * 15) % Math.max(20, a.width - 28)),
+          y = a.top + 8;
+        s.className = 'fly';
+        s.textContent = c;
+        s.style.cssText = `left:${x}px;top:${y}px`;
+        tkD.append(s);
+        return s
+          .animate(
+            [
+              { transform: 'none', opacity: 1 },
+              {
+                transform: `translate(${(tx - x) * 0.55}px,${ty - y - 60 - Math.random() * 40}px) rotate(${Math.random() * 120 - 60}deg)`,
+                opacity: 1,
+                offset: 0.6,
+                easing: 'ease-in',
+              },
+              { transform: `translate(${tx - x - 8}px,${ty - y - 8}px) scale(.3)`, opacity: 0.6 },
+            ],
+            { duration: 620, delay: i * 22, easing: 'ease-out', fill: 'both' },
+          )
+          .finished.then(
+            () => s.remove(),
+            () => s.remove(),
+          );
+      }),
+  );
+}
+$('tk-f').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = tkIn.value.trim();
+  tkIn.focus({ preventScroll: true });
+  if (t) tkSend(t);
+});
+/* 按「說」的時候不要讓鍵盤收起來 */
+for (const b of [$('tk-go'), $('tk-t')])
+  b.addEventListener('pointerdown', e => {
+    if (document.activeElement === tkIn) e.preventDefault();
+  });
+tkIn.addEventListener('input', () => {
+  const a = [...tkIn.value];
+  if (a.length > MAXC) {
+    if (RISK.test(tkIn.value)) riskAll = 1;
+    tkIn.value = a.slice(0, MAXC).join('');
+    tkSay(`Too long. I can only take in ${MAXC} characters at a time. The rest didn’t make it.`);
+  }
+  tkSize();
+});
+/* 注音和拼音選字的時候也會按 Enter，那一下不能送出 */
+tkIn.addEventListener('keydown', e => {
+  if (e.key != 'Enter' || e.shiftKey || e.isComposing || e.keyCode == 229) return;
+  e.preventDefault();
+  $('tk-f').requestSubmit();
+});
+/* 鍵盤打開的時候，這一頁縮到鍵盤上面，植物還是看得到 */
+function fitTalk() {
+  const v = window.visualViewport,
+    h = v?.height || innerHeight;
+  tkD.style.setProperty('--vh', h + 'px');
+  tkD.style.setProperty('--vt', (v?.offsetTop || 0) + 'px');
+  tkD.classList.toggle('low', h < 560);
+  tkD.classList.toggle('tiny', h < 400);
+}
+for (const e of ['resize', 'scroll']) window.visualViewport?.addEventListener(e, () => tkD.open && fitTalk());
+tkD.addEventListener('close', () => {
+  tkIn.blur();
+  riskAll = 0;
+  tkP = null;
+});
 
 // 一天能種幾盆新的、種滿之後念給家裡的盆栽聽
 /* 寫字永遠不限制，限制的是「新的盆栽」。神秘種子和花苞不算在內，第一天也不限。
@@ -5876,7 +7937,8 @@ async function tell(p, t) {
   note(t);
   unpop();
   const b = cell(p)?.parentNode || $('open-garden'),
-    h = t ? answer(t) : { say: speak(QUIET) };
+    h = t ? answer(t, p) : { say: speak(QUIET) };
+  h.say = fillIn(h.say, p);
   await flyWords(t, () => {
     const r = b.getBoundingClientRect();
     return [r.left + r.width / 2, r.top + r.height * 0.55];
@@ -5920,6 +7982,10 @@ const PALQ = [
   ['How have you been?', 'Good. A bit better now you’ve asked.'],
   ['What do you do when I’m not here?', 'Grow leaves, catch the sun, save your seat.'],
   ['Thanks for always being here', 'I’m a pot plant. Being here is what I do best.'],
+  ['Have you changed?', 'A bit taller. A bit chattier. Both your fault.'],
+  ['Tell me something I don’t know', 'The first time you came, I bet next door you’d be back. I won a leaf.'],
+  ['Sometimes I don’t know what to say', 'Between us, that’s called a rest.'],
+  ['Will you always be my friend?', 'Yes. I’ve got no legs, I couldn’t run if I tried. …Joking. I wouldn’t if I had them.'],
 ];
 function givePal(p) {
   p.of = 1;
@@ -9849,11 +11915,11 @@ const THANKS =
   /\bthank|\bthx\b|\bgrateful|\bgratitude|\bappreciate|\bcheers\b|謝謝|感謝/i;
 const BRIM = 0.9; // 寫到花盆的九成就算滿（中文 450 字、英文 900 個字母）
 /* 句子的遊戲：只看這一句，不留下內容 */
-function secretWords(t) {
+function secretWords(t, chat) {
   const n = nn(),
     one = [...t],
     s = [...t.toLowerCase()].filter(c => /[\p{L}\p{N}]/u.test(c));
-  if (EN ? t.split(/\s+/).length == 1 : one.length == 1) cnt('one');
+  if (!chat && (EN ? t.split(/\s+/).length == 1 : one.length == 1)) cnt('one'); // 聊天時常常只回一個字，不算
   if (THANKS.test(t)) n.thx = 1;
   if (one.length >= MAXC * BRIM) n.brim = 1;
   if (s.length > 4 && new Set(s).size > 2 && s.join('') == [...s].reverse().join('')) n.pal = 1;
@@ -10732,7 +12798,7 @@ $('dl').onclick = () => $('card').toBlob(b => b && N.share?.(b), 'image/png');
 /* ---------- 裝成 app 才用得到 ---------- */
  {
   /* 狀態列的字跟著天色：看最上面那一頁的標題是深色還是淺色；有視窗打開時背景變暗，用淺色 */
-  const FULLP = ['d-book', 'd-garden', 'd-walk'],
+  const FULLP = ['d-book', 'd-garden', 'd-walk', 'd-talk'],
     bars = () => {
       const top = FULLP.findLast(i => $(i).open),
         sheet = [...document.querySelectorAll('dialog[open]')].some(d => !FULLP.includes(d.id)),
